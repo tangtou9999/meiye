@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#D04A7A">
 <link rel="icon" href="data:,">
-<title>AI 美业经营助手 V1.0</title>
+<title>AI 美业经营助手</title>
 <style>:root{--p:#D04A7A;--p2:#F7E3EA;--pd:#A8325C;--gold:#C9A063;--gold2:#F6EEDF;--bg:#FAF7F5;--card:#fff;--tx:#2B2B2B;--tx2:#777;--line:#EEE6E2;--ok:#2E9E6A;--ok2:#E3F4EC;--warn:#E08A1E;--warn2:#FCEFD9;--info:#3B7DD8;--info2:#E3EEFB;--bad:#D64545;--bad2:#FBE5E5;--r:16px;--sh:0 2px 10px rgba(60,30,40,.06);--navh:64px}
 body.theme-gold{--p:#1F1F1F;--p2:#EFE9DD;--pd:#000;--gold:#B8893B;--bg:#F7F5F0}
 body.theme-mint{--p:#2A9D8F;--p2:#DDF2EF;--pd:#1D7268;--gold:#D4A24C;--bg:#F5FAF9}
@@ -20,9 +20,9 @@ img{max-width:100%}
 .topbar .logo{width:34px;height:34px;border-radius:10px;object-fit:cover;background:var(--p2);display:flex;align-items:center;justify-content:center;color:var(--p);font-weight:700;flex:none}
 .iconbtn{width:44px;height:44px;border:none;background:var(--card);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--sh);flex:none}
 .iconbtn svg{width:22px;height:22px}
-.main{padding:0 16px calc(var(--navh) + 24px);max-width:980px;margin:0 auto}
+.main{padding:0 16px calc(var(--navh) + 56px + env(safe-area-inset-bottom, 0px));max-width:980px;margin:0 auto}
 .nav{position:fixed;left:0;right:0;bottom:0;height:var(--navh);background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
-.nav button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--tx2);min-width:0}
+.nav button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--tx2);min-width:0}
 .nav button svg{width:24px;height:24px}
 .nav button.on{color:var(--p);font-weight:600}
 .nav button.center span.bub{width:52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
@@ -35,7 +35,7 @@ img{max-width:100%}
 .banner .grow{flex:1}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:12px}
 .card h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
-.card h3 .more{margin-left:auto;font-size:14px;font-weight:400;color:var(--p);background:none;border:none;padding:6px 0}
+.card h3 .more{margin:-8px -8px -8px auto;font-size:15px;font-weight:400;color:var(--p);background:none;border:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}
 .search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 14px;box-shadow:var(--sh);height:52px;margin-bottom:12px}
 .search input{border:none;outline:none;flex:1;min-width:0;font-size:16px;background:none;height:100%}
 .search svg{width:20px;height:20px;color:var(--tx2);flex:none}
@@ -48,7 +48,7 @@ img{max-width:100%}
 .stat{background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
 .stat .l{font-size:13px;color:var(--tx2)}
 .stat .v{font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat .s{font-size:12px;color:var(--tx2)}
+.stat .s{font-size:13px;color:var(--tx2);line-height:1.4}
 .seats{display:flex;gap:8px;flex-wrap:wrap}
 .seat{flex:1 1 90px;border:none;border-radius:12px;padding:10px;text-align:left;background:var(--ok2);min-width:0}
 .seat b{display:block;font-size:15px}
@@ -62,17 +62,20 @@ img{max-width:100%}
 .item:last-child{border-bottom:none}
 .item .grow{flex:1;min-width:0}
 .item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t.tags{display:flex;align-items:center;gap:4px;overflow:visible;white-space:normal}
+.item .t.tags .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t.tags .tag{flex:none;flex-shrink:0;margin-right:0}
 .item .d{font-size:13px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis}
 .item .r{text-align:right;flex:none;max-width:45%}
 .item.tap{cursor:pointer}
 .av{width:42px;height:42px;border-radius:50%;background:var(--p2);color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:var(--p2);color:var(--p);margin-right:4px;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--p2);color:var(--p);margin-right:4px;white-space:nowrap}
 .tag.gold{background:var(--gold2);color:#8a6a2c}.tag.ok{background:var(--ok2);color:var(--ok)}.tag.bad{background:var(--bad2);color:var(--bad)}.tag.warn{background:var(--warn2);color:#8a5200}.tag.info{background:var(--info2);color:var(--info)}.tag.gray{background:#eee;color:#666}
 .btn{border:none;border-radius:14px;min-height:48px;padding:0 18px;font-size:16px;font-weight:600;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.sec{background:var(--p2);color:var(--p)}
 .btn.ghost{background:#fff;color:var(--tx);border:1px solid var(--line)}
 .btn.danger{background:var(--bad);color:#fff}
-.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px;white-space:nowrap}
+.btn.sm{min-height:44px;padding:0 12px;font-size:15px;border-radius:12px;white-space:nowrap}
 .btn.block{width:100%}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px;align-items:center}
@@ -81,29 +84,41 @@ img{max-width:100%}
 .btns>.btn{flex:1 1 120px}
 .muted{color:var(--tx2);font-size:14px}
 .small{font-size:13px}
+.item .t.wrap{white-space:normal;overflow:visible}
+svg{width:20px;height:20px;flex:none}
+.item>svg{width:20px;height:20px;flex:none;color:var(--tx2)}
+svg.illus{width:60%;height:auto}
+.payhint{display:block;width:100%;margin:0 0 10px;padding:10px 12px;min-height:44px;border:1px dashed var(--warn);background:var(--warn2);color:#8a5200;border-radius:12px;text-align:left;font-size:15px}
+.change{font-size:16px;font-weight:600;color:var(--ok)}
 .money{font-variant-numeric:tabular-nums}
 .big{font-size:28px;font-weight:700}
 .pos{color:var(--ok)}.neg{color:var(--bad)}
 label.f{display:block;margin-bottom:12px}
 label.f>span{display:block;font-size:14px;color:var(--tx2);margin-bottom:4px}
-.inp,select.inp,textarea.inp{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;outline:none;font-size:16px}
+.inp,select.inp,textarea.inp{width:100%;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;outline:none;font-size:16px;max-width:100%}
 textarea.inp{min-height:80px;resize:vertical}
 .inp:focus{border-color:var(--p)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.grid2>*{min-width:0}
+.stackf .f{margin-bottom:8px}
+input[type=date].inp{min-width:0;width:100%;max-width:100%}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .sw:last-child{border-bottom:none}
-.toggle{position:relative;width:52px;height:30px;flex:none}
+.toggle{position:relative;width:56px;height:44px;flex:none;cursor:pointer}
 .toggle input{opacity:0;width:0;height:0;position:absolute}
-.toggle i{position:absolute;inset:0;background:#ddd;border-radius:30px;transition:.2s}
+.toggle i{position:absolute;left:2px;right:2px;top:7px;bottom:7px;background:#ddd;border-radius:30px;transition:.2s}
 .toggle i:before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .toggle input:checked+i{background:var(--p)}
 .toggle input:checked+i:before{transform:translateX(22px)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 14px;font-size:15px;min-height:44px}
 .chip.on{background:var(--p);color:#fff;border-color:var(--p)}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;border:none;background:#fff;border-radius:20px;padding:8px 14px;font-size:15px;box-shadow:var(--sh);min-height:40px}
+.tabs button{flex:none;border:none;background:#fff;border-radius:22px;padding:8px 14px;font-size:15px;box-shadow:var(--sh);min-height:44px}
+.tabs.wrap{flex-wrap:wrap;overflow:visible}
+.tabs.grid3{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+.tabs.grid3 button{padding:8px 4px}
 .tabs button.on{background:var(--p);color:#fff}
 .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .svcb{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;position:relative;min-height:78px;min-width:0}
@@ -116,7 +131,7 @@ textarea.inp{min-height:80px;resize:vertical}
 .cartbar .grow{flex:1;min-width:0}
 .has-cartbar .main{padding-bottom:calc(var(--navh) + 100px)}
 .qty{display:inline-flex;align-items:center;gap:6px}
-.qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px}
 .mask{position:fixed;inset:0;background:rgba(20,10,15,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:up .2s ease}
 @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
@@ -125,7 +140,7 @@ textarea.inp{min-height:80px;resize:vertical}
 .sheet .sb{padding:4px 16px 16px;overflow-y:auto;overflow-x:hidden;flex:1}
 .sheet .sf{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;display:flex;gap:10px}
 .sheet .sf .btn{flex:1}
-.x{width:40px;height:40px;border-radius:50%;border:none;background:#fff;font-size:22px;line-height:1;flex:none;box-shadow:var(--sh)}
+.x{width:44px;height:44px;border-radius:50%;border:none;background:#fff;font-size:22px;line-height:1;flex:none;box-shadow:var(--sh)}
 .toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;padding:10px 18px;border-radius:12px;z-index:300;font-size:15px;max-width:90vw;text-align:center}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:15px}
 .kv span:first-child{color:var(--tx2)}
@@ -148,18 +163,18 @@ textarea.inp{min-height:80px;resize:vertical}
 .ph{position:relative;border-radius:12px;overflow:hidden;background:#eee;aspect-ratio:3/4}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .lb{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:2px 6px}
-.ph .del{position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:16px}
+.ph .del{position:absolute;right:2px;top:2px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:16px}
 .angles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .angle{border:2px dashed var(--line);border-radius:14px;background:#fff;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:6px;text-align:center}
 .angle img.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.angle svg{width:60%;height:auto;color:#d8c8cf}
+.angle svg.illus{width:60%;height:auto;color:#d8c8cf}
 .angle .an{font-weight:600;font-size:14px}
-.angle .tip{font-size:12px;color:var(--tx2)}
+.angle .tip{font-size:13px;color:var(--tx2)}
 .angle .acts{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:6px;z-index:2}
-.angle .acts .btn{flex:1;min-height:34px;font-size:13px;padding:0 4px}
+.angle .acts .btn{flex:1;min-height:44px;font-size:14px;padding:0 4px}
 .aistate{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:20px;background:#eee;color:#555;font-weight:600}
 .aistate.on{background:var(--ok2);color:var(--ok)}
-.disclaimer{font-size:12px;color:#8a5200;background:var(--warn2);padding:6px 10px;border-radius:8px}
+.disclaimer{font-size:13px;color:#8a5200;background:var(--warn2);padding:6px 10px;border-radius:8px}
 .modehero{max-width:520px;margin:0 auto;padding:40px 20px}
 .modehero h1{font-size:26px;margin:0 0 6px}
 .modecard{display:flex;gap:14px;align-items:center;background:#fff;border:none;width:100%;text-align:left;border-radius:18px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}
@@ -188,7 +203,8 @@ table.tb td.n,table.tb th.n{text-align:right;font-variant-numeric:tabular-nums}
  .withnav .topbar{max-width:980px;margin:0 auto;padding-left:32px;padding-right:32px}
  .withnav .main{margin:0 auto}
  .main{padding:0 32px 40px}
- .cartbar{left:220px;bottom:0}
+ .cartbar{left:220px;bottom:0;padding-left:max(32px,calc((100vw - 220px - 980px)/2 + 32px));padding-right:max(32px,calc((100vw - 220px - 980px)/2 + 32px))}
+ .tabs.grid3{grid-template-columns:repeat(6,1fr)}
  .has-cartbar .main{padding-bottom:110px}
  .quick{grid-template-columns:repeat(6,1fr)}
  .stats{grid-template-columns:repeat(4,1fr)}
@@ -200,16 +216,29 @@ table.tb td.n,table.tb th.n{text-align:right;font-variant-numeric:tabular-nums}
  .angles{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:370px){.quick button{font-size:14px;min-height:86px}.stat .v{font-size:19px}.payrow span{width:72px}}
-.delx{position:absolute;right:6px;top:6px;z-index:3;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
+.delx{position:absolute;right:4px;top:4px;z-index:3;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
+
+#seedProg{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
+.seedbox{background:#fff;border-radius:16px;padding:22px 20px;width:min(320px,86vw);box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.seedbox b{display:block;font-size:16px;margin-bottom:12px}
+.seedbox .bar{height:10px;border-radius:5px;background:var(--p2);overflow:hidden;margin-bottom:8px}
+.seedbox .bar i{display:block;height:100%;width:0;background:var(--p);transition:width .2s}
+.chart{width:100%;height:auto;display:block}
+.chart svg,svg.chart{width:100%;height:auto}
+.pnav{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+.pnav .lbl{flex:1;text-align:center;font-weight:600;font-size:15px}
+.pnav .btn{min-width:64px}
 </style></head>
 <body><div id="app"><div class="modehero"><h1>AI 美业经营助手</h1><p class="muted">正在加载…</p></div></div><div id="printArea"></div>
 <script>
 'use strict';
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.0.3';
 const DB_NAME='meiye_assistant_v1';
-const DB_VER=1;
-const STORES=['settings','aiConfig','categories','services','rechargePlans','packages','discounts','customers','countCards','orders','recharges','ledger','staff','appointments','expenses','photos','designs','meta'];
-const CACHED=STORES.filter(s=>s!=='photos'&&s!=='designs');
+const DB_VER=2;
+const STORES=['settings','aiConfig','categories','services','rechargePlans','packages','discounts','customers','countCards','orders','recharges','ledger','staff','appointments','expenses','photos','designs','meta','secure','drafts'];
+/* secure（PIN）和 drafts（AI 设计草稿）只属于这台设备，不进备份 */
+const LOCAL_ONLY=['secure','drafts'];
+const CACHED=STORES.filter(s=>s!=='photos'&&s!=='designs'&&s!=='drafts');
 const INDEXES={services:['categoryId','sort'],customers:['phone','phone4','name','lastVisit'],countCards:['customerId'],orders:['time','customerId','status'],recharges:['time','customerId'],ledger:['customerId','time','refId','type'],appointments:['date','status'],expenses:['date'],photos:['customerId'],designs:['customerId','time']};
 
 /* ---------- 工具 ---------- */
@@ -217,7 +246,9 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function now(){return Date.now()}
+/* CLOCK：生成演示数据时把「当前时间」拨到过去某一刻，让演示单据走和真实操作完全相同的业务函数 */
+let CLOCK=null;
+function now(){return CLOCK!=null?CLOCK:Date.now()}
 function pad(n,l=2){return String(n).padStart(l,'0')}
 function dstr(t){const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function tstr(t){const d=new Date(t);return dstr(t)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
@@ -228,6 +259,7 @@ function parseDate(s){if(!s)return null;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec
 function yuan(c){c=Math.round(c||0);const s=c<0?'-':'';c=Math.abs(c);const y=Math.floor(c/100),f=c%100;return s+y+(f?'.'+pad(f):'')}
 function yuanF(c){c=Math.round(c||0);const s=c<0?'-':'';c=Math.abs(c);return s+Math.floor(c/100)+'.'+pad(c%100)}
 function money(c){return '¥'+yuan(c)}
+function negMoney(c){return '-¥'+yuan(c)}
 function toCents(str){ // 字符串 → 分，不经过浮点
   if(str==null)return NaN;str=String(str).trim();if(str==='')return NaN;
   const m=/^(\d{1,9})(?:\.(\d{0,2}))?$/.exec(str);if(!m)return NaN;
@@ -283,13 +315,13 @@ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1
 expense:'<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>',
 face:'<ellipse cx="50" cy="52" rx="26" ry="32"/><path d="M24 44c2-22 50-22 52 0M38 48h4M58 48h4M44 66c4 3 8 3 12 0"/>'
 };
-function ic(n,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IC[n]||'')+'</svg>'}
+function ic(n,cls){return '<svg class="'+(cls||'')+'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IC[n]||'')+'</svg>'}
 function faceSvg(angle){
   const p={front:'<ellipse cx="50" cy="55" rx="24" ry="30"/><path d="M26 48c0-26 48-26 48 0M40 52h5M55 52h5M44 70c4 3 8 3 12 0M50 56v8"/>',
   left:'<path d="M60 25c-22 0-34 14-34 32 0 14 6 24 18 28l10 2 6-8 4-12-4-4 4-6c0-18-2-32-4-32z"/><path d="M40 50h4"/>',
   right:'<path d="M40 25c22 0 34 14 34 32 0 14-6 24-18 28l-10 2-6-8-4-12 4-4-4-6c0-18 2-32 4-32z"/><path d="M56 50h4"/>',
   back:'<ellipse cx="50" cy="52" rx="26" ry="32"/><path d="M30 40c10-8 30-8 40 0M50 22v20"/>'}[angle];
-  return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">'+p+'<path d="M30 95c4-8 12-10 20-10s16 2 20 10"/></svg>'}
+  return '<svg class="illus" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">'+p+'<path d="M30 95c4-8 12-10 20-10s16 2 20 10"/></svg>'}
 
 /* ---------- 数据库 ---------- */
 const DB={db:null,mode:'idb',error:''};
@@ -313,7 +345,7 @@ function idbAll(store){
   if(DB.mode!=='idb')return Promise.resolve(Object.values(MEM_EXTRA[store]||{}));
   return new Promise((res,rej)=>{const r=DB.db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 }
-const MEM_EXTRA={photos:{},designs:{}};
+const MEM_EXTRA={photos:{},designs:{},drafts:{}};
 function idbByIndex(store,index,val){
   if(DB.mode!=='idb')return Promise.resolve(Object.values(MEM_EXTRA[store]).filter(x=>x[index]===val));
   return new Promise((res,rej)=>{const r=DB.db.transaction(store).objectStore(store).index(index).getAll(val);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
@@ -323,6 +355,19 @@ function idbGet(store,id){
   return new Promise((res,rej)=>{const r=DB.db.transaction(store).objectStore(store).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 }
 async function loadAll(){for(const s of CACHED){const rows=await idbAll(s);D[s]={};rows.forEach(r=>D[s][r.id]=r)}}
+/* 批量模式：大批量生成演示数据时，先只改内存，结束后分块写入数据库（每块一个事务），避免几千个小事务把手机卡死 */
+let BATCH=null;
+function batchBegin(){BATCH={t:{},touch(s,id){(this.t[s]=this.t[s]||new Set()).add(id)}}}
+async function batchFlush(onProgress){const b=BATCH;BATCH=null;if(!b)return;
+  const jobs=[];for(const s in b.t){const src=CACHED.includes(s)?D[s]:MEM_EXTRA[s];b.t[s].forEach(id=>jobs.push([s,id,src[id]]))}
+  if(DB.mode!=='idb')return;const CH=1500;
+  for(let i=0;i<jobs.length;i+=CH){const part=jobs.slice(i,i+CH);const stores=[...new Set(part.map(j=>j[0]))];
+    await new Promise((res,rej)=>{let tx;try{tx=DB.db.transaction(stores,'readwrite')}catch(e){rej(e);return}
+      part.forEach(([s,id,r])=>{if(r)tx.objectStore(s).put(r);else tx.objectStore(s).delete(id)});
+      tx.oncomplete=res;tx.onerror=()=>rej(tx.error||new Error('写入失败'));tx.onabort=()=>rej(tx.error||new Error('写入被中止（可能是存储空间不足）'))});
+    if(onProgress)onProgress(Math.min(1,(i+CH)/jobs.length))}
+}
+function batchAbort(){BATCH=null}
 /* 原子提交：一个事务里写入所有变化，成功后才更新内存 */
 function commit(ch){
   const put=ch.put||{},del=ch.del||{},clear=ch.clear||[];
@@ -331,6 +376,7 @@ function commit(ch){
     for(const s in put){const tgt=CACHED.includes(s)?D[s]:MEM_EXTRA[s];put[s].forEach(r=>tgt[r.id]=JSON.parse(JSON.stringify(r)))}
     for(const s in del){const tgt=CACHED.includes(s)?D[s]:MEM_EXTRA[s];del[s].forEach(id=>delete tgt[id])}};
   if(!stores.length)return Promise.resolve();
+  if(BATCH){if(clear.length)return Promise.reject(new Error('批量模式不能清表'));apply();for(const s in put)put[s].forEach(r=>BATCH.touch(s,r.id));for(const s in del)del[s].forEach(id=>BATCH.touch(s,id));return Promise.resolve()}
   if(DB.mode!=='idb'){apply();return Promise.resolve()}
   return new Promise((res,rej)=>{
     let tx;try{tx=DB.db.transaction(stores,'readwrite')}catch(e){rej(e);return}
@@ -461,13 +507,18 @@ async function opCreateOrder(cart,payments){return runOp(async()=>{
     l.redeem=r;consumeTotal+=r.value;
     puts.ledger.push(ledgerEntry({time:t,customerId:c.id,type:'redeem',countDelta:-l.qty,cardId:card.id,serviceId:l.serviceId,countAfter:card.remainingPaid+card.remainingGift,consumeValue:r.value,refType:'order',refId:oid,refNo:no,staffId:cart.staffId||'',note:'计次核销 '+l.name+'（付费'+r.paidUsed+'次、赠送'+r.giftUsed+'次，消耗 '+money(r.value)+'）'}))}
   if(Object.keys(cardPuts).length)puts.countCards=Object.values(cardPuts);
-  const order={id:oid,no,time:t,customerId:c?c.id:null,customerName:c?c.name:'散客',lines:q.lines,originalTotal:q.originalTotal,memberDiscount:q.memberDiscount,cardDeduct:q.cardDeduct,subtotal:q.subtotal,manual:q.manual,payable:q.payable,payments:pays,alloc,consumeValue:consumeTotal,staffId:cart.staffId||'',note:cart.note||'',status:'normal',refunds:[],refunded:0,appointmentId:cart.appointmentId||'',seat:cart.seat||'',isDemo:!!cart.isDemo};
+  const order={id:oid,no,time:t,customerId:c?c.id:null,customerName:c?c.name:'散客',lines:q.lines,originalTotal:q.originalTotal,memberDiscount:q.memberDiscount,cardDeduct:q.cardDeduct,subtotal:q.subtotal,manual:q.manual,payable:q.payable,payments:pays,alloc,consumeValue:consumeTotal,staffId:cart.staffId||'',note:cart.note||'',status:'normal',refunds:[],refunded:0,appointmentId:cart.appointmentId||'',seat:cart.seat||'',isDemo:!!cart.isDemo,cashGiven:cart.cashGiven||0,change:cart.change||0};
   puts.orders.push(order);
   if(c){c.totalSpent=(c.totalSpent||0)+q.payable+consumeTotal;c.lastVisit=t;puts.customers=[c]}
   if(cart.appointmentId&&D.appointments[cart.appointmentId]){const ap=clone(D.appointments[cart.appointmentId]);ap.status='done';ap.orderId=oid;puts.appointments=[ap]}
   if(cart.seat){const st=clone(S());st.seatState=st.seatState||{};delete st.seatState[cart.seat];puts.settings=[st]}
   await commit({put:puts});return order;
 })}
+function allocSum(o,b){return sum((o.alloc||[]).filter(a=>a.b===b),a=>a.amt)}
+function refundSplit(f,b){if(f.method!=='balance')return 0;if(f.p==null&&f.g==null)return b==='principal'?f.amount:0;return b==='principal'?(f.p||0):(f.g||0)}
+/* 一张订单的实收 = 应收 − 退款 − 赠送金净支付（赠送金不算实收） */
+function orderReceived(o){return o.payable-o.refunded-(allocSum(o,'gift')-sum(o.refunds,f=>refundSplit(f,'gift')))}
+function orderGiftNet(o){return allocSum(o,'gift')-sum(o.refunds,f=>refundSplit(f,'gift'))}
 function orderPaid(o,m){return sum(o.payments.filter(p=>p.method===m),p=>p.amount)}
 function orderRefunded(o,m){return sum(o.refunds.filter(r=>r.method===m),r=>r.amount)}
 /* 部分退款（按收款方式原路退） */
@@ -475,11 +526,11 @@ async function opRefundOrder(oid,method,amount,reason){return runOp(async()=>{
   const o=clone(D.orders[oid]);if(!o)throw new Error('订单不存在');if(o.status==='revoked')throw new Error('订单已撤销');
   if(!Number.isInteger(amount)||amount<=0)throw new Error('请输入正确的退款金额');
   const can=orderPaid(o,method)-orderRefunded(o,method);if(amount>can)throw new Error(payName(method)+' 最多可退 '+money(can));
-  const t=now();const puts={orders:[o],ledger:[]};
+  const t=now();const puts={orders:[o],ledger:[]};let split=null;
   const c=o.customerId?clone(D.customers[o.customerId]):null;
   if(method==='balance'){const lotMap=lotMapFor(c.id);const got=restoreAlloc(o.alloc,amount,lotMap,c.id);c.principal+=got.principal;c.gift+=got.gift;
-    puts.recharges=lotPuts(lotMap);puts.ledger.push(ledgerEntry({time:t,customerId:c.id,type:'refund_order',principalDelta:got.principal,giftDelta:got.gift,principalAfter:c.principal,giftAfter:c.gift,refType:'order',refId:o.id,refNo:o.no,note:'订单退款退回余额'+(reason?'：'+reason:'')}))}
-  o.refunds.push({time:t,method,amount,type:'refund',reason:reason||''});o.refunded+=amount;
+    split={p:got.principal,g:got.gift};puts.recharges=lotPuts(lotMap);puts.ledger.push(ledgerEntry({time:t,customerId:c.id,type:'refund_order',principalDelta:got.principal,giftDelta:got.gift,principalAfter:c.principal,giftAfter:c.gift,refType:'order',refId:o.id,refNo:o.no,note:'订单退款退回余额'+(reason?'：'+reason:'')}))}
+  o.refunds.push(Object.assign({time:t,method,amount,type:'refund',reason:reason||''},split||{}));o.refunded+=amount;
   o.status=o.refunded>=o.payable&&!o.lines.some(l=>l.cardId)?'refunded':'partial';
   if(c){c.totalSpent=Math.max(0,(c.totalSpent||0)-amount);puts.customers=[c]}
   await commit({put:puts});return o;
@@ -488,10 +539,10 @@ async function opRefundOrder(oid,method,amount,reason){return runOp(async()=>{
 async function opRevokeOrder(oid,reason){return runOp(async()=>{
   const o=clone(D.orders[oid]);if(!o)throw new Error('订单不存在');if(o.status==='revoked')throw new Error('订单已经撤销过了');
   const t=now();const puts={orders:[o],ledger:[]};const c=o.customerId?clone(D.customers[o.customerId]):null;let back=0;
-  for(const p of o.payments){const rem=p.amount-orderRefunded(o,p.method);if(rem<=0)continue;
-    if(p.method==='balance'){const lotMap=lotMapFor(c.id);const got=restoreAlloc(o.alloc,rem,lotMap,c.id);c.principal+=got.principal;c.gift+=got.gift;puts.recharges=lotPuts(lotMap);
+  for(const p of o.payments){const rem=p.amount-orderRefunded(o,p.method);if(rem<=0)continue;let split=null;
+    if(p.method==='balance'){split={};const lotMap=lotMapFor(c.id);const got=restoreAlloc(o.alloc,rem,lotMap,c.id);split.p=got.principal;split.g=got.gift;c.principal+=got.principal;c.gift+=got.gift;puts.recharges=lotPuts(lotMap);
       puts.ledger.push(ledgerEntry({time:t,customerId:c.id,type:'revoke_order',principalDelta:got.principal,giftDelta:got.gift,principalAfter:c.principal,giftAfter:c.gift,refType:'order',refId:o.id,refNo:o.no,note:'撤销订单退回余额'}))}
-    o.refunds.push({time:t,method:p.method,amount:rem,type:'revoke',reason:reason||''});o.refunded+=rem;back+=rem}
+    o.refunds.push(Object.assign({time:t,method:p.method,amount:rem,type:'revoke',reason:reason||''},split||{}));o.refunded+=rem;back+=rem}
   const cards={};let cv=0;
   for(const l of o.lines){if(!l.cardId||!l.redeem)continue;const card=cards[l.cardId]||clone(D.countCards[l.cardId]);
     card.remainingPaid+=l.redeem.paidUsed;card.remainingGift+=l.redeem.giftUsed;card.consumedValue-=l.redeem.value;if(card.status==='refunded')throw new Error('次卡已退卡，不能撤销该核销单');cards[l.cardId]=card;cv+=l.redeem.value;
@@ -577,7 +628,11 @@ function stats(from,to){
   r.byMethod={};['cash','wechat','alipay','balance'].forEach(m=>{r.byMethod[m]=sum(created,o=>orderPaid(o,m))-sum(refundEv.filter(f=>f.method===m),f=>f.amount)});
   const led=all('ledger').filter(l=>inR(l.time));
   r.cardConsume=sum(led.filter(l=>l.type==='redeem'||l.type==='revoke_redeem'),l=>l.consumeValue);
-  r.actualService=r.serviceNet+r.cardConsume;
+  r.balP=sum(created,o=>allocSum(o,'principal'))-sum(refundEv,f=>refundSplit(f,'principal'));
+  r.giftPaid=sum(created,o=>allocSum(o,'gift'))-sum(refundEv,f=>refundSplit(f,'gift'));
+  /* 实收 = 现金+微信+支付宝+会员本金（已减退款），不含赠送金和次卡 */
+  r.received=r.byMethod.cash+r.byMethod.wechat+r.byMethod.alipay+r.balP;
+  r.serviceTotal=r.received+r.giftPaid+r.cardConsume;r.actualService=r.serviceTotal;
   const recs=all('recharges').filter(x=>x.kind==='balance'||x.kind==='package');
   r.rechargeIn=sum(recs.filter(x=>x.kind==='balance'&&inR(x.time)),x=>x.principal);
   r.rechargeGift=sum(recs.filter(x=>x.kind==='balance'&&inR(x.time)),x=>x.gift);
@@ -592,7 +647,7 @@ function stats(from,to){
   r.netCash=r.cashIn-r.cashOut-r.expense;
   const valid=created.filter(o=>o.status!=='revoked');
   r.customerCount=new Set(valid.map(o=>o.customerId||('g'+o.id))).size;
-  r.orderCount=valid.length;
+  r.orderCount=valid.length;r.paidOrderCount=valid.filter(o=>o.payable>0).length;r.avgTicket=r.paidOrderCount?Math.round(r.received/r.paidOrderCount):0;
   r.newMembers=all('customers').filter(c=>c.memberSince&&inR(c.memberSince)).length;
   const cs=all('customers');r.balPrincipal=sum(cs,c=>c.principal||0);r.balGift=sum(cs,c=>c.gift||0);
   r.cardRemainValue=sum(all('countCards').filter(c=>c.status==='active'),c=>c.price-c.consumedValue);
@@ -631,40 +686,156 @@ function baseCatalog(){
   puts.packages.push({id:'pk1',name:'洗剪吹10次卡',serviceId:mxjc,price:30000,times:10,giftTimes:0,validDays:365,enabled:true},{id:'pk2',name:'护理10次送2次',serviceId:hl,price:50000,times:10,giftTimes:2,validDays:365,enabled:true},{id:'pk3',name:'洗头8次卡',serviceId:xt,price:20000,times:8,giftTimes:0,validDays:180,enabled:true});
   return puts;
 }
-async function seedFresh(demo){
+async function seedFresh(demo,onProgress){
   const puts=baseCatalog();puts.settings=[defaultSettings(demo)];
-  if(demo){puts.staff=[{id:'st1',name:'阿杰',title:'店长/发型师',commType:'percent',commValue:1000,active:true,isDemo:true},{id:'st2',name:'小美',title:'美甲美睫师',commType:'fixed',commValue:500,active:true,isDemo:true}]}
-  await commit({put:puts});
-  if(demo)await seedDemoBusiness();
+  if(demo){puts.staff=[{id:'st1',name:'阿杰',title:'店长/发型师',commType:'percent',commValue:1000,active:true,isDemo:true},{id:'st2',name:'小美',title:'美甲美睫师',commType:'fixed',commValue:500,active:true,isDemo:true},{id:'st3',name:'小林',title:'发型师',commType:'percent',commValue:800,active:true,isDemo:true}]}
+  if(!demo){await commit({put:puts});return}
+  /* 演示数据整体在内存里生成，最后一次性写入；中途出错什么都不写，内存也恢复原样 */
+  batchBegin();
+  try{await commit({put:puts});await seedDemoBusiness(onProgress)}
+  catch(e){CLOCK=null;batchAbort();try{await loadAll()}catch(x){}throw e}
 }
-async function seedDemoBusiness(){
-  const t=now();const mk=(name,phone,g,extra)=>Object.assign({id:uid(),name,phone,phone4:phone4(phone),gender:g,birthday:'',isMember:false,principal:0,gift:0,totalSpent:0,createdAt:t,lastVisit:null,note:'虚构演示客户',hairQuality:'',preference:'',isDemo:true,consent:false},extra||{});
-  const bd=new Date();bd.setDate(bd.getDate()+3);
-  const c1=mk('王女士（演示）','13800000001','女',{birthday:'1990-'+pad(bd.getMonth()+1)+'-'+pad(bd.getDate()),hairQuality:'细软、偏干',preference:'中长发、空气刘海'});
-  const c2=mk('李先生（演示）','13800000002','男',{preference:'短发、两侧推薄'});
-  const c3=mk('张小姐（演示）','13800000003','女',{lastVisit:t-90*86400000,note:'虚构演示客户，很久没来'});
-  await commit({put:{customers:[c1,c2,c3]}});
-  await opRecharge(c1.id,50000,10000,[{method:'wechat',amount:50000}],{planId:'rp2',planName:'充500送100',isDemo:true,staffId:'st1'});
-  await opBuyPackage(c2.id,'pk1',[{method:'cash',amount:30000}],{isDemo:true,staffId:'st1'});
-  await opCreateOrder({customerId:c1.id,items:[{serviceId:'s2',qty:1}],staffId:'st1',manual:0,note:'演示订单',isDemo:true},[{method:'balance',amount:4500}]);
-  const card=all('countCards').find(x=>x.customerId===c2.id);
-  await opCreateOrder({customerId:c2.id,items:[{serviceId:card.serviceId,qty:1,cardId:card.id}],staffId:'st1',manual:0,note:'演示核销',isDemo:true},[]);
-  await opCreateOrder({customerId:null,items:[{serviceId:'s3',qty:1}],staffId:'st1',manual:0,note:'演示散客',isDemo:true},[{method:'cash',amount:2800}]);
-  const d=new Date();const h=d.getHours();const at=(hh,mm)=>{const x=new Date();x.setHours(hh,mm,0,0);return x.getTime()};
-  const h1=Math.min(h+1,21),h2=Math.min(h+2,22);
+/* ---------- 演示数据：最近 12 个月（以打开当天为基准往前推） ----------
+   全部单据都调用真实的业务函数（开单、充值、买次卡、核销、退款、撤销），只是把「当前时间」拨到过去；
+   用固定随机种子，同一天打开生成的数据完全一样。客户全部标「（演示）」，是虚构的。 */
+const DEMO_SEED=20240601;
+function seededRand(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+const CNY={2024:'02-10',2025:'01-29',2026:'02-17',2027:'02-06',2028:'01-26',2029:'02-13',2030:'02-03',2031:'01-23',2032:'02-11',2033:'01-31',2034:'02-19',2035:'02-08'};
+function demoDayFactor(t){const d=new Date(t);const m=d.getMonth();
+  const MF=[1.05,0.95,0.85,0.95,1.05,0.95,1.0,0.95,1.0,1.12,0.95,1.1][m];const WF=[1.35,0.7,0.75,0.8,0.85,1.0,1.45][d.getDay()];
+  let f=MF*WF;const ny=CNY[d.getFullYear()];if(ny){const c=new Date(d.getFullYear()+'-'+ny+'T00:00:00').getTime();const k=Math.round((dayStart(t)-c)/86400000);
+    if(k>=-1&&k<=3)return 0;if(k>=-21&&k<-1)f*=1.6;else if(k>3&&k<=12)f*=0.7}
+  return f}
+async function seedDemoBusiness(onProgress){
+  const R=seededRand(DEMO_SEED);const pick=a=>a[Math.floor(R()*a.length)];
+  const wpick=ws=>{let tot=0;for(const w of ws)tot+=w[1];let x=R()*tot;for(const w of ws){x-=w[1];if(x<0)return w[0]}return ws[ws.length-1][0]};
+  const realNow=Date.now();const today=dayStart(realNow);const DAYS=365;const start=today-(DAYS-1)*86400000;
+  const tick=async(p,msg)=>{if(onProgress)onProgress(p,msg);await new Promise(r=>setTimeout(r,0))};
+  {
+  /* 客户池 */
+  const SUR='王李张刘陈杨黄赵吴周徐孙马朱胡郭何高林罗郑梁谢宋唐许韩冯邓曹彭曾萧田董袁潘于蒋蔡余杜叶程苏魏吕丁任沈姚卢姜崔钟谭陆汪范金石廖贾夏韦付方白邹孟熊秦邱江尹薛闫段雷侯龙史陶黎贺顾毛郝龚邵万钱严覃武戴莫孔向汤';
+  const custs=[];const used=new Set();let seq=10;
+  const mkCust=(t,g,extra)=>{let nm;do{nm=pick(SUR.split(''))+(g==='女'?'女士':'先生')+'（演示）'}while(used.has(nm)&&used.size<380);if(used.has(nm))nm=nm.replace('（演示）',(++seq)+'（演示）');used.add(nm);
+    const phone='13800'+String(100000+custs.length*7).slice(-6);
+    const c=Object.assign({id:uid(),name:nm,phone,phone4:phone4(phone),gender:g,birthday:'',isMember:false,principal:0,gift:0,totalSpent:0,createdAt:t,lastVisit:null,note:'虚构演示客户',hairQuality:'',preference:'',isDemo:true,consent:false},extra||{});
+    custs.push({id:c.id,g,loyal:0.4+R()*1.6,since:t,stopAt:null});return c};
+  const bd=new Date(realNow);bd.setDate(bd.getDate()+3);
+  const fixed=[mkCust(start-30*86400000,'女',{name:'王女士（演示）',phone:'13800000001',phone4:'0001',birthday:'1990-'+pad(bd.getMonth()+1)+'-'+pad(bd.getDate()),hairQuality:'细软、偏干',preference:'中长发、空气刘海'}),
+    mkCust(start-30*86400000,'男',{name:'李先生（演示）',phone:'13800000002',phone4:'0002',preference:'短发、两侧推薄'}),
+    mkCust(start-30*86400000,'女',{name:'张小姐（演示）',phone:'13800000003',phone4:'0003',note:'虚构演示客户，很久没来'})];
+  custs[0].loyal=2.2;custs[1].loyal=2;custs[2].stopAt=today-90*86400000;
+  const first=[...fixed];for(let i=0;i<45;i++)first.push(mkCust(start-(30+Math.floor(R()*300))*86400000,R()<0.62?'女':'男'));
+  await commit({put:{customers:first}});
+  const W_SVC={女:[['s2',30],['s1',12],['s5',7],['s6',7],['s7',10],['s8',10],['s9',4],['s10',11],['s11',6],['s12',5]],男:[['s4',58],['s3',20],['s5',10],['s7',4],['s9',4],['s12',2],['s8',2]]};
+  const W_GUEST={女:[['s2',30],['s1',14],['s5',10],['s6',5],['s7',7],['s10',12],['s11',5],['s12',8]],男:[['s4',60],['s3',25],['s5',12],['s12',2]]};
+  const staffFor=sid=>['s10','s11','s12'].includes(sid)?'st2':(R()<0.6?'st1':'st3');
+  const payM=()=>wpick([['wechat',50],['alipay',28],['cash',22]]);
+  const plan=()=>wpick([['rp1',52],['rp2',34],['rp3',14]]);
+  const PK={s4:'pk1',s8:'pk2',s5:'pk3'};
+  const balOf=id=>{const c=D.customers[id];return c&&!memberExpired(c)?(c.principal||0)+(c.gift||0):0};
+  const activeCard=(id,sid)=>all('countCards').find(k=>k.customerId===id&&k.serviceId===sid&&k.status==='active'&&k.remainingPaid+k.remainingGift>0&&!(k.expireAt&&k.expireAt<dayStart(now())));
+  const recent=[];let refundedRecharge=0;
+  const OPEN=10*3600000,CLOSE=21*3600000; /* 与默认营业时间 10:00-21:00 一致 */
+  const weekStart=today-((new Date(today).getDay()+6)%7)*86400000;
+  const isPastWeek=day=>day>=weekStart&&day<today;
+  const isYest=day=>day===today-86400000;
+  const isTodayDay=day=>day===today;
+  for(let di=0;di<DAYS;di++){const day=start+di*86400000;let f=demoDayFactor(day+12*3600000);
+    if(di%7===0)await tick(di/DAYS*0.85,'正在生成演示数据：'+dstr(day));
+    /* 支出 */
+    const dd=new Date(day);const ex=[];
+    if(dd.getDate()===1)ex.push(['房租水电',500000,'店面房租（演示）']);
+    if(dd.getDate()===10)ex.push(['房租水电',60000+Math.round(R()*60)*1000,'水电费（演示）']);
+    if(dd.getDate()===15)ex.push(['工资',850000,'员工工资（演示）']);
+    if(dd.getDay()===1)ex.push(['进货耗材',30000+Math.round(R()*60)*1000,'洗护用品、染膏补货（演示）']);
+    if(R()<0.03)ex.push(['其他',5000+Math.round(R()*20)*1000,'店内杂项（演示）']);
+    if(ex.length&&!(isTodayDay(day)&&realNow<day+11*3600000))await commit({put:{expenses:ex.map(x=>({id:uid(),time:day+11*3600000,date:dstr(day),amount:x[1],category:x[0],note:x[2],isDemo:true}))}});
+    if(di===DAYS-20&&!activeCard(fixed[1].id,'s4')){CLOCK=day+OPEN;await opBuyPackage(fixed[1].id,'pk1',[{method:'wechat',amount:D.packages.pk1.price}],{isDemo:true,staffId:'st1'});CLOCK=null}
+    /* 昨天、本周已过的营业日、以及已开门的今天：即使碰到春节店休，也按正常营业补齐（演示优先有数） */
+    const mustFull=isYest(day)||isPastWeek(day);
+    const todayOpen=isTodayDay(day)&&realNow>=day+OPEN;
+    if(f===0&&mustFull)f=1;if(f===0&&todayOpen)f=1;
+    if(f===0)continue;
+    if(isTodayDay(day)&&realNow<day+OPEN)continue; /* 开门前不生成今天（含未来）的单 */
+    /* 新客 */
+    const nNew=Math.floor(R()*1.0*f+0.3*R());for(let k=0;k<nNew;k++)await commit({put:{customers:[mkCust(day+9*3600000,R()<0.62?'女':'男')]}});
+    const dayEnd=isTodayDay(day)?Math.min(realNow,day+CLOSE):day+CLOSE;
+    const dayOpen=day+OPEN;
+    /* 今天开门后先固定放 3 种单：散客现金、会员余额、次卡核销，保证今日实收不为 0 */
+    if(todayOpen){
+      const span=Math.max(0,dayEnd-dayOpen);
+      const at=i=>Math.min(dayEnd,dayOpen+Math.max(1000,(i+1)*Math.max(20000,Math.min(180000,span/5))));
+      let tA=at(0),tB=Math.max(at(1),tA+1000),tC=Math.max(at(2),tB+1000);
+      const clamp=t=>Math.min(dayEnd,Math.max(dayOpen,t));
+      CLOCK=clamp(tA);await opCreateOrder({customerId:null,items:[{serviceId:'s4',qty:1}],staffId:'st1',manual:0,note:'演示散客',isDemo:true},[{method:'cash',amount:D.services.s4.price}]);
+      const wid=fixed[0].id;const need=quote({customerId:wid,items:[{serviceId:'s2',qty:1}],manual:0}).payable;
+      if(balOf(wid)<need){const rp=D.rechargePlans.rp1;const rt=clamp(tB-30000);CLOCK=rt<dayOpen?dayOpen:rt;if(CLOCK<=dayEnd)await opRecharge(wid,rp.principal,rp.gift,[{method:'wechat',amount:rp.principal}],{planId:rp.id,planName:rp.name,isDemo:true,staffId:'st1'})}
+      CLOCK=clamp(tB);const qW=quote({customerId:wid,items:[{serviceId:'s2',qty:1}],manual:0});if(!qW.errs.length&&balOf(wid)>=qW.payable)await opCreateOrder({customerId:wid,items:[{serviceId:'s2',qty:1}],staffId:'st1',manual:0,note:'演示会员余额',isDemo:true},[{method:'balance',amount:qW.payable}]);
+      const lid=fixed[1].id;if(!activeCard(lid,'s4')){const rt=clamp(tC-30000);CLOCK=rt<dayOpen?dayOpen:rt;if(CLOCK<=dayEnd)await opBuyPackage(lid,'pk1',[{method:'wechat',amount:D.packages.pk1.price}],{isDemo:true,staffId:'st1'})}
+      const k4=activeCard(lid,'s4');CLOCK=clamp(tC);if(k4)await opCreateOrder({customerId:lid,items:[{serviceId:'s4',qty:1,cardId:k4.id}],staffId:'st1',manual:0,note:'演示核销',isDemo:true},[]);
+      CLOCK=null}
+    let n=Math.round(10*f*(0.8+R()*0.4));
+    if(mustFull)n=Math.max(n,8);
+    if(isTodayDay(day)){const frac=Math.max(0.08,(dayEnd-dayOpen)/11/3600000);n=Math.max(0,Math.round(n*frac))}
+    const slots=[];for(let k=0;k<n;k++)slots.push(dayOpen+Math.floor(R()*Math.max(1,(dayEnd-dayOpen)/60000))*60000);slots.sort((a,b)=>a-b);
+    for(const t of slots){if(t>realNow)break;CLOCK=t;
+      const guest=R()<0.42;let cid=null,g=R()<0.6?'女':'男';
+      if(!guest){const pool=custs.filter(c=>c.since<=t&&!(c.stopAt&&t>c.stopAt));let tot=0;pool.forEach(c=>tot+=c.loyal*(D.customers[c.id].isMember?2.2:1));let x=R()*tot;let ch=pool[pool.length-1];for(const c of pool){x-=c.loyal*(D.customers[c.id].isMember?2.2:1);if(x<0){ch=c;break}}cid=ch.id;g=ch.g}
+      const items=[];const sid=wpick((guest?W_GUEST:W_SVC)[g]);items.push({serviceId:sid,qty:1});
+      if(R()<0.13){const add=g==='女'?wpick([['s8',4],['s12',3],['s5',2],['s10',2]]):wpick([['s5',3],['s12',1],['s9',1]]);if(add!==sid)items.push({serviceId:add,qty:1})}
+      const staffId=staffFor(sid);
+      if(cid){/* 买次卡 */
+        for(const it of items){if(PK[it.serviceId]&&!activeCard(cid,it.serviceId)&&R()<(it.serviceId==='s8'?0.12:0.06)){CLOCK=t-60000;await opBuyPackage(cid,PK[it.serviceId],[{method:payM(),amount:D.packages[PK[it.serviceId]].price}],{isDemo:true,staffId});CLOCK=t}
+          const k=activeCard(cid,it.serviceId);if(k)it.cardId=k.id}
+        /* 充值 */
+        const c=D.customers[cid];const est=quote({customerId:cid,items,manual:0}).payable;
+        if((!c.isMember&&R()<0.07)||(c.isMember&&balOf(cid)<Math.max(est,5000)&&R()<0.45&&c.principal+c.gift>=0&&(D.customers[cid].principal||0)<200000)){const rp=D.rechargePlans[plan()];CLOCK=t-60000;await opRecharge(cid,rp.principal,rp.gift,[{method:payM(),amount:rp.principal}],{planId:rp.id,planName:rp.name,isDemo:true,staffId});CLOCK=t}}
+      const cart={customerId:cid,items,staffId,manual:0,note:'',isDemo:true};
+      let q=quote(cart);if(q.errs.length)continue;
+      if(!cid&&q.payable>1000&&q.payable%1000&&R()<0.25){cart.manual=q.payable%1000;q=quote(cart)}
+      let pays=[];if(q.payable>0){const bal=cid?balOf(cid):0;
+        if(bal>=q.payable&&R()<0.92)pays=[{method:'balance',amount:q.payable}];
+        else if(bal>0&&bal<q.payable&&R()<0.8)pays=[{method:'balance',amount:bal},{method:payM(),amount:q.payable-bal}];
+        else pays=[{method:payM(),amount:q.payable}]}
+      const o=await opCreateOrder(cart,pays);recent.push(o.id);
+      /* 少量退款、撤销（当天晚些时候处理） */
+      const r=R();
+      if(r<0.004&&q.payable>0){CLOCK=t+30*60000;if(CLOCK<realNow)await opRevokeOrder(o.id,'演示：开错单，撤销重开')}
+      else if(r<0.010&&q.payable>=3000){const p0=pays[0];const amt=Math.min(p0.amount,1000*(1+Math.floor(R()*3)));CLOCK=t+90*60000;if(CLOCK<realNow)await opRefundOrder(o.id,p0.method,amt,'演示：顾客对效果不太满意，部分退款')}
+      CLOCK=null}
+    /* 一年里有两笔充值退款（演示「退卡」规则） */
+    if((di===120||di===260)&&refundedRecharge<2){const rc=all('recharges').filter(x=>x.kind==='balance'&&x.status==='active'&&x.principalLeft>0&&x.time<day).sort((a,b)=>a.time-b.time)[0];
+      if(rc){CLOCK=day+20*3600000;await opRefundRecharge(rc.id,'wechat','演示：顾客搬家，退卡');refundedRecharge++;const cc=custs.find(c=>c.id===rc.customerId);if(cc)cc.stopAt=day}}
+  }
+  CLOCK=null;
+  /* 今天的预约 */
+  const h=new Date(realNow).getHours();const at=(hh,mm)=>{const x=new Date(realNow);x.setHours(hh,mm,0,0);return x.getTime()};
+  const h1=h<10?10:Math.min(h+1,21),h2=h<10?11:Math.min(h+2,22);const c3=D.customers[fixed[2].id];
   await commit({put:{appointments:[
-    {id:uid(),time:at(h1,0),date:dstr(t),customerId:c3.id,name:c3.name,phone:c3.phone,serviceIds:['s2'],staffId:'st1',seat:'2',duration:60,status:'booked',note:'演示预约（虚构）',isDemo:true},
-    {id:uid(),time:at(h2,30),date:dstr(t),customerId:null,name:'赵先生（演示）',phone:'13800000004',serviceIds:['s4'],staffId:'st1',seat:'3',duration:40,status:'booked',note:'演示预约（虚构）',isDemo:true}]}});
+    {id:uid(),time:at(h1,0),date:dstr(realNow),customerId:c3.id,name:c3.name,phone:c3.phone,serviceIds:['s2'],staffId:'st1',seat:'2',duration:60,status:'booked',note:'演示预约（虚构）',isDemo:true},
+    {id:uid(),time:at(h2,30),date:dstr(realNow),customerId:null,name:'赵先生（演示）',phone:'13800000004',serviceIds:['s4'],staffId:'st3',seat:'3',duration:40,status:'booked',note:'演示预约（虚构）',isDemo:true}]}});
+  await tick(0.86,'正在保存到本机…');
+  await batchFlush(p=>{if(onProgress)onProgress(0.86+0.14*p,'正在保存到本机…')});
+  }
 }
+/* 进度遮罩：生成演示数据时显示，避免看起来卡死 */
+function progressOverlay(title){let el=document.getElementById('seedProg');if(!el){el=document.createElement('div');el.id='seedProg';el.innerHTML='<div class="seedbox"><b></b><div class="bar"><i></i></div><div class="small muted" id="seedMsg"></div></div>';document.body.appendChild(el)}
+  $('b',el).textContent=title;return {set(p,msg){$('.bar i',el).style.width=Math.round(p*100)+'%';$('#seedMsg',el).textContent=(msg||'')+' '+Math.round(p*100)+'%'},close(){el.remove()}}}
+async function loadDemoWithProgress(title){const pg=progressOverlay(title||'正在载入演示数据');const t0=performance.now();
+  try{await seedFresh(true,(p,m)=>pg.set(p,m))}finally{pg.close()}
+  const ms=Math.round(performance.now()-t0);window.__demoLoadMs=ms;return ms}
 async function clearDemo(){
   const demoC=new Set(all('customers').filter(c=>c.isDemo).map(c=>c.id));
   const del={customers:[...demoC],orders:all('orders').filter(o=>o.isDemo||demoC.has(o.customerId)).map(o=>o.id),recharges:all('recharges').filter(r=>r.isDemo||demoC.has(r.customerId)).map(r=>r.id),countCards:all('countCards').filter(c=>demoC.has(c.customerId)).map(c=>c.id),ledger:all('ledger').filter(l=>demoC.has(l.customerId)).map(l=>l.id),appointments:all('appointments').filter(a=>a.isDemo||demoC.has(a.customerId)).map(a=>a.id),staff:all('staff').filter(s=>s.isDemo).map(s=>s.id),expenses:all('expenses').filter(e=>e.isDemo).map(e=>e.id)};
   const ph=(await idbAll('photos')).filter(p=>demoC.has(p.customerId)).map(p=>p.id);const ds=(await idbAll('designs')).filter(p=>demoC.has(p.customerId)).map(p=>p.id);
   del.photos=ph;del.designs=ds;
+  /* 演示单号计数器：没有剩余单据再用到的就删掉，正式单号从 001 开始 */
+  const dO=new Set(del.orders),dR=new Set(del.recharges);const left=[...all('orders').filter(o=>!dO.has(o.id)).map(o=>o.no),...all('recharges').filter(r=>!dR.has(r.id)).map(r=>r.no)];
+  del.meta=all('meta').filter(m=>/^no_/.test(m.id)&&!left.some(n=>n&&n.startsWith(m.id.slice(3)))).map(m=>m.id);
   const st=clone(S());st.demo=false;st.seatState={};if(st.storeName==='赫也造型')st.storeName='我的门店';if(/演示/.test(st.phone||''))st.phone='';if(/演示/.test(st.address||''))st.address='';
   await commit({put:{settings:[st]},del});
 }
-async function clearAll(){await commit({clear:STORES.filter(s=>s!=='aiConfig')});await seedFresh(false)}
+async function clearAll(withKey){await commit({clear:STORES.filter(s=>withKey||s!=='aiConfig')});await seedFresh(false)}
 
 /* ================= 界面框架 ================= */
 const UI={tab:'home',stack:[],cart:null,orderFilter:{range:'today',status:'all',q:''},custQ:'',custFilter:'all',ledgerRange:'today',ledgerFrom:'',ledgerTo:'',cashierTab:'new',cat:'all'};
@@ -711,8 +882,9 @@ function closeSheet(el){
 function closeAllSheets(){while(SHEETS.length)closeSheet()}
 function topSheet(){return SHEETS.length?SHEETS[SHEETS.length-1].el:null}
 function confirmBox(o){return new Promise(res=>{let done=false;
-  const m=openSheet({title:o.title||'请确认',body:'<div style="font-size:16px">'+(o.html||esc(o.text||''))+'</div>'+(o.input?'<label class="f" style="margin-top:12px"><span>'+esc(o.input)+'</span><input class="inp" id="cfmInput" placeholder="'+esc(o.placeholder||'')+'"></label>':''),
+  const m=openSheet({title:o.title||'请确认',body:'<div style="font-size:16px">'+(o.html||esc(o.text||''))+'</div>'+(o.input?'<label class="f" style="margin-top:12px" id="cfmLab"><span>'+esc(o.input)+'</span><input class="inp" id="cfmInput" placeholder="'+esc(o.placeholder||'')+'" '+(o.pin?'type="password" inputmode="numeric" maxlength="4" autocomplete="off"':'')+'></label>':'')+(o.extra||''),
     foot:'<button class="btn ghost" data-act="cfmNo">取消</button><button class="btn '+(o.danger?'danger':'')+'" data-act="cfmYes">'+esc(o.ok||'确定')+'</button>',
+    onOpen:m=>{const inp=$('#cfmInput',m);if(!inp)return;setTimeout(()=>{try{inp.focus()}catch(e){}const sb=$('.sb',m);if(sb){const ir=inp.getBoundingClientRect(),fr=($('.sf',m)||{}).getBoundingClientRect?.()||{top:innerHeight},sr=sb.getBoundingClientRect();const hide=Math.max(0,ir.bottom-Math.min(sr.bottom,fr.top||sr.bottom)+12);if(hide)sb.scrollTop+=hide;inp.scrollIntoView({block:'nearest',inline:'nearest'})}},40)},
     onClose:()=>{if(!done){done=true;res(false)}}});
   m._cfm=v=>{if(o.input&&v){const iv=$('#cfmInput',m).value.trim();if(o.must&&iv!==o.must){toast('请输入「'+o.must+'」确认');return}done=true;closeSheet(m);res(iv);return}done=true;closeSheet(m);res(v)};
 })}
@@ -746,31 +918,36 @@ function memberTags(c){if(!c)return '<span class="tag gray">散客</span>';let s
 function searchCustomers(q){q=(q||'').trim();const cs=all('customers');if(!q)return cs.sort((a,b)=>(b.lastVisit||b.createdAt||0)-(a.lastVisit||a.createdAt||0));
   const d=q.replace(/\D/g,'');return cs.filter(c=>(c.name||'').includes(q)||(d&&(c.phone||'').includes(d))||(d.length===4&&c.phone4===d)).sort((a,b)=>(b.lastVisit||0)-(a.lastVisit||0))}
 function custCards(cid){return all('countCards').filter(c=>c.customerId===cid&&c.status==='active'&&c.remainingPaid+c.remainingGift>0)}
-function custRow(c,act,extra){const cards=custCards(c.id);return '<div class="item tap" data-act="'+act+'" data-id="'+c.id+'"><div class="av">'+esc((c.name||'?').slice(0,1))+'</div><div class="grow"><div class="t">'+esc(c.name||'未命名')+' '+memberTags(c)+'</div><div class="d">'+esc(c.phone||'无手机号')+(c.lastVisit?' · 最近 '+dstr(c.lastVisit):'')+'</div></div><div class="r">'+(c.isMember?'<div class="money" style="font-weight:600">'+money((c.principal||0)+(c.gift||0))+'</div>':'')+(cards.length?'<div class="small muted">次卡 '+sum(cards,x=>x.remainingPaid+x.remainingGift)+' 次</div>':'')+(extra||'')+'</div></div>'}
+function custRow(c,act,extra){const cards=custCards(c.id);return '<div class="item tap" data-act="'+act+'" data-id="'+c.id+'"><div class="av">'+esc((c.name||'?').slice(0,1))+'</div><div class="grow"><div class="t tags"><span class="nm">'+esc(c.name||'未命名')+'</span>'+memberTags(c)+'</div><div class="d">'+esc(c.phone||'无手机号')+(c.lastVisit?' · 最近 '+dstr(c.lastVisit):'')+'</div></div><div class="r">'+(c.isMember?'<div class="money" style="font-weight:600">'+money((c.principal||0)+(c.gift||0))+'</div>':'')+(cards.length?'<div class="small muted">次卡 '+sum(cards,x=>x.remainingPaid+x.remainingGift)+' 次</div>':'')+(extra||'')+'</div></div>'}
 
 /* ---------- 选择模式 ---------- */
 VIEWS.modeSelect=()=>({html:'<div class="modehero"><h1>AI 美业经营助手</h1><p class="muted">V'+APP_VERSION+' · 选择使用方式（以后可以在设置里切换）</p>'+
  '<button class="modecard" data-act="pickMode" data-mode="store"><span class="ic">'+ic('store')+'</span><span><b>门店经营模式</b><span class="muted">老板和理发师用：客户、会员储值、收银、账本、预约、AI 发型设计</span></span></button>'+
  '<button class="modecard" data-act="pickMode" data-mode="personal"><span class="ic">'+ic('magic')+'</span><span><b>个人发型设计模式</b><span class="muted">普通顾客用：拍照设计发型、生成个人形象报告，看不到任何门店数据</span></span></button>'+
  (DB.mode!=='idb'?'<div class="banner bad">⚠ 现在的打开方式不能保存数据（'+esc(DB.error)+'），可以试用，但关闭页面后会丢失。建议用 Chrome 或 Edge 打开。</div>':'')+
- '<p class="small muted">数据只保存在这台设备的这个浏览器里，不会上传到任何服务器。</p></div>'});
-ACT.pickMode=async el=>{const st=clone(S());st.mode=el.dataset.mode;await commit({put:{settings:[st]}});UI.tab=st.mode==='personal'?'pdesign':'home';UI.stack=[];render()};
+ '<p class="small muted">经营数据只保存在这台设备的这个浏览器里。只有使用 AI 功能时，照片会发给你在设置里填写的 AI 服务商。</p></div>'});
+ACT.pickMode=async el=>{const st=clone(S());st.mode=el.dataset.mode;await commit({put:{settings:[st]}});UI.tab=st.mode==='personal'?'pdesign':'home';UI.stack=[];await loadDraft();render()};
 
 /* ---------- 工作台 ---------- */
-function todayRange(){const f=dayStart(now());return [f,f+86400000]}
+function storeOpenOffset(){const m=/(\d{1,2}):(\d{2})/.exec(String((S().hours||'10:00-21:00')));return m?((+m[1])*3600+(+m[2])*60)*1000:10*3600000}
+/* 演示数据 + 还没到开门时间：首页「今日」和账本日报改看昨天（真实数据今日为 0 就是 0） */
+function demoUseYesterdayRef(){return !!(S().demo)&&now()<dayStart(now())+storeOpenOffset()}
+function todayRange(){const f=dayStart(now());return demoUseYesterdayRef()?[f-86400000,f]:[f,f+86400000]}
 VIEWS.home=()=>{
-  const st=S();const [f,t]=todayRange();const r=stats(f,t);
+  const st=S();const [f,t]=todayRange();const r=stats(f,t);const yref=demoUseYesterdayRef();
   const logo=st.logo?'<img class="logo" src="'+st.logo+'" alt="">':'<span class="logo">'+esc((st.storeName||'店').slice(0,1))+'</span>';
   let h='';
-  if(st.demo)h+='<div class="banner warn"><div class="grow">当前是<b>虚构的演示数据</b>（赫也造型）。正式使用前到「我的 → 数据备份与安全」一键清除。</div></div>';
+  if(st.demo&&yref)h+='<div class="banner warn" data-demo-ref="yesterday"><div class="grow">当前是<b>虚构的演示数据</b>。还没开门，下面是昨天的数据供参考。正式使用请到「我的」里清除演示。</div></div>';
+  else if(st.demo)h+='<div class="banner warn"><div class="grow">当前是<b>虚构的演示数据</b>（赫也造型）。正式使用前到「我的 → 数据备份与安全」一键清除。</div></div>';
+  else if(yref)h+='<div class="banner info" data-demo-ref="yesterday"><div class="grow">还没开门，下面是昨天的数据供参考。</div></div>';
   h+='<div class="search">'+ic('search')+'<input id="homeQ" placeholder="姓名 / 手机号 / 后4位 查会员" data-input="homeSearch" autocomplete="off"></div><div id="homeRes"></div>';
   const q=[['quickOrder','快速开单','order'],['quickRecharge','会员充值','wallet'],['quickRedeem','消费核销','ticket'],['newCustomer','新增客户','userplus'],['aiDesign','AI 发型设计','magic'],seatsOn()?['newAppt','预约登记','cal']:['goOrders','历史订单','list']];
   h+='<div class="quick">'+q.map(x=>'<button data-act="'+x[0]+'"><span class="ic">'+ic(x[2])+'</span>'+x[1]+'</button>').join('')+'</div>';
-  h+='<div class="cols"><div><div class="card" data-act="tab" data-tab="ledger" style="cursor:pointer"><h3>今日营业<span class="more">账本 ›</span></h3><div class="stats">'+
-   '<div class="stat"><div class="l">服务收入</div><div class="v money" data-stat="home.serviceNet">'+money(r.serviceNet)+'</div><div class="s">另有次卡消耗 '+money(r.cardConsume)+'</div></div>'+
-   '<div class="stat"><div class="l">充值/次卡预收</div><div class="v money" data-stat="home.prepaidNet">'+money(r.prepaidNet)+'</div><div class="s">不计入营业额</div></div>'+
+  h+='<div class="cols"><div><div class="card" data-act="tab" data-tab="ledger" style="cursor:pointer"><h3>'+(yref?'昨日营业（参考）':'今日营业')+'<span class="more">账本 ›</span></h3><div class="stats">'+
+   '<div class="stat"><div class="l">'+(yref?'昨日实收':'今日实收')+'</div><div class="v money" data-stat="home.received">'+money(r.received)+'</div><div class="s">顾客实付：现金、微信、支付宝、会员本金（已减退款）'+(yref?' · 昨天 '+dstr(f):'')+'</div></div>'+
+   '<div class="stat"><div class="l">会员预收</div><div class="v money" data-stat="home.prepaidNet">'+money(r.prepaidNet)+'</div><div class="s">充值和买次卡，不算实收</div></div>'+
    '<div class="stat"><div class="l">到店人数</div><div class="v">'+r.customerCount+'</div></div>'+
-   '<div class="stat"><div class="l">新增会员</div><div class="v">'+r.newMembers+'</div></div></div></div>';
+   '<div class="stat"><div class="l">新增会员</div><div class="v">'+r.newMembers+'</div></div></div>'+((r.giftPaid||r.cardConsume)?'<div class="small muted" style="margin-top:8px">另有 赠送金抵扣 '+money(r.giftPaid)+'、次卡消耗 '+money(r.cardConsume)+'（都不算实收）</div>':'')+'</div>';
   h+=remindCard();
   h+='</div><div>';
   if(seatsOn()){h+='<div class="card"><h3>工位状态<button class="more" data-act="go" data-view="appts">预约管理 ›</button></h3><div class="seats">'+seatList().map(s=>'<button class="seat '+s.cls+'" data-act="seatTap" data-seat="'+s.no+'"><b>'+s.no+' 号位</b><span><i class="dot"></i>'+s.label+'</span></button>').join('')+'</div></div>';
@@ -791,7 +968,7 @@ function reminders(){const st=S();const cs=all('customers');const t=now();const 
 function seatList(){const st=S();const n=st.seats||0;const res=[];const ap=all('appointments').filter(a=>a.date===dstr(now())&&a.status==='booked');
   for(let i=1;i<=n;i++){const k=String(i);const ss=(st.seatState||{})[k];if(ss)res.push({no:k,cls:'serving',label:'服务中 · '+(ss.name||'')});else{const a=ap.filter(x=>x.seat===k).sort((a,b)=>a.time-b.time)[0];res.push(a?{no:k,cls:'booked',label:'已预约 '+hm(a.time)}:{no:k,cls:'',label:'空闲'})}}return res}
 function apptRow(a){const names=(a.serviceIds||[]).map(i=>D.services[i]?D.services[i].name:'').filter(Boolean).join('、');
-  return '<div class="item"><div class="grow"><div class="t">'+hm(a.time)+' · '+esc(a.name||custName(a.customerId))+(a.isDemo?' <span class="tag warn">演示</span>':'')+'</div><div class="d">'+esc(names||'未选项目')+(a.staffId&&D.staff[a.staffId]?' · '+esc(D.staff[a.staffId].name):'')+(a.seat?' · '+a.seat+'号位':'')+' · 约'+(a.duration||0)+'分钟</div></div><div class="r btns" style="flex-wrap:nowrap"><button class="btn sm" data-act="apptArrive" data-id="'+a.id+'">到店开单</button><button class="btn sm ghost" data-act="apptCancel" data-id="'+a.id+'">取消</button></div></div>'}
+  return '<div class="item"><div class="grow"><div class="t wrap">'+hm(a.time)+' · '+esc(a.name||custName(a.customerId))+(a.isDemo?' <span class="tag warn">演示</span>':'')+'</div><div class="d">'+esc(names||'未选项目')+(a.staffId&&D.staff[a.staffId]?' · '+esc(D.staff[a.staffId].name):'')+(a.seat?' · '+a.seat+'号位':'')+' · 约'+(a.duration||0)+'分钟</div></div><div class="r btns" style="flex-wrap:nowrap"><button class="btn sm" data-act="apptArrive" data-id="'+a.id+'">到店开单</button><button class="btn sm ghost" data-act="apptCancel" data-id="'+a.id+'">取消</button></div></div>'}
 INPUT.homeSearch=el=>{const q=el.value.trim();const box=$('#homeRes');if(!q){box.innerHTML='';return}const rs=searchCustomers(q).slice(0,8);
   box.innerHTML='<div class="card">'+(rs.length?'<div class="list">'+rs.map(c=>custRow(c,'openCustomer')).join('')+'</div>':'<div class="empty">没找到「'+esc(q)+'」<br><button class="btn sm sec" data-act="newCustomer" data-name="'+esc(q)+'" style="margin-top:8px">新增这个客户</button></div>')+'</div>'};
 ACT.focusSearch=()=>{const i=$('#homeQ');if(i){i.focus();i.scrollIntoView({block:'center'})}};
@@ -854,7 +1031,7 @@ VIEWS.customer=p=>{
    '<div class="btns" style="margin-top:12px"><button class="btn" data-act="custOrder" data-id="'+c.id+'">开单</button><button class="btn sec" data-act="custRecharge" data-id="'+c.id+'">充值</button><button class="btn sec" data-act="custPackage" data-id="'+c.id+'">买次卡</button>'+(custCards(c.id).length?'<button class="btn sec" data-act="custRedeem" data-id="'+c.id+'">核销</button>':'')+'</div></div>';
   if(cards.length)h+='<div class="card"><h3>次卡</h3><div class="list">'+cards.map(k=>'<div class="item tap" data-act="cardDetail" data-id="'+k.id+'"><div class="grow"><div class="t">'+esc(k.name)+' '+(k.status==='refunded'?'<span class="tag gray">已退卡</span>':(k.expireAt&&k.expireAt<dayStart(now())?'<span class="tag bad">已过期</span>':''))+'</div><div class="d">'+esc(D.services[k.serviceId]?D.services[k.serviceId].name:'')+' · 付费剩 '+k.remainingPaid+'/'+k.paidTimes+' 次'+(k.giftTimes?' · 赠送剩 '+k.remainingGift+'/'+k.giftTimes+' 次':'')+(k.expireAt?' · 至 '+dstr(k.expireAt):'')+'</div></div><div class="r"><b class="big" style="font-size:22px" data-stat="card.remain">'+(k.remainingPaid+k.remainingGift)+'</b> 次</div></div>').join('')+'</div></div>';
   const tabs=[['ledger','流水'],['orders','订单'],['recharges','充值'],['photos','照片'],['designs','AI设计'],['info','资料']];
-  h+='<div class="tabs">'+tabs.map(t=>'<button class="'+(tab===t[0]?'on':'')+'" data-act="custTab" data-id="'+c.id+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div class="card" id="custTabBody">';
+  h+='<div class="tabs grid3">'+tabs.map(t=>'<button class="'+(tab===t[0]?'on':'')+'" data-act="custTab" data-id="'+c.id+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div class="card" id="custTabBody">';
   if(tab==='ledger'){const ls=all('ledger').filter(l=>l.customerId===c.id).sort((a,b)=>b.time-a.time);
     h+=ls.length?'<div class="list">'+ls.map(ledgerRow).join('')+'</div>':'<div class="empty">还没有余额或次数变动</div>'}
   if(tab==='orders'){const os=all('orders').filter(o=>o.customerId===c.id).sort((a,b)=>b.time-a.time);h+=os.length?'<div class="list">'+os.map(orderRow).join('')+'</div>':'<div class="empty">还没有消费记录</div>'}
@@ -900,9 +1077,9 @@ VIEWS.cashier=()=>{
   const cart=UI.cart;const c=cart.customerId?D.customers[cart.customerId]:null;const q=quote(cart);
   let h=tabs;
   h+='<div class="card"><div class="row"><div class="av">'+(c?esc(c.name.slice(0,1)):'散')+'</div><div class="grow"><div class="t" style="font-weight:600">'+(c?esc(c.name):'散客')+' '+memberTags(c)+'</div><div class="small muted">'+(c?(c.isMember?'余额 '+money((c.principal||0)+(c.gift||0))+(isActiveMember(c)?' · 享会员价/折扣':' · 已过期，不享会员价'):'非会员按原价'):'点右侧选择会员，自动用会员价')+'</div></div><button class="btn sm sec" data-act="cartPickCustomer">'+(c?'换人':'选会员')+'</button></div></div>';
-  if(cart.appointmentId||cart.seat)h+='<div class="banner info">'+(cart.appointmentId?'来自预约 ':'')+(cart.seat?cart.seat+' 号位':'')+'，结账后自动完成预约/释放工位</div>';
+  if(cart.appointmentId||cart.seat)h+='<div class="banner info">'+[cart.appointmentId?'来自预约':'',cart.seat?cart.seat+' 号位':''].filter(Boolean).join(' · ')+'，结账后自动'+(cart.appointmentId?'完成预约':'')+(cart.appointmentId&&cart.seat?'、':'')+(cart.seat?'释放工位':'')+'</div>';
   const cats=sorted('categories').filter(x=>x.enabled&&all('services').some(s=>s.categoryId===x.id&&s.enabled));
-  h+='<div class="tabs"><button class="'+(UI.cat==='all'?'on':'')+'" data-act="cashCat" data-c="all">全部</button>'+cats.map(x=>'<button class="'+(UI.cat===x.id?'on':'')+'" data-act="cashCat" data-c="'+x.id+'">'+esc(x.name)+'</button>').join('')+'</div>';
+  h+='<div class="tabs wrap"><button class="'+(UI.cat==='all'?'on':'')+'" data-act="cashCat" data-c="all">全部</button>'+cats.map(x=>'<button class="'+(UI.cat===x.id?'on':'')+'" data-act="cashCat" data-c="'+x.id+'">'+esc(x.name)+'</button>').join('')+'</div>';
   const svcs=sorted('services').filter(s=>s.enabled&&(UI.cat==='all'||s.categoryId===UI.cat));
   const member=isActiveMember(c);
   h+='<div class="svc">'+(svcs.length?svcs.map(s=>{const n=sum(cart.items.filter(i=>i.serviceId===s.id),i=>i.qty);const pl=priceLine(s,1,member);
@@ -934,27 +1111,39 @@ function syncCartInputs(){const m=$('#cartManual');if(m){const v=m.value.trim();
 function summaryHtml(q){
   const memLines=q.lines.filter(l=>l.mode==='member'),disLines=q.lines.filter(l=>l.mode==='discount');
   return '<div class="kv"><span>原价合计</span><span class="money">'+money(q.originalTotal)+'</span></div>'+
-   (memLines.length?'<div class="kv"><span>会员价优惠</span><span class="money neg">-'+yuan(sum(memLines,l=>l.lineOriginal-l.lineFinal))+'</span></div>':'')+
-   (disLines.length?'<div class="kv"><span>会员折扣优惠</span><span class="money neg">-'+yuan(sum(disLines,l=>l.lineOriginal-l.lineFinal))+'</span></div>':'')+
-   (q.cardDeduct?'<div class="kv"><span>次卡抵扣</span><span class="money neg">-'+yuan(q.cardDeduct)+'</span></div>':'')+
-   (q.manual?'<div class="kv"><span>手动优惠</span><span class="money neg">-'+yuan(q.manual)+'</span></div>':'')+
+   (memLines.length?'<div class="kv"><span>会员价优惠</span><span class="money neg">'+negMoney(sum(memLines,l=>l.lineOriginal-l.lineFinal))+'</span></div>':'')+
+   (disLines.length?'<div class="kv"><span>会员折扣优惠</span><span class="money neg">'+negMoney(sum(disLines,l=>l.lineOriginal-l.lineFinal))+'</span></div>':'')+
+   (q.cardDeduct?'<div class="kv"><span>次卡抵扣</span><span class="money neg\">'+negMoney(q.cardDeduct)+'</span></div>':'')+
+   (q.manual?'<div class="kv"><span>手动优惠</span><span class="money neg\">'+negMoney(q.manual)+'</span></div>':'')+
    '<div class="kv total"><span>应收</span><span class="money" data-stat="co.payable">'+money(q.payable)+'</span></div>';
 }
 /* 收款组件：单一方式 / 组合支付 */
 function payWidget(need,allowBalance,balance){
-  const ms=['cash','wechat','alipay'].concat(allowBalance?['balance']:[]);
-  return '<div class="payw" data-need="'+need+'" data-bal="'+(balance||0)+'"><div class="pay">'+ms.map((m,i)=>'<button data-act="payPick" data-m="'+m+'" class="'+(i===0?'on':'')+'" '+(m==='balance'&&balance<need?'disabled title="余额不足"':'')+'>'+payName(m)+(m==='balance'?'<br><span class="small">'+money(balance)+'</span>':'')+'</button>').join('')+'<button data-act="payCombo">组合支付</button></div>'+
+  const ms=['cash','wechat','alipay'].concat(allowBalance?['balance']:[]);balance=balance||0;
+  const def=allowBalance&&balance>=need&&need>0?'balance':'cash';
+  return '<div class="payw" data-need="'+need+'" data-bal="'+balance+'"><div class="pay">'+ms.map(m=>'<button data-act="payPick" data-m="'+m+'" class="'+(m===def?'on':'')+'" '+(m==='balance'&&balance<need?'disabled title="余额不够"':'')+'>'+payName(m)+(m==='balance'?'<br><span class="small">'+money(balance)+'</span>':'')+'</button>').join('')+'<button data-act="payCombo">组合支付</button></div>'+
+   (allowBalance&&balance<need&&balance>0?'<button class="payhint" data-act="payComboBal" id="balHint">余额不够（剩 '+money(balance)+'），请用组合支付 ›<br><span class="small">点这里：自动填好余额 '+money(balance)+'，其余用现金等补齐</span></button>':'')+
+   '<div class="cashgiven '+(def==='cash'?'':'hidden')+'"><div class="payrow"><span>顾客给了</span><input class="inp" inputmode="decimal" id="cashGiven" data-input="cashGivenInput" placeholder="现金实收（选填，算找零）"></div><div class="change" data-change-out></div></div>'+
    '<div class="combo hidden">'+ms.map(m=>'<div class="payrow"><span>'+payName(m)+'</span><input class="inp" inputmode="decimal" data-pm="'+m+'" data-input="comboInput" placeholder="0"></div>').join('')+'<div class="muted" data-combo-left>还差 '+money(need)+'</div></div>'+
    '<p class="small muted" style="margin:6px 0 0">微信、支付宝在本软件里只做记账，没有接入真实支付，请用店里自己的收款码收钱。</p></div>';
 }
-ACT.payPick=el=>{const w=el.closest('.payw');$$('.pay button',w).forEach(b=>b.classList.remove('on'));el.classList.add('on');$('.combo',w).classList.add('hidden');w.dataset.combo=''};
-ACT.payCombo=el=>{const w=el.closest('.payw');$$('.pay button',w).forEach(b=>b.classList.remove('on'));el.classList.add('on');$('.combo',w).classList.remove('hidden');w.dataset.combo='1';INPUT.comboInput($('input',w))};
-INPUT.comboInput=el=>{const w=el.closest('.payw');const need=+w.dataset.need;let t=0,bad=false;$$('input[data-pm]',w).forEach(i=>{const v=i.value.trim();if(!v)return;const c=toCents(v);if(isNaN(c))bad=true;else t+=c});
-  const l=$('[data-combo-left]',w);l.innerHTML=bad?'<span class="neg">有金额格式不对</span>':(t===need?'<span class="pos">✓ 金额已凑齐</span>':t<need?'还差 <b>'+money(need-t)+'</b>':'<span class="neg">多了 '+money(t-need)+'</span>')};
+ACT.payPick=el=>{const w=el.closest('.payw');$$('.pay button',w).forEach(b=>b.classList.remove('on'));el.classList.add('on');$('.combo',w).classList.add('hidden');w.dataset.combo='';$('.cashgiven',w).classList.toggle('hidden',el.dataset.m!=='cash');const bh=$('#balHint',w);if(bh)bh.classList.remove('hidden')};
+ACT.payComboBal=el=>{const w=el.closest('.payw');ACT.payCombo($('[data-act="payCombo"]',w));const bi=$('input[data-pm="balance"]',w);if(bi){bi.value=yuanF(+w.dataset.bal).replace(/\.00$/,'');INPUT.comboInput(bi)}};
+INPUT.cashGivenInput=el=>{const w=el.closest('.payw');const need=+w.dataset.need;const out=$('[data-change-out]',w);const v=el.value.trim();if(!v){out.textContent='';return}const g=toCents(v);
+  out.innerHTML=isNaN(g)?'<span class="neg">金额格式不对</span>':g<need?'<span class="neg">还差 '+money(need-g)+'</span>':'找零 <span data-stat="pay.change">'+money(g-need)+'</span>'};
+ACT.payCombo=el=>{const w=el.closest('.payw');$$('.pay button',w).forEach(b=>b.classList.remove('on'));el.classList.add('on');$('.combo',w).classList.remove('hidden');$('.cashgiven',w).classList.add('hidden');w.dataset.combo='1';const bh=$('#balHint',w);if(bh)bh.classList.add('hidden');INPUT.comboInput($('.combo input',w))};
+function comboSums(w){let cash=0,other=0,bad=false;$$('input[data-pm]',w).forEach(i=>{const v=i.value.trim();if(!v)return;const c=toCents(v);if(isNaN(c)){bad=true;return}if(i.dataset.pm==='cash')cash+=c;else other+=c});return {cash,other,total:cash+other,bad}}
+INPUT.comboInput=el=>{const w=el.closest('.payw');const need=+w.dataset.need;const s=comboSums(w);
+  const l=$('[data-combo-left]',w);l.innerHTML=s.bad?'<span class="neg">有金额格式不对</span>':s.other>need?'<span class="neg">多填了 '+money(s.other-need)+'（只有现金可以多收找零），请改小</span>':s.total===need?'<span class="pos">✓ 金额已凑齐</span>':s.total<need?'还差 <b>'+money(need-s.total)+'</b>':'<span class="pos">✓ 已凑齐，现金找零 <b data-stat="combo.change">'+money(s.total-need)+'</b></span>'};
+/* 读取收款：只有现金可以多收，多收部分算找零，账上只记应收 */
 function readPay(root){const w=$('.payw',root);if(!w)return [];const need=+w.dataset.need;
-  if(w.dataset.combo){const ps=[];$$('input[data-pm]',w).forEach(i=>{const v=i.value.trim();if(!v)return;const c=toCents(v);if(isNaN(c))throw new Error(payName(i.dataset.pm)+' 金额格式不对');if(c>0)ps.push({method:i.dataset.pm,amount:c})});
-    if(ps.length<1)throw new Error('请填写各方式的金额');if(ps.some(p=>p.method==='balance')&&sum(ps.filter(p=>p.method==='balance'),p=>p.amount)>+w.dataset.bal)throw new Error('会员余额不足');return ps}
-  const b=$('.pay button.on',w);return [{method:b.dataset.m,amount:need}]}
+  if(w.dataset.combo){const s=comboSums(w);if(s.bad)throw new Error('有金额格式不对');if(s.other>need)throw new Error('多填了 '+money(s.other-need)+'：只有现金可以多收找零，请改小微信/支付宝/余额');if(s.total<need)throw new Error('还差 '+money(need-s.total));
+    const ps=[];$$('input[data-pm]',w).forEach(i=>{const c=toCents(i.value.trim()||'0');if(c>0)ps.push({method:i.dataset.pm,amount:c})});
+    if(sum(ps.filter(p=>p.method==='balance'),p=>p.amount)>+w.dataset.bal)throw new Error('会员余额不够');
+    const change=s.total-need;const cp=ps.find(p=>p.method==='cash');if(cp){cp.amount-=change}const out=ps.filter(p=>p.amount>0);out.change=change;out.given=s.cash;return out}
+  const b=$('.pay button.on',w);const out=[{method:b.dataset.m,amount:need}];
+  if(b.dataset.m==='cash'){const gi=$('#cashGiven',w);const v=gi?gi.value.trim():'';if(v){const g=toCents(v);if(isNaN(g))throw new Error('顾客给的现金金额格式不对');if(g<need)throw new Error('顾客给的现金不够，还差 '+money(need-g));out.given=g;out.change=g-need}}
+  return out}
 ACT.checkout=()=>{syncCartInputs();const q=quote(UI.cart);if(q.errs.length)throw new Error(q.errs[0]);if(!q.lines.length)throw new Error('请先选择项目');
   const c=UI.cart.customerId?D.customers[UI.cart.customerId]:null;const bal=c&&!memberExpired(c)?(c.principal||0)+(c.gift||0):0;
   openSheet({title:'结账',body:'<div class="card" style="margin-bottom:12px">'+q.lines.map(lineHtml).join('')+'<hr style="border:none;border-top:1px dashed var(--line)">'+summaryHtml(q)+'</div>'+(q.payable>0?'<div class="sec-title">收款方式</div>'+payWidget(q.payable,!!c&&c.isMember,bal):'<div class="banner info">全部用次卡抵扣，本单 0 元，点确认完成核销。</div>'),
@@ -965,7 +1154,7 @@ function lineHtml(l){let d;
   else d='原价 '+money(l.lineOriginal);
   if(l.cardId)d+=' · 次卡抵扣'+(l.redeem?'（付费'+l.redeem.paidUsed+'次、赠送'+l.redeem.giftUsed+'次）':'');
   return '<div class="kv" style="align-items:flex-start"><span style="color:var(--tx)">'+esc(l.name)+' ×'+l.qty+'<br><span class="small muted">'+d+'</span></span><span class="money">'+(l.cardId?'¥0':money(l.lineFinal))+'</span></div>'}
-ACT.confirmPay=async el=>{const m=el.closest('.mask');const q=quote(UI.cart);const pays=q.payable>0?readPay(m):[];el.disabled=true;
+ACT.confirmPay=async el=>{const m=el.closest('.mask');const q=quote(UI.cart);const pays=q.payable>0?readPay(m):[];UI.cart.cashGiven=pays.given||0;UI.cart.change=pays.change||0;el.disabled=true;
   try{const o=await opCreateOrder(UI.cart,pays);closeSheet(m);UI.cart=newCart();render();showReceipt(o.id,true)}finally{el.disabled=false}};
 /* ---------- 小票 ---------- */
 function receiptHtml(o){const st=S();const c=o.customerId?D.customers[o.customerId]:null;
@@ -973,10 +1162,11 @@ function receiptHtml(o){const st=S();const c=o.customerId?D.customers[o.customer
   '<div class="kv"><span>单号</span><span>'+o.no+'</span></div><div class="kv"><span>时间</span><span>'+tstr(o.time)+'</span></div><div class="kv"><span>顾客</span><span>'+esc(o.customerName)+'</span></div>'+(o.staffId&&D.staff[o.staffId]?'<div class="kv"><span>服务员工</span><span>'+esc(D.staff[o.staffId].name)+'</span></div>':'')+'<hr>'+
   o.lines.map(lineHtml).join('')+'<hr>'+summaryHtml(o)+
   o.payments.map(p=>'<div class="kv"><span>'+payName(p.method)+'</span><span class="money">'+money(p.amount)+'</span></div>').join('')+
+  (o.change?'<div class="kv"><span>现金实收 / 找零</span><span class="money">'+money(o.cashGiven)+' / <b data-stat="rcpt.change">'+money(o.change)+'</b></span></div>':'')+
   (o.alloc&&o.alloc.length?'<div class="small muted">余额扣款：本金 '+money(sum(o.alloc.filter(a=>a.b==='principal'),a=>a.amt))+'，赠送 '+money(sum(o.alloc.filter(a=>a.b==='gift'),a=>a.amt))+'</div>':'')+
   (c&&c.isMember?'<div class="small muted">当前余额：本金 '+money(c.principal||0)+'，赠送 '+money(c.gift||0)+'</div>':'')+
   (o.lines.some(l=>l.cardId)&&c?'<div class="small muted">'+o.lines.filter(l=>l.cardId).map(l=>{const k=D.countCards[l.cardId];return k?esc(k.name)+' 剩 '+(k.remainingPaid+k.remainingGift)+' 次':''}).join('；')+'</div>':'')+
-  (o.refunds.length?'<hr>'+o.refunds.map(r=>'<div class="kv"><span class="neg">'+(r.type==='revoke'?'撤销退回':'退款')+' · '+payName(r.method)+'</span><span class="money neg">-'+yuan(r.amount)+'</span></div><div class="small muted">'+tstr(r.time)+(r.reason?' · '+esc(r.reason):'')+'</div>').join(''):'')+
+  (o.refunds.length?'<hr>'+o.refunds.map(r=>'<div class="kv"><span class="neg">'+(r.type==='revoke'?'撤销退回':'退款')+' · '+payName(r.method)+'</span><span class="money neg\">'+negMoney(r.amount)+'</span></div><div class="small muted">'+tstr(r.time)+(r.reason?' · '+esc(r.reason):'')+'</div>').join(''):'')+
   (o.note?'<hr><div class="small">备注：'+esc(o.note)+'</div>':'')+
   (o.status==='revoked'?'<div class="c" style="margin-top:8px"><span class="tag bad" style="font-size:15px">已撤销</span></div>':'')+
   '<hr><div class="c small muted">'+esc(st.address||'')+' '+esc(st.phone||'')+'<br>谢谢光临</div></div>'}
@@ -989,8 +1179,8 @@ function printHtml(html){let pa=$('#printArea');pa.innerHTML='<div style="max-wi
 ACT.saveReceipt=el=>{const o=D.orders[el.dataset.id];const st=S();
   const rows=[[st.storeName,'c',true],['消费小票'+(o.isDemo?'（演示）':''),'c'],'-',['单号 '+o.no],['时间 '+tstr(o.time)],['顾客 '+o.customerName],'-'];
   o.lines.forEach(l=>{rows.push([l.name+' ×'+l.qty,'l',false,l.cardId?'¥0':money(l.lineFinal)]);rows.push(['  原价'+money(l.lineOriginal)+(l.mode==='member'?' → 会员价'+money(l.lineFinal):l.mode==='discount'?' → 会员'+rateText(l.rate)+' '+money(l.lineFinal):'')+(l.cardId?' 次卡抵扣':''),'s'])});
-  rows.push('-');rows.push(['原价合计','l',false,money(o.originalTotal)]);if(o.memberDiscount)rows.push(['会员优惠','l',false,'-'+yuan(o.memberDiscount)]);if(o.cardDeduct)rows.push(['次卡抵扣','l',false,'-'+yuan(o.cardDeduct)]);if(o.manual)rows.push(['手动优惠','l',false,'-'+yuan(o.manual)]);
-  rows.push(['应收','l',true,money(o.payable)]);o.payments.forEach(p=>rows.push([payName(p.method),'l',false,money(p.amount)]));o.refunds.forEach(r=>rows.push([(r.type==='revoke'?'撤销退回 ':'退款 ')+payName(r.method),'l',false,'-'+yuan(r.amount)]));
+  rows.push('-');rows.push(['原价合计','l',false,money(o.originalTotal)]);if(o.memberDiscount)rows.push(['会员优惠','l',false,negMoney(o.memberDiscount)]);if(o.cardDeduct)rows.push(['次卡抵扣','l',false,negMoney(o.cardDeduct)]);if(o.manual)rows.push(['手动优惠','l',false,negMoney(o.manual)]);
+  rows.push(['应收','l',true,money(o.payable)]);o.payments.forEach(p=>rows.push([payName(p.method),'l',false,money(p.amount)]));o.refunds.forEach(r=>rows.push([(r.type==='revoke'?'撤销退回 ':'退款 ')+payName(r.method),'l',false,negMoney(r.amount)]));if(o.change)rows.push(['现金实收'+money(o.cashGiven)+' 找零','l',false,money(o.change)]);
   if(o.status==='revoked')rows.push(['【已撤销】','c',true]);rows.push('-');rows.push(['谢谢光临','c']);
   const W=600,lh=40;const cv=document.createElement('canvas');cv.width=W;cv.height=rows.length*lh+60;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,cv.height);g.fillStyle='#222';let y=50;
   rows.forEach(r=>{if(r==='-'){g.strokeStyle='#ccc';g.setLineDash([6,4]);g.beginPath();g.moveTo(30,y-12);g.lineTo(W-30,y-12);g.stroke();y+=lh*0.6;return}
@@ -1002,15 +1192,19 @@ function ordersHtml(){const f=UI.orderFilter;const t0=dayStart(now());
   if(f.range==='today')os=os.filter(o=>o.time>=t0);if(f.range==='7d')os=os.filter(o=>o.time>=t0-6*86400000);if(f.range==='30d')os=os.filter(o=>o.time>=t0-29*86400000);
   if(f.status!=='all')os=os.filter(o=>f.status==='refund'?o.status==='partial'||o.status==='refunded':o.status===f.status);
   if(f.q){const q=f.q.trim();os=os.filter(o=>o.no.includes(q)||(o.customerName||'').includes(q)||(o.customerId&&D.customers[o.customerId]&&(D.customers[o.customerId].phone||'').includes(q)))}
-  return '<div class="search">'+ic('search')+'<input id="ordQ" value="'+esc(f.q)+'" placeholder="单号 / 顾客姓名 / 手机号" data-change="ordQ" autocomplete="off"></div>'+
+  const fk=JSON.stringify(f);if(UI.orderKey!==fk){UI.orderKey=fk;UI.orderShow=100}const show=UI.orderShow||100;
+  const valid=os.filter(o=>o.status!=='revoked');const rec=sum(valid,orderReceived),gift=sum(valid,orderGiftNet);const rv=os.filter(o=>o.status==='revoked');
+  const foot=f.status==='revoked'?'<p class="muted small" style="text-align:center" id="ordTotal">共 '+os.length+' 单已撤销 · 合计实收 <span data-stat="orders.received">¥0</span><br>已撤销金额 <span data-stat="orders.revoked">'+money(sum(rv,o=>o.payable))+'</span>（已全部退回顾客，不是收入）</p>':'<p class="muted small" style="text-align:center" id="ordTotal">共 '+os.length+' 单'+(rv.length?'（含已撤销 '+rv.length+' 单）':'')+' · <b>合计实收 <span data-stat="orders.received">'+money(rec)+'</span></b><br>已去掉撤销单、减去退款；'+(gift?'会员赠送金付的 '+money(gift)+' 不算实收；':'')+'次卡核销单是 0 元</p>';
+  return '<div class="search">'+ic('search')+'<input id="ordQ" value="'+esc(f.q)+'" placeholder="单号 / 顾客姓名 / 手机号" data-input="ordQ" autocomplete="off"></div>'+
   '<div class="chips">'+[['today','今天'],['7d','近7天'],['30d','近30天'],['all','全部']].map(x=>'<button class="chip '+(f.range===x[0]?'on':'')+'" data-act="ordRange" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
   '<div class="chips">'+[['all','全部状态'],['normal','正常'],['refund','有退款'],['revoked','已撤销']].map(x=>'<button class="chip '+(f.status===x[0]?'on':'')+'" data-act="ordStatus" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
-  '<div class="card"><div class="list" id="orderList">'+(os.length?os.map(orderRow).join(''):'<div class="empty">没有符合条件的订单</div>')+'</div></div><p class="muted small" style="text-align:center">共 '+os.length+' 单，合计应收 '+money(sum(os,o=>o.payable))+'</p>'}
+  '<div class="card"><div class="list" id="orderList">'+(os.length?os.slice(0,show).map(orderRow).join(''):'<div class="empty">没有符合条件的订单</div>')+'</div>'+(os.length>show?'<button class="btn sec block" data-act="ordMore" style="margin-top:10px">再显示 100 单（还有 '+(os.length-show)+' 单）</button>':'')+'</div>'+foot}
+ACT.ordMore=()=>{UI.orderShow=(UI.orderShow||100)+100;render()};
 function orderRow(o){const st={normal:'',partial:'<span class="tag warn">部分退款</span>',refunded:'<span class="tag warn">已退款</span>',revoked:'<span class="tag bad">已撤销</span>'}[o.status];
   return '<div class="item tap" data-act="openOrder" data-id="'+o.id+'" data-no="'+o.no+'"><div class="grow"><div class="t">'+esc(o.customerName)+' '+st+(o.lines.some(l=>l.cardId)?'<span class="tag gold">核销</span>':'')+'</div><div class="d">'+tstr(o.time)+' · '+o.no+'</div><div class="d">'+esc(o.lines.map(l=>l.name+'×'+l.qty).join('、'))+'</div></div><div class="r"><div class="money" style="font-weight:600">'+money(o.payable)+'</div><div class="small muted">'+esc(o.payments.map(p=>payName(p.method)).join('+')||'次卡')+'</div></div></div>'}
 ACT.ordRange=el=>{UI.orderFilter.range=el.dataset.v;render()};
 ACT.ordStatus=el=>{UI.orderFilter.status=el.dataset.v;render()};
-CHANGE.ordQ=el=>{UI.orderFilter.q=el.value;render()};
+INPUT.ordQ=el=>{UI.orderFilter.q=el.value;const pos=el.selectionStart;render();const n=$('#ordQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};
 ACT.openOrder=el=>showReceipt(el.dataset.id,false);
 ACT.refundOrder=el=>{const o=D.orders[el.dataset.id];const ms=o.payments.filter(p=>p.amount-orderRefunded(o,p.method)>0);
   const m=openSheet({title:'订单退款',body:'<div class="banner info">按原收款方式退回。退回会员余额时，本金和赠送金按当初扣的原路退回，并写入流水。</div>'+fld('退回方式',sel('rfM',ms.map(p=>[p.method,payName(p.method)+'（最多可退 '+money(p.amount-orderRefunded(o,p.method))+'）']),ms[0]&&ms[0].method))+fld('退款金额（元）',moneyInp('rfAmt',ms[0]?ms[0].amount-orderRefunded(o,ms[0].method):0))+fld('原因',inp('rfReason','','placeholder="选填"')),
@@ -1047,7 +1241,7 @@ ACT.doRecharge=async el=>{const m=el.closest('.mask');const p=readMoney('rcP','�
   const plan=m._plan;el.disabled=true;
   try{const r=await opRecharge(cid,p,g,pays,{planId:plan?plan.id:'',planName:plan?plan.name:'',staffId:val('rcStaff'),expireAt:e?parseDate(e)+86400000-1:(D.customers[cid].expireAt||null)});
     closeSheet(m);render();const c=D.customers[cid];
-    openSheet({title:'充值成功',body:'<div class="receipt"><div class="c"><b>'+esc(S().storeName)+'</b><div class="small muted">充值凭条</div></div><hr><div class="kv"><span>单号</span><span>'+r.no+'</span></div><div class="kv"><span>会员</span><span>'+esc(c.name)+'</span></div><div class="kv"><span>充值本金</span><span class="money">'+money(r.principal)+'</span></div><div class="kv"><span>赠送金额</span><span class="money">'+money(r.gift)+'</span></div>'+r.payments.map(x=>'<div class="kv"><span>'+payName(x.method)+'</span><span>'+money(x.amount)+'</span></div>').join('')+'<hr><div class="kv total"><span>当前余额</span><span class="money" data-stat="rc.after">'+money(c.principal+c.gift)+'</span></div><div class="small muted">其中本金 '+money(c.principal)+'，赠送 '+money(c.gift)+'</div></div>',foot:'<button class="btn" data-act="closeSheet">完成</button>'})}
+    openSheet({title:'充值成功',body:'<div class="receipt"><div class="c"><b>'+esc(S().storeName)+'</b><div class="small muted">充值凭条</div></div><hr><div class="kv"><span>单号</span><span>'+r.no+'</span></div><div class="kv"><span>会员</span><span>'+esc(c.name)+'</span></div><div class="kv"><span>充值本金</span><span class="money">'+money(r.principal)+'</span></div><div class="kv"><span>赠送金额</span><span class="money">'+money(r.gift)+'</span></div>'+r.payments.map(x=>'<div class="kv"><span>'+payName(x.method)+'</span><span>'+money(x.amount)+'</span></div>').join('')+(pays.change?'<div class="kv"><span>现金实收 / 找零</span><span>'+money(pays.given)+' / <b data-stat="rc.change">'+money(pays.change)+'</b></span></div>':'')+'<hr><div class="kv total"><span>当前余额</span><span class="money" data-stat="rc.after">'+money(c.principal+c.gift)+'</span></div><div class="small muted">其中本金 '+money(c.principal)+'，赠送 '+money(c.gift)+'</div></div>',foot:'<button class="btn" data-act="closeSheet">完成</button>'})}
   finally{el.disabled=false}};
 function packageSheet(cid){const c=D.customers[cid];const pk=all('packages').filter(p=>p.enabled&&D.services[p.serviceId]);
   if(!pk.length)throw new Error('还没有启用的次卡套餐，请到「我的 → 计次套餐」添加');
@@ -1056,7 +1250,7 @@ function packageSheet(cid){const c=D.customers[cid];const pk=all('packages').fil
     foot:'<button class="btn ghost" data-act="closeSheet">取消</button><button class="btn" data-act="doPackage">确认收款</button>'});m._cid=cid}
 CHANGE.pkPick=el=>{const m=el.closest('.mask');const p=D.packages[el.value];$('.payw',m).dataset.need=p.price;const ci=$('.combo input',m);if(ci)INPUT.comboInput(ci)};
 ACT.doPackage=async el=>{const m=el.closest('.mask');const r=$('input[name=pkR]:checked',m);if(!r)throw new Error('请选择套餐');el.disabled=true;
-  try{const card=await opBuyPackage(m._cid,r.value,readPay(m),{staffId:val('pkStaff')});closeSheet(m);render();toast('已开次卡：'+card.name+'，共 '+(card.paidTimes+card.giftTimes)+' 次')}finally{el.disabled=false}};
+  const pays=readPay(m);try{const card=await opBuyPackage(m._cid,r.value,pays,{staffId:val('pkStaff')});closeSheet(m);render();toast('已开次卡：'+card.name+'，共 '+(card.paidTimes+card.giftTimes)+' 次'+(pays.change?'，现金找零 '+money(pays.change):''))}finally{el.disabled=false}};
 function redeemSheet(cid){const c=D.customers[cid];const cards=custCards(cid);
   if(!cards.length)throw new Error('该客户没有可用的次卡');
   const m=openSheet({title:'消费核销 · '+c.name,body:'<div class="list">'+cards.map((k,i)=>{const exp=k.expireAt&&k.expireAt<dayStart(now());return '<label class="item" style="cursor:pointer"><input type="radio" name="rdR" value="'+k.id+'" '+(i===0&&!exp?'checked':'')+' '+(exp?'disabled':'')+' style="width:20px;height:20px"><div class="grow"><div class="t">'+esc(k.name)+(exp?' <span class="tag bad">已过期</span>':'')+'</div><div class="d">'+esc(D.services[k.serviceId]?D.services[k.serviceId].name:'')+' · 付费剩 '+k.remainingPaid+' · 赠送剩 '+k.remainingGift+'</div></div><div class="r"><b style="font-size:22px">'+(k.remainingPaid+k.remainingGift)+'</b> 次</div></label>'}).join('')+'</div>'+
@@ -1094,43 +1288,77 @@ ACT.refundPackage=el=>{const k=D.countCards[el.dataset.id];const rf=packageRefun
 ACT.doRefundPackage=async el=>{const k=await opRefundPackage(el.dataset.id,val('prM'),val('prR'));closeAllSheets();toast('已退卡，实退 '+money(k.refund));render()};
 
 /* ================= 经营账本 ================= */
-function ledgerRange(){const t0=dayStart(now());const r=UI.ledgerRange;
-  if(r==='today')return [t0,t0+86400000,'今日'];
-  if(r==='week'){const d=new Date(t0);const wd=(d.getDay()+6)%7;const f=t0-wd*86400000;return [f,f+7*86400000,'本周'];}
-  if(r==='month'){const d=new Date(t0);const f=new Date(d.getFullYear(),d.getMonth(),1).getTime();const tt=new Date(d.getFullYear(),d.getMonth()+1,1).getTime();return [f,tt,'本月']}
+/* 账本区间：日报 / 周报 / 月报 / 年报 / 自定义；UI.ledgerOff = 0 本期，-1 上一期… */
+function periodRange(kind,off){const t0=dayStart(now());const d=new Date(t0);off=off||0;
+  if(kind==='today'){const f=new Date(d.getFullYear(),d.getMonth(),d.getDate()+off).getTime();return [f,new Date(d.getFullYear(),d.getMonth(),d.getDate()+off+1).getTime(),off===0?'今天':off===-1?'昨天':dstr(f)]}
+  if(kind==='week'){const wd=(d.getDay()+6)%7;const f=new Date(d.getFullYear(),d.getMonth(),d.getDate()-wd+7*off).getTime();return [f,new Date(d.getFullYear(),d.getMonth(),d.getDate()-wd+7*off+7).getTime(),off===0?'本周':off===-1?'上周':dstr(f)+' 起一周']}
+  if(kind==='month'){const f=new Date(d.getFullYear(),d.getMonth()+off,1);return [f.getTime(),new Date(d.getFullYear(),d.getMonth()+off+1,1).getTime(),off===0?'本月':(f.getFullYear()+'年'+(f.getMonth()+1)+'月')]}
+  if(kind==='year'){const y=d.getFullYear()+off;return [new Date(y,0,1).getTime(),new Date(y+1,0,1).getTime(),off===0?'今年':y+'年']}
   const f=parseDate(UI.ledgerFrom)||t0,tt=(parseDate(UI.ledgerTo)||t0)+86400000;return [f,tt,'自定义']}
+function ledgerRange(){let off=UI.ledgerRange==='custom'?0:(UI.ledgerOff||0);if(UI.ledgerRange==='today'&&demoUseYesterdayRef())off=off-1;return periodRange(UI.ledgerRange,off)}
+/* 图表分桶：日报按小时、周/月按天、年报按月；自定义 62 天内按天，否则按月 */
+function chartBuckets(kind,f,t){const b=[];
+  if(kind==='today'){for(let h=8;h<=22;h++){const a=h===8?f:f+h*3600000,z=h===22?t:f+(h+1)*3600000;b.push([a,z,h+'时',h%3===2])}return b}
+  if(kind==='year'||(kind==='custom'&&t-f>62*86400000)){let d=new Date(f);d=new Date(d.getFullYear(),d.getMonth(),1);while(d.getTime()<t){const n=new Date(d.getFullYear(),d.getMonth()+1,1);b.push([Math.max(f,d.getTime()),Math.min(t,n.getTime()),(d.getMonth()+1)+'月',true]);d=n}return b}
+  let i=0;for(let x=f;x<t;i++){const d=new Date(x);const n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime();const wk='日一二三四五六'[d.getDay()];b.push([x,Math.min(n,t),kind==='week'?'周'+wk:(d.getMonth()+1)+'/'+d.getDate(),kind==='week'||d.getDate()===1||d.getDate()%5===0]);x=n}return b}
+const METRICS=[['received','实收',true],['serviceTotal','服务总值',true],['prepaidNet','会员预收',true],['orderCount','订单数',false]];
+function chartHtml(kind,f,t){const mk=UI.ledgerMetric||'received';const M=METRICS.find(m=>m[0]===mk);const bs=chartBuckets(kind,f,t);
+  const vals=bs.map(x=>stats(x[0],x[1])[mk]);const tot=vals.reduce((a,b)=>a+b,0);const max=Math.max(1,...vals);const fmt=v=>M[2]?money(v):v+' 单';
+  /* 坐标字号 14（按 360 宽卡片约 296px 绘制，实际显示 ≥11px）；纵轴刻度在绘图区左侧，不被柱子挡住 */
+  const W=360,H=200,L=96,R=8,B=32,T=14,fs=14,plotW=W-L-R,bw=plotW/bs.length;
+  let svg='<svg class="chart illus" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+M[1]+'走势图">';
+  if(tot===0&&!vals.some(v=>v))svg+='<text x="'+W/2+'" y="'+(H/2)+'" font-size="'+fs+'" fill="#aaa" text-anchor="middle">这段时间还没有数据</text>';
+  else [0.5,1].forEach(r=>{const y=T+(H-B-T)*(1-r);svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#eee"/><text class="ytick" x="'+(L-6)+'" y="'+(y+4)+'" font-size="'+fs+'" fill="#666" text-anchor="end">'+esc(M[2]?money(Math.round(max*r)):String(Math.round(max*r)))+'</text>'});
+  const mi=vals.indexOf(Math.max(...vals));
+  bs.forEach((x,i)=>{const v=vals[i];const h=v>0?Math.max(1.5,(H-B-T)*v/max):0;const xx=L+i*bw+bw*0.18;
+    svg+='<rect x="'+xx.toFixed(1)+'" y="'+(H-B-h).toFixed(1)+'" width="'+(bw*0.64).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+(i===mi&&v>0?'var(--p)':'#e8a5bd')+'"><title>'+esc(x[2]+'：'+fmt(v))+'</title></rect>';
+    if(x[3])svg+='<text class="xtick" x="'+(L+i*bw+bw/2).toFixed(1)+'" y="'+(H-8)+'" font-size="'+fs+'" fill="#666" text-anchor="middle">'+esc(kind==='year'?String(parseInt(x[2],10)):x[2])+'</text>'});
+  svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#ccc"/></svg>';
+  const nz=vals.filter(v=>v>0).length;
+  return '<div class="card"><h3>'+M[1]+'走势</h3><div class="chips" style="margin-bottom:6px">'+METRICS.map(m=>'<button class="chip '+(m[0]===mk?'on':'')+'" data-act="ledMetric" data-v="'+m[0]+'">'+m[1]+'</button>').join('')+'</div>'+svg+
+    '<div class="small muted" style="margin-top:6px">图中合计 <b data-stat="chart.sum">'+fmt(tot)+'</b>（'+bs.length+' 格，'+nz+' 格有数）'+(vals[mi]>0?' · 最高：'+esc(bs[mi][2])+' '+fmt(vals[mi]):'')+'</div></div>'}
 function sv(k,v,cls){return '<span class="money '+(cls||'')+'" data-stat="'+k+'">'+money(v)+'</span>'}
-VIEWS.ledger=()=>{const [f,t,label]=ledgerRange();const r=stats(f,t);
-  let h='<div class="tabs">'+[['today','日报'],['week','周报'],['month','月报'],['custom','自定义']].map(x=>'<button class="'+(UI.ledgerRange===x[0]?'on':'')+'" data-act="ledRange" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
-  if(UI.ledgerRange==='custom')h+='<div class="card"><div class="grid2">'+fld('开始日期','<input type="date" class="inp" id="ledF" value="'+esc(UI.ledgerFrom||dstr(now()))+'">')+fld('结束日期','<input type="date" class="inp" id="ledT" value="'+esc(UI.ledgerTo||dstr(now()))+'">')+'</div><button class="btn sec block" data-act="ledQuery">查询</button></div>';
+VIEWS.ledger=()=>{let [f,t,label]=ledgerRange();const r=stats(f,t);
+  let h='<div class="tabs">'+[['today','日报'],['week','周报'],['month','月报'],['year','年报'],['custom','自定义']].map(x=>'<button class="'+(UI.ledgerRange===x[0]?'on':'')+'" data-act="ledRange" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+  if(UI.ledgerRange!=='custom'){const off=UI.ledgerOff||0;h+='<div class="pnav"><button class="btn sm ghost" data-act="ledPrev" aria-label="上一期">‹ 上一期</button><span class="lbl" id="ledLbl">'+esc(label)+'</span><button class="btn sm ghost" data-act="ledNext" aria-label="下一期" '+(off>=0?'disabled':'')+'>下一期 ›</button></div>'}
+  if(UI.ledgerRange==='custom')h+='<div class="card"><div class="stackf">'+fld('开始日期','<input type="date" class="inp" id="ledF" value="'+esc(UI.ledgerFrom||dstr(now()))+'">')+fld('结束日期','<input type="date" class="inp" id="ledT" value="'+esc(UI.ledgerTo||dstr(now()))+'">')+'</div><button class="btn sec block" data-act="ledQuery">查询</button></div>';
+  if(UI.ledgerRange==='today'&&!(UI.ledgerOff||0)&&demoUseYesterdayRef()){h+='<div class="banner info" data-demo-ref="yesterday"><div class="grow">还没开门，下面是昨天的数据供参考。</div></div>';label='昨天（供参考）'}
   h+='<p class="muted small">'+label+'：'+dstr(f)+(t-f>86400000?' 至 '+dstr(t-1):'')+'</p>';
+  {/* 和上一期比：本期还没过完时，只和上一期「同样天数」比，避免拿 7 天比 30 天 */
+    let [pf,pt]=UI.ledgerRange==='custom'?[f-(t-f),f]:periodRange(UI.ledgerRange,(UI.ledgerOff||0)-1);const nw=now();const running=nw>=f&&nw<t;
+    let cur=r.received,lbl='上一期';if(running&&UI.ledgerRange!=='today'){pt=Math.min(pt,pf+(nw-f));cur=r.received;lbl='上一期同期（前 '+Math.max(1,Math.ceil((nw-f)/86400000))+' 天）'}
+    const first=Math.min(Infinity,...all('orders').map(o=>o.time));
+    if(!isFinite(first)||first>pf+86400000)h+='<p class="small muted" id="ledCmp">'+(isFinite(first)?'上一期没有完整数据，不做对比。':'')+'</p>';
+    else{const pr=stats(pf,pt);const d=cur-pr.received;h+='<p class="small muted" id="ledCmp">'+lbl+'实收 '+money(pr.received)+(pr.received>0?'，本期'+(d>=0?'多 ':'少 ')+money(Math.abs(d))+'（'+(d>=0?'+':'−')+Math.abs(Math.round(d*1000/pr.received)/10)+'%）':'')+'</p>'}}
   h+='<div class="cols"><div>';
-  h+='<div class="card"><h3>服务消费（营业额）</h3><div class="big" style="color:var(--p)">'+sv('actualService',r.actualService)+'</div><div class="muted small">实际服务消费 = 订单实收 + 次卡消耗</div>'+
-    '<div class="kv"><span>订单实收（含会员余额支付，已减退款）</span>'+sv('serviceNet',r.serviceNet)+'</div>'+
-    '<div class="kv"><span>　其中 现金</span>'+sv('m.cash',r.byMethod.cash)+'</div><div class="kv"><span>　其中 微信</span>'+sv('m.wechat',r.byMethod.wechat)+'</div><div class="kv"><span>　其中 支付宝</span>'+sv('m.alipay',r.byMethod.alipay)+'</div><div class="kv"><span>　其中 会员余额</span>'+sv('m.balance',r.byMethod.balance)+'</div>'+
-    '<div class="kv"><span>订单退款/撤销</span>'+sv('salesRefund',r.salesRefund,'neg')+'</div>'+
-    '<div class="kv"><span>次卡消耗（核销折算）</span>'+sv('cardConsume',r.cardConsume)+'</div></div>';
+  h+=chartHtml(UI.ledgerRange,f,t);
+  h+='<div class="card"><h3>实收</h3><div class="big" style="color:var(--p)">'+sv('received',r.received)+'</div><div class="muted small">实收 = 顾客为服务实际付的钱：现金 + 微信 + 支付宝 + 会员储值本金，已减退款和撤销。和首页「今日实收」是同一个数。赠送金、次卡都不算实收。</div>'+
+    '<div class="kv"><span>　其中 现金</span>'+sv('m.cash',r.byMethod.cash)+'</div><div class="kv"><span>　其中 微信</span>'+sv('m.wechat',r.byMethod.wechat)+'</div><div class="kv"><span>　其中 支付宝</span>'+sv('m.alipay',r.byMethod.alipay)+'</div><div class="kv"><span>　其中 会员余额（本金）</span>'+sv('m.balP',r.balP)+'</div>'+
+    '<div class="kv"><span>退款/撤销（已从上面扣除）</span>'+sv('salesRefund',r.salesRefund,'neg')+'</div></div>';
+  h+='<div class="card"><h3>不算实收的服务</h3><div class="kv"><span>会员余额（赠送金）抵扣</span>'+sv('giftPaid',r.giftPaid)+'</div><div class="kv"><span>次卡消耗（核销折算）</span>'+sv('cardConsume',r.cardConsume)+'</div><div class="kv total"><span>服务总值</span>'+sv('serviceTotal',r.serviceTotal)+'</div><div class="muted small">服务总值 = 实收 + 赠送金抵扣 + 次卡消耗，表示这段时间一共做了多少钱的服务。赠送金是送的，次卡的钱在卖卡时已记为预收，所以都不算实收。</div></div>';
   h+='<div class="card"><h3>会员预收（不算营业额）</h3><div class="big">'+sv('prepaidNet',r.prepaidNet)+'</div><div class="muted small">充值和买次卡收的钱是“预收”，顾客用余额或次卡消费时才计入服务消费，避免重复计算。</div>'+
     '<div class="kv"><span>储值充值本金</span>'+sv('rechargeIn',r.rechargeIn)+'</div><div class="kv"><span>赠送金额（不是收入）</span>'+sv('rechargeGift',r.rechargeGift)+'</div><div class="kv"><span>次卡售卖</span>'+sv('packageIn',r.packageIn)+'</div><div class="kv"><span>预收退款</span>'+sv('prepaidRefund',r.prepaidRefund,'neg')+'</div></div>';
   h+='<div class="card"><h3>现金流<button class="more" data-act="addExpense">+ 记支出</button></h3><div class="kv"><span>实际收到（现金+微信+支付宝）</span>'+sv('cashIn',r.cashIn)+'</div><div class="kv"><span>退给顾客</span>'+sv('cashOut',r.cashOut,'neg')+'</div><div class="kv"><span>支出</span>'+sv('expense',r.expense,'neg')+'</div><div class="kv total"><span>净现金流</span>'+sv('netCash',r.netCash)+'</div><div class="muted small">会员用余额付款不产生现金流。</div>'+expenseList(f,t)+'</div>';
   h+='</div><div>';
-  h+='<div class="card"><h3>客户</h3><div class="stats"><div class="stat"><div class="l">客户数量</div><div class="v" data-stat="customerCount">'+r.customerCount+'</div></div><div class="stat"><div class="l">订单数</div><div class="v" data-stat="orderCount">'+r.orderCount+'</div></div><div class="stat"><div class="l">新增会员</div><div class="v" data-stat="newMembers">'+r.newMembers+'</div></div><div class="stat"><div class="l">客单价</div><div class="v money">'+money(r.orderCount?Math.round(r.serviceNet/r.orderCount):0)+'</div></div></div></div>';
+  h+='<div class="card"><h3>客户</h3><div class="stats"><div class="stat"><div class="l">客户数量</div><div class="v" data-stat="customerCount">'+r.customerCount+'</div></div><div class="stat"><div class="l">订单数</div><div class="v" data-stat="orderCount">'+r.orderCount+'</div></div><div class="stat"><div class="l">新增会员</div><div class="v" data-stat="newMembers">'+r.newMembers+'</div></div><div class="stat"><div class="l">客单价</div><div class="v money" data-stat="avgTicket">'+money(r.avgTicket)+'</div><div class="s">实收 ÷ 有收款的单（'+r.paidOrderCount+' 单），不算0元核销单和撤销单</div></div></div></div>';
   h+='<div class="card"><h3>会员资产（当前）</h3><div class="kv"><span>剩余储值本金</span>'+sv('balPrincipal',r.balPrincipal)+'</div><div class="kv"><span>剩余赠送金</span>'+sv('balGift',r.balGift)+'</div><div class="kv"><span>次卡未消耗金额</span>'+sv('cardRemainValue',r.cardRemainValue)+'</div><div class="kv"><span>次卡剩余次数</span><span data-stat="cardRemainCount">'+r.cardRemainCount+' 次</span></div></div>';
   h+='<div class="card"><h3>项目销售</h3>'+(r.services.length?'<div class="scrollx"><table class="tb"><tr><th>项目</th><th class="n">次数</th><th class="n">其中次卡</th><th class="n">金额</th></tr>'+r.services.map(s=>'<tr><td>'+esc(s.name)+'</td><td class="n">'+s.qty+'</td><td class="n">'+s.cardQty+'</td><td class="n">'+money(s.amount)+'</td></tr>').join('')+'</table></div><p class="small muted">金额为会员价/折扣后的项目金额（未分摊手动优惠），不含撤销单。</p>':'<div class="empty">暂无</div>')+'</div>';
-  if(staffOn())h+='<div class="card"><h3>员工业绩</h3>'+(r.staff.length?'<div class="scrollx"><table class="tb"><tr><th>员工</th><th class="n">单数</th><th class="n">业绩</th><th class="n">提成</th></tr>'+r.staff.map(s=>'<tr><td>'+esc(s.name)+'</td><td class="n">'+s.orders+'</td><td class="n">'+money(s.perf)+'</td><td class="n">'+money(s.commission)+'</td></tr>').join('')+'</table></div><p class="small muted">业绩 = 订单实收（减退款）+ 次卡消耗。</p>':'<div class="empty">暂无</div>')+'</div>';
+  if(staffOn())h+='<div class="card"><h3>员工业绩</h3>'+(r.staff.length?'<div class="scrollx"><table class="tb"><tr><th>员工</th><th class="n">单数</th><th class="n">业绩</th><th class="n">提成</th></tr>'+r.staff.map(s=>'<tr><td>'+esc(s.name)+'</td><td class="n">'+s.orders+'</td><td class="n">'+money(s.perf)+'</td><td class="n">'+money(s.commission)+'</td></tr>').join('')+'</table></div><p class="small muted">业绩 = 订单金额（减退款，含赠送金支付）+ 次卡消耗。</p>':'<div class="empty">暂无</div>')+'</div>';
   h+='<div class="card"><h3>导出（Excel 可打开的 CSV 表格）</h3><div class="btns"><button class="btn sec" data-act="exportSummary">汇总表</button><button class="btn sec" data-act="exportOrders">订单明细</button><button class="btn sec" data-act="exportLedger">余额次数流水</button></div></div>';
   h+='</div></div>';
   return {title:'经营账本',html:h};
 };
-function expenseList(f,t){const es=all('expenses').filter(e=>e.time>=f&&e.time<t).sort((a,b)=>b.time-a.time);if(!es.length)return '';return '<div class="list" style="margin-top:8px">'+es.map(e=>'<div class="item"><div class="grow"><div class="t">'+esc(e.category)+'</div><div class="d">'+tstr(e.time)+' '+esc(e.note||'')+'</div></div><div class="r money neg">-'+yuan(e.amount)+'</div><button class="btn sm ghost" data-act="delExpense" data-id="'+e.id+'">删</button></div>').join('')+'</div>'}
-ACT.ledRange=el=>{UI.ledgerRange=el.dataset.v;render()};
+function expenseList(f,t){const all_=all('expenses').filter(e=>e.time>=f&&e.time<t).sort((a,b)=>b.time-a.time);if(!all_.length)return '';const es=all_.slice(0,20);return (all_.length>20?'<p class="small muted">共 '+all_.length+' 笔支出，下面只列最近 20 笔；完整明细请导出汇总表。</p>':'')+'<div class="list" style="margin-top:8px">'+es.map(e=>'<div class="item"><div class="grow"><div class="t">'+esc(e.category)+'</div><div class="d">'+tstr(e.time)+' '+esc(e.note||'')+'</div></div><div class="r money neg\">'+negMoney(e.amount)+'</div><button class="btn sm ghost" data-act="delExpense" data-id="'+e.id+'">删除</button></div>').join('')+'</div>'}
+ACT.ledRange=el=>{UI.ledgerRange=el.dataset.v;UI.ledgerOff=0;render()};
+ACT.ledPrev=()=>{UI.ledgerOff=(UI.ledgerOff||0)-1;render()};ACT.ledNext=()=>{UI.ledgerOff=Math.min(0,(UI.ledgerOff||0)+1);render()};
+ACT.ledMetric=el=>{UI.ledgerMetric=el.dataset.v;render()};
 ACT.ledQuery=()=>{UI.ledgerFrom=val('ledF');UI.ledgerTo=val('ledT');if(parseDate(UI.ledgerTo)<parseDate(UI.ledgerFrom))throw new Error('结束日期不能早于开始日期');render()};
 ACT.addExpense=()=>openSheet({title:'记一笔支出',body:fld('金额（元）*',moneyInp('exA',''))+fld('类别',sel('exC',[['房租水电','房租水电'],['进货耗材','进货耗材'],['工资','工资'],['其他','其他']],'进货耗材'))+fld('日期','<input type="date" class="inp" id="exD" value="'+dstr(now())+'">')+fld('备注',inp('exN','','placeholder="选填"')),foot:'<button class="btn ghost" data-act="closeSheet">取消</button><button class="btn" data-act="saveExpense">保存</button>'});
 ACT.saveExpense=async el=>{const a=readMoney('exA');if(!a)throw new Error('请输入金额');const d=parseDate(val('exD'))||dayStart(now());const t=d===dayStart(now())?now():d+12*3600000;
   await commit({put:{expenses:[{id:uid(),time:t,date:dstr(t),amount:a,category:val('exC'),note:val('exN')}]}});closeSheet(el.closest('.mask'));toast('已记录支出');render()};
 ACT.delExpense=async el=>{if(!await confirmBox({text:'删除这笔支出记录？',danger:true,ok:'删除'}))return;await commit({del:{expenses:[el.dataset.id]}});render()};
 ACT.exportSummary=()=>{const [f,t,label]=ledgerRange();const r=stats(f,t);
-  const rows=[['项目','金额（元）'],['统计区间',dstr(f)+' 至 '+dstr(t-1)],['实际服务消费',yuanF(r.actualService)],['订单实收',yuanF(r.serviceNet)],['现金',yuanF(r.byMethod.cash)],['微信',yuanF(r.byMethod.wechat)],['支付宝',yuanF(r.byMethod.alipay)],['会员余额',yuanF(r.byMethod.balance)],['订单退款',yuanF(r.salesRefund)],['次卡消耗',yuanF(r.cardConsume)],['储值充值本金',yuanF(r.rechargeIn)],['赠送金额',yuanF(r.rechargeGift)],['次卡售卖',yuanF(r.packageIn)],['预收退款',yuanF(r.prepaidRefund)],['预收净额',yuanF(r.prepaidNet)],['实际收到',yuanF(r.cashIn)],['退给顾客',yuanF(r.cashOut)],['支出',yuanF(r.expense)],['净现金流',yuanF(r.netCash)],['客户数量',r.customerCount],['新增会员',r.newMembers],['剩余储值本金',yuanF(r.balPrincipal)],['剩余赠送金',yuanF(r.balGift)],['次卡未消耗金额',yuanF(r.cardRemainValue)]];
+  const rows=[['项目','金额（元）'],['统计区间',dstr(f)+' 至 '+dstr(t-1)],['实收',yuanF(r.received)],['现金',yuanF(r.byMethod.cash)],['微信',yuanF(r.byMethod.wechat)],['支付宝',yuanF(r.byMethod.alipay)],['会员余额（本金）',yuanF(r.balP)],['赠送金抵扣（不算实收）',yuanF(r.giftPaid)],['服务总值',yuanF(r.serviceTotal)],['订单退款',yuanF(r.salesRefund)],['次卡消耗',yuanF(r.cardConsume)],['储值充值本金',yuanF(r.rechargeIn)],['赠送金额',yuanF(r.rechargeGift)],['次卡售卖',yuanF(r.packageIn)],['预收退款',yuanF(r.prepaidRefund)],['预收净额',yuanF(r.prepaidNet)],['实际收到',yuanF(r.cashIn)],['退给顾客',yuanF(r.cashOut)],['支出',yuanF(r.expense)],['净现金流',yuanF(r.netCash)],['客户数量',r.customerCount],['新增会员',r.newMembers],['剩余储值本金',yuanF(r.balPrincipal)],['剩余赠送金',yuanF(r.balGift)],['次卡未消耗金额',yuanF(r.cardRemainValue)]];
   rows.push([]);rows.push(['项目销售','次数','其中次卡','金额']);r.services.forEach(s=>rows.push([s.name,s.qty,s.cardQty,yuanF(s.amount)]));
   rows.push([]);rows.push(['员工','单数','业绩','提成']);r.staff.forEach(s=>rows.push([s.name,s.orders,yuanF(s.perf),yuanF(s.commission)]));
   download('经营汇总_'+dstr(f)+'.csv',csv(rows),'text/csv')};
@@ -1148,9 +1376,31 @@ VIEWS.mine=()=>{const st=S();const ai=aiReady();
   let h='<div class="card"><div class="row"><span class="logo" style="width:52px;height:52px;border-radius:14px;background:var(--p2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--p);font-weight:700;font-size:20px">'+(st.logo?'<img src="'+st.logo+'" style="width:100%;height:100%;object-fit:cover">':esc(st.storeName.slice(0,1)))+'</span><div class="grow"><div style="font-weight:700;font-size:18px">'+esc(st.storeName)+'</div><div class="muted small">'+esc(st.phone||'未填电话')+' · '+esc(st.hours||'')+'</div></div><button class="btn sm sec" data-act="go" data-view="storeSet">编辑</button></div></div>';
   h+='<div class="sec-title">日常设置</div><div class="card menu list">'+menuItem('go','list','服务项目与分类','新增、编辑、停用、排序','data-view="services"')+menuItem('go','crown','会员制度','折扣规则、扣款顺序、提醒条件','data-view="memberRules"')+menuItem('go','gift','充值活动','如充300送30','data-view="plans"')+menuItem('go','ticket','计次套餐','如洗剪吹10次卡','data-view="packages"')+'</div>';
   h+='<div class="sec-title">功能模块</div><div class="card menu list">'+(staffOn()?menuItem('go','staff','员工与提成','','data-view="staff"'):'')+(seatsOn()?menuItem('go','chair','工位与预约','','data-view="appts"'):'')+(mktOn()?menuItem('go','mega','客户维护与营销','提醒、海报、价目表、朋友圈文案','data-view="marketing"'):'')+menuItem('go','ai','AI 接口设置','<span class="aistate '+(ai?'on':'')+'">'+(ai?'已配置':'AI 未配置')+'</span>','data-view="aiSet"')+menuItem('go','gear','模块开关与主题','员工、工位预约、营销可以关闭','data-view="modules"')+'</div>';
-  h+='<div class="sec-title">数据</div><div class="card menu list">'+menuItem('go','db','数据备份与安全','备份、恢复、导出、导入、清除演示数据','data-view="dataMgr"')+menuItem('switchMode','swap','切换到个人发型设计模式','')+menuItem('go','help','使用说明','','data-view="help"')+'</div><p class="muted small" style="text-align:center">AI 美业经营助手 V'+APP_VERSION+' · 本地版</p>';
+  h+='<div class="sec-title">数据</div><div class="card menu list">'+menuItem('go','db','数据备份与安全','备份、恢复、导出、导入、清除演示数据','data-view="dataMgr"')+menuItem('switchMode','swap','切换到个人发型设计模式','')+menuItem('go','help','使用说明','','data-view="help"')+'</div>'+
+  '<div class="sec-title">演示与清空</div><div class="card"><button class="btn sec block" data-act="reloadDemo" id="btnReloadDemo">重新载入演示数据</button><p class="small muted">装回一整年的「赫也造型」虚构演示数据，方便拿出去给人看。</p><button class="btn danger block" data-act="clearAllData" id="btnClearAll" style="margin-top:8px">一键清除所有数据</button><p class="small muted">演示完、或想从零开始时用。清空前建议先备份。</p></div>'+
+  '<p class="muted small" style="text-align:center">AI 美业经营助手 V'+APP_VERSION+' · 本地版</p>';
   return {title:'我的',html:h}};
-ACT.switchMode=async()=>{const to=mode()==='personal'?'store':'personal';if(!await confirmBox({text:'切换到「'+(to==='store'?'门店经营模式':'个人发型设计模式')+'」？'}))return;const st=clone(S());st.mode=to;await commit({put:{settings:[st]}});UI.tab=to==='store'?'home':'pdesign';UI.stack=[];render()};
+/* ---------- 切换模式密码锁（PIN，4 位数字，选用） ----------
+   只防止别人随手从「个人模式」切回「门店模式」看账本；不是加密，数据本身没有加密。
+   只保存在这台设备的 secure 表里（存的是加盐后的摘要，不是密码原文），不进备份。 */
+function pinLock(){return D.secure&&D.secure.lock}
+async function pinHash(pin,salt){const txt=salt+':'+pin;
+  if(window.crypto&&crypto.subtle&&window.isSecureContext!==false){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return {algo:'sha256',hash:Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}}
+  let h=0x811c9dc5;for(let r=0;r<500;r++)for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return {algo:'fnv',hash:h.toString(16)}}
+async function pinCheck(pin){const l=pinLock();if(!l)return true;const txt=l.salt+':'+pin;let r;
+  if(l.algo==='sha256'){if(!(window.crypto&&crypto.subtle))return false;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));r=Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}else{let h=0x811c9dc5;for(let k=0;k<500;k++)for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619)>>>0}r=h.toString(16)}
+  return r===l.hash}
+const PIN_FORGOT='<b>忘记密码怎么办？</b>密码只存在这台设备上，没有人能帮你找回，也没有「重置」后门。唯一办法是在下面点「忘记密码，清空全部数据」：会删除这台设备上所有客户、订单、账本和照片，密码也一起删除。所以请<b>定期导出完整备份</b>，清空后可以用备份恢复数据（备份里不含这个密码）。';
+async function askPin(title,text){const v=await confirmBox({title,html:esc(text),input:'4 位数字密码',pin:true,ok:'确定'});if(v===false)return null;if(!/^\d{4}$/.test(v||'')){toast('请输入 4 位数字');return null}return v}
+CHANGE.pinToggle=async el=>{
+  if(el.checked){el.checked=false;const a=await askPin('设置切换密码','设置后，从「个人模式」切回「门店模式」时要输入这个 4 位数字密码。');if(!a)return;const b=await askPin('再输一次','请再输入一次刚才的 4 位数字密码。');if(!b)return;if(a!==b){toast('两次输入不一样，没有设置');return}
+    const salt=uid();const h=await pinHash(a,salt);await commit({put:{secure:[{id:'lock',salt,hash:h.hash,algo:h.algo,time:now()}]}});toast('已开启切换密码');render()}
+  else{el.checked=true;const a=await askPin('关闭切换密码','请输入当前的 4 位数字密码。');if(!a)return;if(!await pinCheck(a)){toast('密码不对');return}await commit({del:{secure:['lock']}});toast('已关闭切换密码');render()}};
+ACT.pinForgot=()=>{closeAllSheets();ACT.clearAllData()};
+ACT.switchMode=async()=>{const to=mode()==='personal'?'store':'personal';
+  if(to==='store'&&pinLock()){const v=await confirmBox({title:'输入切换密码',html:'切回「门店经营模式」需要输入 4 位数字密码。<p class="small muted" style="margin-top:10px">'+PIN_FORGOT+'</p><button class="btn sm ghost neg" data-act="pinForgot">忘记密码，清空全部数据</button>',input:'4 位数字密码',pin:true,ok:'确定'});if(v===false)return;if(!await pinCheck(v||'')){toast('密码不对，没有切换');return}}
+  else if(!await confirmBox({text:'切换到「'+(to==='store'?'门店经营模式':'个人发型设计模式')+'」？'}))return;
+  const st=clone(S());st.mode=to;await commit({put:{settings:[st]}});UI.tab=to==='store'?'home':'pdesign';UI.stack=[];await loadDraft();render()};
 VIEWS.storeSet=()=>{const st=S();return {title:'门店信息',html:'<div class="card">'+
   '<div class="row" style="margin-bottom:12px"><span style="width:64px;height:64px;border-radius:16px;background:var(--p2);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">'+(st.logo?'<img src="'+st.logo+'" style="width:100%;height:100%;object-fit:cover">':'Logo')+'</span><label class="btn sm sec">上传 Logo<input type="file" accept="image/*" class="hidden" data-change="logoFile"></label>'+(st.logo?'<button class="btn sm ghost" data-act="delLogo">删除</button>':'')+'</div>'+
   fld('门店名称 *',inp('ssName',st.storeName,'maxlength="30"'))+fld('联系电话',inp('ssPhone',st.phone,'inputmode="tel"'))+fld('门店地址',inp('ssAddr',st.address))+fld('营业时间',inp('ssHours',st.hours,'placeholder="如 10:00-21:00"'))+fld('理发座位（工位）数量',inp('ssSeats',st.seats,'inputmode="numeric"'))+
@@ -1161,7 +1411,8 @@ ACT.saveStore=async()=>{const st=clone(S());const n=val('ssName');if(!n)throw ne
   Object.assign(st,{storeName:n,phone:val('ssPhone'),address:val('ssAddr'),hours:val('ssHours'),seats});await commit({put:{settings:[st]}});toast('已保存');back()};
 VIEWS.modules=()=>{const st=S();const md=st.modules||{};return {title:'模块开关与主题',html:'<div class="card">'+
   [['staff','员工管理','只有老板一个人可以关闭'],['seats','工位与预约','不需要预约的门店可以关闭'],['marketing','客户维护与营销','提醒、海报、文案']].map(x=>'<div class="sw"><span>'+x[1]+'<br><span class="small muted">'+x[2]+'</span></span>'+tog('mod_'+x[0],md[x[0]],'data-change="modToggle" data-k="'+x[0]+'"')+'</div>').join('')+'</div>'+
-  '<div class="sec-title">页面主题</div><div class="card"><div class="chips">'+[['rose','玫瑰（默认）'],['gold','墨黑金'],['mint','薄荷']].map(x=>'<button class="chip '+((st.theme||'rose')===x[0]?'on':'')+'" data-act="setTheme" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div><p class="small muted">员工选择只用于经营记录，不是账号权限隔离。</p>'}};
+  '<div class="sec-title">页面主题</div><div class="card"><div class="chips">'+[['rose','玫瑰（默认）'],['gold','墨黑金'],['mint','薄荷']].map(x=>'<button class="chip '+((st.theme||'rose')===x[0]?'on':'')+'" data-act="setTheme" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div><p class="small muted">员工选择只用于经营记录，不是账号权限隔离。</p>'+
+  '<div class="sec-title">切换模式密码（选用）</div><div class="card"><div class="sw"><span>从个人模式切回门店模式要输密码<br><span class="small muted">4 位数字，默认关闭。只防别人随手切回门店看账本，数据本身没有加密。密码只存在这台设备上，不进备份。</span></span>'+tog('pinOn',!!pinLock(),'data-change="pinToggle"')+'</div><p class="small muted">'+PIN_FORGOT+'</p></div>'}};
 CHANGE.modToggle=async el=>{const st=clone(S());st.modules=Object.assign({},st.modules);st.modules[el.dataset.k]=el.checked;await commit({put:{settings:[st]}});toast('已'+(el.checked?'开启':'关闭'));render()};
 ACT.setTheme=async el=>{const st=clone(S());st.theme=el.dataset.v;await commit({put:{settings:[st]}});render()};
 /* ---------- 服务项目 ---------- */
@@ -1332,6 +1583,12 @@ ACT.aiTestBtn=async el=>{const a=readAiForm();await commit({put:{aiConfig:[a]}})
   finally{el.disabled=false}};
 /* ---------- 发型设计中心 ---------- */
 const AID={photos:{},prefs:{gender:'',length:'',bangs:'',curl:'',color:'不换',highlight:false,text:'',ref:null},analysis:null,raw:'',results:{},customerId:null,designId:null};
+/* AI 设计草稿：照片、偏好、分析结果自动存在本机 drafts 表，刷新后恢复 */
+let draftT=null;
+function saveDraftSoon(){clearTimeout(draftT);draftT=setTimeout(saveDraftNow,300)}
+async function saveDraftNow(){clearTimeout(draftT);const md=mode()||'store';const empty=!Object.keys(AID.photos).length&&!AID.analysis&&!AID.raw&&!AID.prefs.ref&&!AID.prefs.text&&!AID.customerId&&!['gender','length','bangs','curl'].some(k=>AID.prefs[k])&&AID.prefs.color==='不换'&&!AID.prefs.highlight;
+  try{if(empty)await commit({del:{drafts:['draft_'+md]}});else await commit({put:{drafts:[{id:'draft_'+md,mode:md,time:now(),photos:AID.photos,prefs:AID.prefs,analysis:AID.analysis,raw:AID.raw,results:AID.results,customerId:AID.customerId,designId:AID.designId}]}})}catch(e){console.warn('草稿保存失败',e)}}
+async function loadDraft(){resetAID();AID.customerId=null;try{const d=await idbGet('drafts','draft_'+(mode()||'store'));if(d){Object.assign(AID,{photos:d.photos||{},prefs:Object.assign(AID.prefs,d.prefs||{}),analysis:d.analysis||null,raw:d.raw||'',results:d.results||{},customerId:d.customerId&&D.customers[d.customerId]?d.customerId:null,designId:d.designId||null})}}catch(e){}}
 function resetAID(){AID.photos={};AID.prefs={gender:'',length:'',bangs:'',curl:'',color:'不换',highlight:false,text:'',ref:null};AID.analysis=null;AID.raw='';AID.results={};AID.designId=null}
 const ANGLES=[['front','正面','正对镜头，平视，露出额头和耳朵，光线均匀'],['left','左侧','身体不动，头向右转 90°，拍左侧轮廓'],['right','右侧','头向左转 90°，拍右侧轮廓'],['back','后面','背对镜头，拍后脑勺和发尾']];
 VIEWS.aidesign=()=>({title:'AI 发型设计',html:designHtml('store')});
@@ -1340,8 +1597,8 @@ function chipGroup(key,opts){return '<div class="chips">'+opts.map(o=>'<button c
 function designHtml(md){const ready=aiReady();let h='';
   h+='<div class="card"><div class="row"><div class="grow"><b>AI 发型设计中心</b><div class="small muted">拍照 → 选偏好 → AI 分析推荐 → 效果图 → 形象报告</div></div>'+aiChip()+'</div>'+
     (!ready?'<div class="banner warn" style="margin:10px 0 0" id="aiNotConfigured"><div class="grow"><b>AI 未配置。</b>还不能做脸型分析和效果图，软件不会给出任何假结果。照片可以先拍好。<br><button class="btn sm sec" data-act="go" data-view="aiSet" style="margin-top:6px">去设置 AI 接口</button></div></div>':'')+
-    (md==='store'?'<div class="row" style="margin-top:10px"><div class="grow small">为谁设计：<b>'+(AID.customerId&&D.customers[AID.customerId]?esc(D.customers[AID.customerId].name):'未选择（可不选）')+'</b></div><button class="btn sm sec" data-act="aiPickCust">选客户</button></div>':'<div class="small muted" style="margin-top:8px">个人模式：照片和报告只保存在你自己的设备上，不涉及任何门店数据。</div>')+'</div>';
-  h+='<div class="sec-title">① 照片采集（至少要正面）</div><div class="angles">'+ANGLES.map(a=>{const p=AID.photos[a[0]];return '<div class="angle">'+(p?'<img class="pv" src="'+p+'" alt=""><button class="delx" aria-label="删除照片" data-act="aiDelPhoto" data-a="'+a[0]+'" style="position:absolute;right:6px;top:6px;z-index:3;width:30px;height:30px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff">×</button>':faceSvg(a[0])+'<div class="an">'+a[1]+(a[0]==='front'?' *':'')+'</div><div class="tip">'+a[2]+'</div>')+
+    (md==='store'?'<div class="row" style="margin-top:10px"><div class="grow small">为谁设计：<b>'+(AID.customerId&&D.customers[AID.customerId]?esc(D.customers[AID.customerId].name):'未选择（可不选）')+'</b></div><button class="btn sm sec" data-act="aiPickCust">选客户</button></div>':'<div class="small muted" style="margin-top:8px">个人模式：照片和报告保存在这台设备上，不涉及任何门店数据。只有点「AI 分析/生成」时，照片才会发给你在设置里填写的 AI 服务商。</div>')+'</div>';
+  h+='<div class="sec-title">① 照片采集（至少要正面）</div><div class="angles">'+ANGLES.map(a=>{const p=AID.photos[a[0]];return '<div class="angle">'+(p?'<img class="pv" src="'+p+'" alt=""><button class="delx" aria-label="删除照片" data-act="aiDelPhoto" data-a="'+a[0]+'">×</button>':faceSvg(a[0])+'<div class="an">'+a[1]+(a[0]==='front'?' *':'')+'</div><div class="tip">'+a[2]+'</div>')+
     '<div class="acts"><label class="btn sm">拍照<input type="file" accept="image/*" capture="user" class="hidden" data-change="aiPhoto" data-a="'+a[0]+'"></label><label class="btn sm sec">相册<input type="file" accept="image/*" class="hidden" data-change="aiPhoto" data-a="'+a[0]+'"></label></div></div>'}).join('')+'</div>';
   h+='<div class="sec-title">② 想要的风格（可不选，交给 AI 推荐）</div><div class="card">'+'<div class="small muted">性别</div>'+chipGroup('gender',['女士','男士'])+'<div class="small muted">长度</div>'+chipGroup('length',['短发','中长发','长发'])+'<div class="small muted">刘海</div>'+chipGroup('bangs',['要刘海','不要刘海'])+'<div class="small muted">卷直</div>'+chipGroup('curl',['直发','卷发','纹理烫'])+
     '<div class="grid2">'+fld('发色',sel('aiColor',['不换','自然黑','深棕','栗棕','亚麻','奶茶','雾霾灰','酒红','蓝黑'].map(x=>[x,x]),AID.prefs.color,'data-change="aiColor"'))+'<div class="sw" style="border:none"><span>挑染</span>'+tog('aiHl',AID.prefs.highlight,'data-change="aiHl"')+'</div></div>'+
@@ -1361,14 +1618,14 @@ function analysisHtml(){const a=AID.analysis;
   if(a.careTips&&a.careTips.length)h+='<div class="kv" style="margin-top:8px"><span>打理建议</span><span>'+esc(a.careTips.join('；'))+'</span></div>';
   h+='<button class="btn block" data-act="aiReport" style="margin-top:12px">④ 生成个人形象报告</button>';return h}
 INPUT.cmpSlide=el=>{const a=$('.after',el.closest('[data-cmp]'));a.style.clipPath='inset(0 0 0 '+el.value+'%)'};
-ACT.aiNew=async()=>{if(!await confirmBox({text:'清空当前照片和结果，重新开始？（已保存的报告不受影响）'}))return;resetAID();render()};
-ACT.aiPickCust=()=>pickCustomer({title:'为哪位客户设计',onPick:id=>{AID.customerId=id;render()}});
-ACT.aiPref=el=>{const k=el.dataset.k;AID.prefs[k]=AID.prefs[k]===el.dataset.v?'':el.dataset.v;$$('[data-k="'+k+'"]').forEach(b=>b.classList.toggle('on',b.dataset.v===AID.prefs[k]))};
-CHANGE.aiColor=el=>{AID.prefs.color=el.value};CHANGE.aiHl=el=>{AID.prefs.highlight=el.checked};INPUT.aiText=el=>{AID.prefs.text=el.value};
-CHANGE.aiPhoto=async el=>{const f=el.files[0];if(!f)return;AID.photos[el.dataset.a]=await fileToDataURL(f,1280,0.85);render()};
-ACT.aiDelPhoto=el=>{delete AID.photos[el.dataset.a];render()};
-CHANGE.aiRef=async el=>{const f=el.files[0];if(!f)return;AID.prefs.ref=await fileToDataURL(f,800,0.8);render()};
-ACT.aiDelRef=()=>{AID.prefs.ref=null;render()};
+ACT.aiNew=async()=>{if(!await confirmBox({text:'清空当前照片和结果，重新开始？（已保存的报告不受影响）'}))return;resetAID();AID.customerId=null;await saveDraftNow();render()};
+ACT.aiPickCust=()=>pickCustomer({title:'为哪位客户设计',onPick:id=>{AID.customerId=id;saveDraftSoon();render()}});
+ACT.aiPref=el=>{const k=el.dataset.k;AID.prefs[k]=AID.prefs[k]===el.dataset.v?'':el.dataset.v;$$('[data-k="'+k+'"]').forEach(b=>b.classList.toggle('on',b.dataset.v===AID.prefs[k]));saveDraftSoon()};
+CHANGE.aiColor=el=>{AID.prefs.color=el.value;saveDraftSoon()};CHANGE.aiHl=el=>{AID.prefs.highlight=el.checked;saveDraftSoon()};INPUT.aiText=el=>{AID.prefs.text=el.value;saveDraftSoon()};
+CHANGE.aiPhoto=async el=>{const f=el.files[0];if(!f)return;AID.photos[el.dataset.a]=await fileToDataURL(f,1280,0.85);await saveDraftNow();render()};
+ACT.aiDelPhoto=el=>{delete AID.photos[el.dataset.a];saveDraftSoon();render()};
+CHANGE.aiRef=async el=>{const f=el.files[0];if(!f)return;AID.prefs.ref=await fileToDataURL(f,800,0.8);await saveDraftNow();render()};
+ACT.aiDelRef=()=>{AID.prefs.ref=null;saveDraftSoon();render()};
 function notConfiguredSheet(what){openSheet({title:'AI 未配置',body:'<div style="font-size:16px;line-height:1.8">'+esc(what)+'需要接入支持图片分析'+(what.includes('效果图')?'和图片生成':'')+'的 AI 服务。<br>目前<b>没有配置</b>，所以不会生成任何结果，也不会用假图冒充。<br><br>请到「AI 接口设置」填写你自己的接口地址、密钥和模型名。</div>',foot:'<button class="btn ghost" data-act="closeSheet">知道了</button><button class="btn" data-act="go" data-view="aiSet">去设置</button>'})}
 const AI_SYS='你是专业发型设计师。根据顾客照片做发型分析和推荐。只输出 JSON，不要其他文字。字段：faceShape 脸型, headShape 头型, hairVolume 发量, hairline 发际线, hairLength 当前头发长度, style 整体风格, bangsAdvice 刘海建议, lengthAdvice 长度建议, colors 推荐发色数组, recommendations 数组(3~5个，每个含 name 发型名, desc 描述, why 为什么适合, barberTips 理发师操作要点, care 日常打理, prompt 用于图片编辑的英文发型描述), best 最佳推荐的下标(数字), careTips 打理建议数组。全部用简体中文（prompt 除外）。';
 ACT.aiAnalyze=async el=>{if(!aiReady())return notConfiguredSheet('脸型与发型分析');if(!AID.photos.front)throw new Error('请先上传正面照片');
@@ -1376,13 +1633,13 @@ ACT.aiAnalyze=async el=>{if(!aiReady())return notConfiguredSheet('脸型与发�
   const content=[{type:'text',text:'请分析这位顾客并推荐发型。顾客偏好：'+(want||'无特别要求')+'。照片依次为：'+ANGLES.filter(a=>AID.photos[a[0]]).map(a=>a[1]).join('、')+(p.ref?'，最后一张是顾客上传的参考发型图':'')+'。'}];
   ANGLES.forEach(a=>{if(AID.photos[a[0]])content.push({type:'image_url',image_url:{url:AID.photos[a[0]]}})});if(p.ref)content.push({type:'image_url',image_url:{url:p.ref}});
   el.disabled=true;el.textContent='AI 正在分析，请稍候…';
-  try{const txt=await aiChat(content,AI_SYS);const j=parseJSONLoose(txt);AID.results={};if(j&&Array.isArray(j.recommendations)){AID.analysis=j;AID.raw='';if(typeof j.best!=='number')j.best=0}else{AID.analysis=null;AID.raw=txt}render()}
+  try{const txt=await aiChat(content,AI_SYS);const j=parseJSONLoose(txt);AID.results={};if(j&&Array.isArray(j.recommendations)){AID.analysis=j;AID.raw='';if(typeof j.best!=='number')j.best=0}else{AID.analysis=null;AID.raw=txt}saveDraftSoon();render()}
   catch(e){el.disabled=false;el.textContent='开始 AI 分析';$('#aiOut').innerHTML='<div class="banner bad" style="margin-top:10px">'+esc(e.message)+'</div>'}};
 function genPrompt(r,angle){const p=AID.prefs;return 'Edit the hairstyle of the person in this photo. Keep the face, facial features, skin tone, expression and identity exactly the same; only change the hair. Target hairstyle: '+(r.prompt||r.name)+'.'+(p.color&&p.color!=='不换'?' Hair color: '+p.color+'.':'')+(p.highlight?' Add subtle highlights.':'')+(angle&&angle!=='front'?' Show the '+angle+' view of the same hairstyle.':'')+' Photorealistic salon photo.'}
 ACT.aiGen=async el=>{if(!aiImgReady())return notConfiguredSheet('发型效果图');const i=+el.dataset.i;const r=AID.analysis.recommendations[i];el.disabled=true;el.textContent='生成中，可能要 1 分钟…';
-  try{const img=await aiImage(AID.photos.front,genPrompt(r,'front'));AID.results[i]={front:img}}catch(e){AID.results[i]=Object.assign(AID.results[i]||{},{err:'效果图生成失败：'+e.message})}render()};
+  try{const img=await aiImage(AID.photos.front,genPrompt(r,'front'));AID.results[i]={front:img}}catch(e){AID.results[i]=Object.assign(AID.results[i]||{},{err:'效果图生成失败：'+e.message})}saveDraftSoon();render()};
 ACT.aiGenAngles=async el=>{if(!aiImgReady())return notConfiguredSheet('多角度效果图');const i=+el.dataset.i;const r=AID.analysis.recommendations[i];el.disabled=true;el.textContent='生成中…';const res=AID.results[i];delete res.err;
-  for(const k of ['left','right','back']){try{res[k]=await aiImage(AID.photos[k]||AID.photos.front,genPrompt(r,k))}catch(e){res.err='部分角度生成失败：'+e.message;break}}render()};
+  for(const k of ['left','right','back']){try{res[k]=await aiImage(AID.photos[k]||AID.photos.front,genPrompt(r,k))}catch(e){res.err='部分角度生成失败：'+e.message;break}}saveDraftSoon();render()};
 /* ---------- 形象报告（画在 canvas 上，可存图/分享/打印） ---------- */
 function loadImg(src){return new Promise(res=>{if(!src)return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}
 function wrap(g,text,maxW){const out=[];String(text||'').split('\n').forEach(par=>{let line='';for(const ch of par){if(g.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}out.push(line)});return out}
@@ -1419,7 +1676,7 @@ function drawCover(g,img,x,y,w,h){const r=Math.max(w/img.width,h/img.height);con
 ACT.aiReport=async el=>{if(!AID.analysis)throw new Error('请先完成 AI 分析');el.disabled=true;el.textContent='正在生成报告…';
   const c=AID.customerId?D.customers[AID.customerId]:null;const md=mode();
   const d={id:AID.designId||uid(),time:now(),mode:md,customerId:md==='store'?AID.customerId:null,customerName:md==='store'&&c?c.name:'',photos:Object.assign({},AID.photos),prefs:clone(AID.prefs),analysis:AID.analysis,results:clone(AID.results)};
-  try{d.report=await buildReport(d);AID.designId=d.id;const puts={designs:[d]};
+  try{d.report=await buildReport(d);AID.designId=d.id;saveDraftSoon();const puts={designs:[d]};
     if(md==='store'&&c){puts.photos=Object.keys(AID.photos).map(k=>({id:d.id+'_'+k,customerId:c.id,angle:k,img:AID.photos[k],time:d.time,source:'AI设计'}))}
     await commit({put:puts});showReport(d.id,d)}finally{el.disabled=false;el.textContent='④ 生成个人形象报告'}};
 async function showReport(id,d){d=d||await idbGet('designs',id);if(!d||!d.report)throw new Error('报告不存在');
@@ -1432,10 +1689,10 @@ ACT.openDesign=el=>showReport(el.dataset.id);
 ACT.delDesign=async el=>{if(!await confirmBox({text:'删除这份报告？',danger:true,ok:'删除'}))return;await commit({del:{designs:[el.dataset.id]}});render()};
 function designListHtml(ds){return ds.length?'<div class="list">'+ds.sort((a,b)=>b.time-a.time).map(d=>'<div class="item"><img src="'+(d.photos&&d.photos.front||'')+'" style="width:52px;height:68px;object-fit:cover;border-radius:8px"><div class="grow tap" data-act="openDesign" data-id="'+d.id+'" style="cursor:pointer"><div class="t">'+tstr(d.time)+'</div><div class="d">最佳：'+esc(((d.analysis.recommendations||[])[d.analysis.best||0]||{}).name||'')+'</div></div><button class="btn sm ghost" data-act="delDesign" data-id="'+d.id+'">删除</button></div>').join('')+'</div>':'<div class="empty">还没有生成过报告</div>'}
 async function renderCustDesigns(cid){const ds=await idbByIndex('designs','customerId',cid);const b=$('#designBox');if(b)b.innerHTML=designListHtml(ds)+'<button class="btn sec block" data-act="aiForCust" data-id="'+cid+'" style="margin-top:10px">为TA做 AI 发型设计</button>'}
-ACT.aiForCust=el=>{resetAID();AID.customerId=el.dataset.id;go('aidesign',{})};
+ACT.aiForCust=el=>{resetAID();AID.customerId=el.dataset.id;saveDraftSoon();go('aidesign',{})};
 VIEWS.preports=()=>({title:'我的报告',html:'<div class="card" id="prBox"><div class="empty">加载中…</div></div>',after:async()=>{const ds=(await idbAll('designs')).filter(d=>d.mode==='personal');const b=$('#prBox');if(b)b.innerHTML=designListHtml(ds)}});
-VIEWS.psettings=()=>({title:'设置',html:'<div class="card menu list">'+menuItem('go','ai','AI 接口设置',aiReady()?'已配置':'AI 未配置','data-view="aiSet"')+menuItem('pClearPhotos','image','清除我的照片和报告','从这台设备上删除')+menuItem('switchMode','swap','切换到门店经营模式','')+'</div><p class="small muted">个人模式不会显示任何门店客户和账本数据。照片只保存在本机。</p>'});
-ACT.pClearPhotos=async()=>{if(!await confirmBox({text:'删除个人模式下所有照片和报告？不能恢复。',danger:true,ok:'删除'}))return;const ds=(await idbAll('designs')).filter(d=>d.mode==='personal').map(d=>d.id);await commit({del:{designs:ds}});resetAID();toast('已删除');render()};
+VIEWS.psettings=()=>({title:'设置',html:'<div class="card menu list">'+menuItem('go','ai','AI 接口设置',aiReady()?'已配置':'AI 未配置','data-view="aiSet"')+menuItem('pClearPhotos','image','清除我的照片和报告','从这台设备上删除')+menuItem('switchMode','swap','切换到门店经营模式','')+'</div><p class="small muted">个人模式不会显示任何门店客户和账本数据。照片保存在这台设备上；只有使用 AI 功能时，照片会发给你在设置里填写的 AI 服务商。</p>'});
+ACT.pClearPhotos=async()=>{if(!await confirmBox({text:'删除个人模式下所有照片和报告？不能恢复。',danger:true,ok:'删除'}))return;const ds=(await idbAll('designs')).filter(d=>d.mode==='personal').map(d=>d.id);await commit({del:{designs:ds,drafts:['draft_personal']}});resetAID();toast('已删除');render()};
 /* ---------- 客户照片 ---------- */
 async function renderPhotos(cid){const ps=(await idbByIndex('photos','customerId',cid)).sort((a,b)=>b.time-a.time);const b=$('#photoBox');if(!b)return;const c=D.customers[cid];
   b.innerHTML='<div class="row" style="margin-bottom:10px"><div class="grow small muted">历史发型照片（'+ps.length+'）· 宣传授权：'+(c.consent?'<span class="tag ok">已同意</span>':'<span class="tag gray">未同意</span>')+'</div><label class="btn sm">+ 添加照片<input type="file" accept="image/*" class="hidden" data-change="addPhoto" data-id="'+cid+'"></label></div>'+
@@ -1489,10 +1746,10 @@ VIEWS.dataMgr=()=>{const st=S();const last=st.lastBackup?tstr(st.lastBackup):'�
   h+='<div class="card"><h3>从备份恢复</h3><p class="small muted">选择以前导出的 .json 备份文件。恢复前会先检查文件，并显示里面有多少数据，确认后才会覆盖当前数据。</p><label class="btn sec block">选择备份文件<input type="file" accept=".json,application/json" class="hidden" data-change="restoreFile" id="restoreInput"></label></div>';
   h+='<div class="card"><h3>导出表格（Excel 能打开）</h3><div class="btns"><button class="btn sec" data-act="expCustomers">客户资料</button><button class="btn sec" data-act="expMembers">会员余额与次卡</button><button class="btn sec" data-act="expAllOrders">全部订单</button></div></div>';
   h+='<div class="card"><h3>旧会员账本导入</h3><p class="small muted">方式一：下载模板，用 Excel/WPS 按模板填好后另存为 CSV，再导入。导入前逐条预览确认。<br>方式二：拍旧账本照片让 AI 识别（需要先配置 AI，识别结果必须人工核对确认）。</p><div class="btns"><button class="btn sec" data-act="impTemplate">下载模板</button><label class="btn sec">导入 CSV<input type="file" accept=".csv,text/csv" class="hidden" data-change="impCsv"></label><label class="btn sec" data-act="impImgCheck">拍照识别'+(aiReady()?'':'（AI 未配置）')+(aiReady()?'<input type="file" accept="image/*" class="hidden" data-change="impImg">':'')+'</label></div></div>';
-  h+='<div class="card"><h3>清除数据</h3>'+(st.demo||all('customers').some(c=>c.isDemo)?'<button class="btn sec block" data-act="clearDemo" style="margin-bottom:10px">一键清除演示数据，开始正式使用</button>':'<p class="small muted">演示数据已清除。</p>')+'<button class="btn danger block" data-act="clearAllData">清空全部数据</button><p class="small muted">清空前请先导出完整备份。</p></div>';
+  h+='<div class="card"><h3>清除数据</h3>'+(st.demo||all('customers').some(c=>c.isDemo)?'<button class="btn sec block" data-act="clearDemo" style="margin-bottom:10px">一键清除演示数据，开始正式使用</button>':'<p class="small muted">演示数据已清除。</p>')+'<button class="btn sec block" data-act="reloadDemo">重新载入演示数据</button><button class="btn danger block" data-act="clearAllData" style="margin-top:8px">一键清除所有数据</button><p class="small muted">清空前请先导出完整备份。</p></div>';
   return {title:'数据备份与安全',html:h,after:async()=>{const e=$('#persistState');if(!e)return;try{const p=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false;const est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;e.textContent=(p?'已申请长期保存':'浏览器可能在空间不足时清理')+(est?' · 已用 '+sizeText(est.usage||0):'')}catch(x){e.textContent='未知'}}}};
 async function buildBackup(withPhotos,withKey){const data={};
-  for(const s of STORES){if(s==='aiConfig'&&!withKey)continue;if(!withPhotos&&(s==='photos'||s==='designs'))continue;data[s]=CACHED.includes(s)?all(s):await idbAll(s)}
+  for(const s of STORES){if(LOCAL_ONLY.includes(s))continue;if(s==='aiConfig'&&!withKey)continue;if(!withPhotos&&(s==='photos'||s==='designs'))continue;data[s]=CACHED.includes(s)?all(s):await idbAll(s)}
   const counts={};for(const s in data)counts[s]=data[s].length;
   return {app:BACKUP_APP,format:BACKUP_FORMAT,appVersion:APP_VERSION,type:withPhotos?'full':'light',includesKey:!!withKey,exportedAt:new Date().toISOString(),storeName:S().storeName,counts,data}}
 async function backupSheet(full){const b=await buildBackup(full,false);const json=JSON.stringify(b);const size=new Blob([json]).size;
@@ -1510,7 +1767,7 @@ function validateBackup(b){const errs=[];
   if(!b.data||typeof b.data!=='object')errs.push('缺少数据部分');
   if(errs.length)return errs;
   for(const s of ['settings','customers','orders','ledger','recharges','services']){if(!Array.isArray(b.data[s]))errs.push('缺少「'+s+'」数据')}
-  for(const s in b.data){if(!STORES.includes(s)){errs.push('包含未知的数据表：'+s);continue}if(!Array.isArray(b.data[s])){errs.push(s+' 格式不对');continue}if(b.data[s].some(r=>!r||typeof r.id!=='string'))errs.push(s+' 里有记录缺少编号')}
+  for(const s in b.data){if(!STORES.includes(s)||LOCAL_ONLY.includes(s)){errs.push('包含未知的数据表：'+s);continue}if(!Array.isArray(b.data[s])){errs.push(s+' 格式不对');continue}if(b.data[s].some(r=>!r||typeof r.id!=='string'))errs.push(s+' 里有记录缺少编号')}
   if(errs.length)return errs;
   const ints=v=>v==null||Number.isInteger(v);
   b.data.customers.forEach(c=>{if(!ints(c.principal)||!ints(c.gift)||(c.principal||0)<0||(c.gift||0)<0)errs.push('客户「'+c.name+'」余额不是有效的整数分')});
@@ -1525,7 +1782,7 @@ CHANGE.restoreFile=async el=>{const f=el.files[0];el.value='';if(!f)return;let b
     '<div class="banner warn"><div class="grow">恢复会<b>覆盖</b>当前设备上的经营数据，不能撤回。'+(light?'<br>轻量备份不含照片：本机现有的照片和 AI 报告会保留不动。':'')+(b.includesKey?'<br>备份里含 AI 密钥，会一起恢复。':'<br>AI 接口设置保持本机现有的不变。')+'</div></div>',
     foot:'<button class="btn ghost" data-act="closeSheet">取消</button><button class="btn danger" data-act="doRestore">确认恢复</button>'});m._b=b};
 ACT.doRestore=async el=>{const m=el.closest('.mask');const b=m._b;const light=b.type==='light';
-  const clear=STORES.filter(s=>{if(s==='aiConfig')return !!b.includesKey;if(light&&(s==='photos'||s==='designs'))return false;return true});
+  const clear=STORES.filter(s=>{if(LOCAL_ONLY.includes(s))return false;if(s==='aiConfig')return !!b.includesKey;if(light&&(s==='photos'||s==='designs'))return false;return true});
   const put={};for(const s in b.data){if(s==='aiConfig'&&!b.includesKey)continue;put[s]=b.data[s]}
   el.disabled=true;await commit({clear,put});await loadAll();closeAllSheets();UI.stack=[];UI.tab=S().mode==='personal'?'pdesign':'home';UI.cart=newCart();render();toast('恢复完成：客户 '+(b.data.customers||[]).length+' 位，订单 '+(b.data.orders||[]).length+' 单',3500)};
 ACT.expCustomers=()=>{const rows=[['姓名','手机号','性别','生日','会员','储值本金','赠送金','累计消费','最近到店','发质','偏好','备注','同意宣传']];all('customers').forEach(c=>rows.push([c.name,c.phone,c.gender,c.birthday,c.isMember?'是':'否',yuanF(c.principal||0),yuanF(c.gift||0),yuanF(c.totalSpent||0),c.lastVisit?tstr(c.lastVisit):'',c.hairQuality,c.preference,c.note,c.consent?'是':'否']));download('客户资料_'+dstr(now())+'.csv',csv(rows),'text/csv')};
@@ -1553,8 +1810,21 @@ ACT.doImport=async el=>{const m=el.closest('.mask');const items=m._items.filter(
   await commit({put:puts});closeSheet(m);toast('已导入 '+items.length+' 位客户');render()};
 ACT.clearDemo=async()=>{const ok=await confirmBox({title:'清除演示数据',html:'将删除所有标为「演示」的客户、订单、充值、次卡、流水、预约和演示员工。<br>服务项目、充值活动、套餐会保留，你可以直接修改成自己店的。<br>门店名称会改为「我的门店」，请到门店信息里修改。',ok:'清除演示数据',danger:true});if(!ok)return;
   await clearDemo();toast('演示数据已清除');UI.stack=[];UI.tab='mine';go('storeSet',{})};
-ACT.clearAllData=async()=>{const ok=await confirmBox({title:'清空全部数据',html:'<b class="neg">会删除所有客户、订单、流水、照片和设置，不能恢复！</b><br>请确认已经导出了完整备份。AI 接口设置会保留。',input:'请输入「清空」两个字确认',must:'清空',ok:'清空全部',danger:true});if(!ok)return;
-  await clearAll();await loadAll();UI.stack=[];UI.cart=newCart();resetAID();closeAllSheets();render();toast('已清空全部数据')};
+/* 一键清除所有数据：AI 密钥默认保留（可勾选一起删），门店切换密码（PIN）一起清除 */
+function hasBizData(){return all('customers').length+all('orders').length+all('recharges').length+all('expenses').length>0}
+ACT.goBackupFirst=()=>{closeAllSheets();UI.stack=[];if(mode()!=='store'){toast('请先切回门店经营模式再备份');return}setTab('mine');go('dataMgr',{})};
+CHANGE.clrKey=el=>{UI.clrKey=el.checked};
+ACT.clearAllData=async()=>{UI.clrKey=false;const ok=await confirmBox({title:'一键清除所有数据',html:'<b class="neg">会删除这台设备上的全部经营数据，删了找不回来。</b><div class="small" style="margin-top:8px">包括客户、订单、流水、照片、预约等；门店信息和项目价格恢复成默认。<b>门店切换密码（PIN）会一起清除。</b>AI 接口地址和密钥默认保留。</div>'+
+  '<div class="banner warn" style="margin-top:10px"><div class="grow">建议先备份。<button class="btn sm sec" data-act="goBackupFirst" style="margin:8px 0 0">先去备份</button></div></div>'+
+  '<div class="sw"><span>同时删除 AI 接口密钥</span>'+tog('clrKey',false,'data-change="clrKey"')+'</div>',input:'请输入「清空」两个字确认',must:'清空',ok:'确认清空',danger:true});if(!ok)return;
+  const withKey=!!UI.clrKey;await clearAll(withKey);await loadAll();UI.stack=[];UI.cart=newCart();resetAID();AID.customerId=null;UI.ledgerOff=0;closeAllSheets();render();toast('已清空全部数据'+(withKey?'（含 AI 密钥）':''))};
+/* 重新载入演示数据：会覆盖现有数据；AI 密钥和门店切换密码保留 */
+ACT.reloadDemo=async()=>{const has=hasBizData();
+  const ok=await confirmBox({title:'重新载入演示数据',html:(has?'<b class="neg">这台设备上现在有数据（客户 '+all('customers').length+' 位、订单 '+all('orders').length+' 单），载入演示数据会把它们全部覆盖删掉。</b><div class="banner warn" style="margin-top:10px"><div class="grow">建议先备份。<br><button class="btn sm sec" data-act="goBackupFirst" style="margin-top:6px">先去备份</button></div></div>':'')+
+    '会装回「赫也造型」最近 12 个月的虚构演示数据（客户、订单、充值、次卡、支出等），手机上大约要几秒。AI 接口设置和门店切换密码会保留。',ok:has?'覆盖并载入':'载入',danger:has});if(!ok)return;
+  closeAllSheets();await commit({clear:STORES.filter(s=>s!=='aiConfig'&&s!=='secure')});const md=mode();
+  const ms=await loadDemoWithProgress('正在载入演示数据');const st=clone(S());st.mode='store';await commit({put:{settings:[st]}});
+  UI.stack=[];UI.cart=newCart();resetAID();AID.customerId=null;UI.ledgerOff=0;UI.tab='home';render();toast('演示数据已载入：'+all('customers').length+' 位客户、'+all('orders').length+' 单，用时 '+(ms/1000).toFixed(1)+' 秒')};
 
 /* ================= 启动 ================= */
 window.addEventListener('error',e=>{console.error('页面错误',e.message)});
@@ -1562,9 +1832,10 @@ window.addEventListener('unhandledrejection',e=>{console.error('未处理',e.rea
 async function boot(){
   await openDB();
   try{await loadAll()}catch(e){DB.mode='memory';DB.error=e.message;CACHED.forEach(s=>D[s]={})}
-  if(!D.settings.main){await seedFresh(true)}
+  if(!D.settings.main){await loadDemoWithProgress('第一次打开：正在生成演示数据')}
   if(DB.mode==='idb'&&navigator.storage&&navigator.storage.persist){try{await navigator.storage.persist()}catch(e){}}
   UI.tab=S().mode==='personal'?'pdesign':'home';
+  await loadDraft();
   render();
   window.__ready=true;
 }
