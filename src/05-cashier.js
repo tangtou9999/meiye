@@ -1,17 +1,24 @@
 /* ================= 收银 ================= */
 VIEWS.cashier=()=>{
-  const tabs='<div class="tabs"><button class="'+(UI.cashierTab==='new'?'on':'')+'" data-act="cashTab" data-t="new">开单</button><button class="'+(UI.cashierTab==='orders'?'on':'')+'" data-act="cashTab" data-t="orders">历史订单</button></div>';
+  const tabs='<div class="seg"><button class="'+(UI.cashierTab==='new'?'on':'')+'" data-act="cashTab" data-t="new">开单</button><button class="'+(UI.cashierTab==='orders'?'on':'')+'" data-act="cashTab" data-t="orders">历史订单</button></div>';
   if(UI.cashierTab==='orders')return {title:'收银',html:tabs+ordersHtml()};
   const cart=UI.cart;const c=cart.customerId?D.customers[cart.customerId]:null;const q=quote(cart);
   let h=tabs;
-  h+='<div class="card"><div class="row"><div class="av">'+(c?esc(c.name.slice(0,1)):'散')+'</div><div class="grow"><div class="t" style="font-weight:600">'+(c?esc(c.name):'散客')+' '+memberTags(c)+'</div><div class="small muted">'+(c?(c.isMember?'余额 '+money((c.principal||0)+(c.gift||0))+(isActiveMember(c)?' · 享会员价/折扣':' · 已过期，不享会员价'):'非会员按原价'):'点右侧选择会员，自动用会员价')+'</div></div><button class="btn sm sec" data-act="cartPickCustomer">'+(c?'换人':'选会员')+'</button></div></div>';
-  if(cart.appointmentId||cart.seat)h+='<div class="banner info">'+[cart.appointmentId?'来自预约':'',cart.seat?cart.seat+' 号位':''].filter(Boolean).join(' · ')+'，结账后自动'+(cart.appointmentId?'完成预约':'')+(cart.appointmentId&&cart.seat?'、':'')+(cart.seat?'释放工位':'')+'</div>';
+  h+='<div class="card"><div class="row"><div class="av">'+(c?esc(c.name.slice(0,1)):'散')+'</div><div class="grow"><div class="t" style="font-weight:600">'+(c?esc(c.name)+' '+memberTags(c):'散客')+'</div><div class="small muted">'+(c?(c.isMember?'余额 '+money((c.principal||0)+(c.gift||0))+(isActiveMember(c)?' · 享会员价/折扣':' · 已过期，不享会员价'):'非会员按原价'):'点右侧选择会员，自动用会员价')+'</div></div><button class="btn sm sec" data-act="cartPickCustomer">'+(c?'换人':'选会员')+'</button></div></div>';
+  if(cart.appointmentId)h+='<div class="banner info">来自预约，结账后自动完成预约</div>';
   const cats=sorted('categories').filter(x=>x.enabled&&all('services').some(s=>s.categoryId===x.id&&s.enabled));
   h+='<div class="tabs wrap"><button class="'+(UI.cat==='all'?'on':'')+'" data-act="cashCat" data-c="all">全部</button>'+cats.map(x=>'<button class="'+(UI.cat===x.id?'on':'')+'" data-act="cashCat" data-c="'+x.id+'">'+esc(x.name)+'</button>').join('')+'</div>';
   const svcs=sorted('services').filter(s=>s.enabled&&(UI.cat==='all'||s.categoryId===UI.cat));
   const member=isActiveMember(c);
-  h+='<div class="svc">'+(svcs.length?svcs.map(s=>{const n=sum(cart.items.filter(i=>i.serviceId===s.id),i=>i.qty);const pl=priceLine(s,1,member);
-    return '<button class="svcb '+(n?'on':'')+'" data-act="addItem" data-id="'+s.id+'">'+(n?'<span class="q">'+n+'</span>':'')+'<b>'+esc(s.name)+'</b><span class="pr">'+money(pl.lineFinal)+'</span>'+(pl.lineFinal!==s.price?'<span class="op">'+money(s.price)+'</span>':'')+'<div class="small muted">'+(pl.mode==='member'?'会员价':pl.mode==='discount'?'会员'+rateText(pl.rate):(s.memberPrice!=null?'会员价 '+money(s.memberPrice):(s.joinDiscount&&discountRateFor(s)?'会员'+rateText(discountRateFor(s)):'')))+'</div></button>'}).join(''):'<div class="empty">没有可用项目，请到「我的 → 服务项目」添加</div>')+'</div>';
+  const card=sv=>{const n=sum(cart.items.filter(i=>i.serviceId===sv.id),i=>i.qty);const pl=priceLine(sv,1,member);
+    const hint=pl.mode==='member'?'会员价':pl.mode==='discount'?'会员'+rateText(pl.rate):(sv.memberPrice!=null?'会员价 '+money(sv.memberPrice):(sv.joinDiscount&&discountRateFor(sv)?'会员'+rateText(discountRateFor(sv)):''));
+    return '<div class="svcb '+(n?'on':'')+'" data-act="addItem" data-id="'+sv.id+'"><b>'+esc(sv.name)+'</b><div class="small muted">'+(sv.duration?'约 '+sv.duration+' 分钟':'&nbsp;')+(hint?' · '+hint:'')+'</div><div class="svcf"><span class="pr money">'+money(pl.lineFinal)+(pl.lineFinal!==sv.price?'<span class="op">'+money(sv.price)+'</span>':'')+'</span>'+
+      (n?'<span class="step"><button data-act="svcDec" data-id="'+sv.id+'" aria-label="减少">−</button><span class="q">'+n+'</span><button data-act="addItem" data-id="'+sv.id+'" aria-label="增加">＋</button></span>':'<button class="add1" data-act="addItem" data-id="'+sv.id+'" aria-label="加入">＋</button>')+'</div></div>'};
+  if(!svcs.length)h+='<div class="empty">没有可用项目，请到「我的 → 服务项目」添加</div>';
+  else if(UI.cat==='all')cats.forEach(ct=>{const ss=svcs.filter(x=>x.categoryId===ct.id);if(ss.length)h+='<div class="sec-title">'+esc(ct.name)+' <span class="small">'+ss.length+' 项</span></div><div class="svc">'+ss.map(card).join('')+'</div>'});
+  else h+='<div class="svc">'+svcs.map(card).join('')+'</div>';
+  const loose=UI.cat==='all'?svcs.filter(x=>!cats.some(ct=>ct.id===x.categoryId)):[];if(loose.length)h+='<div class="sec-title">其他</div><div class="svc">'+loose.map(card).join('')+'</div>';
+  h+='<button class="addtile" data-act="go" data-view="services">＋ 添加项目</button>';
   if(cart.items.length){
     h+='<div class="card" style="margin-top:12px"><h3>已选项目<button class="more" data-act="cartClear">清空</button></h3><div class="list">'+cart.items.map((it,i)=>{const l=q.lines[i]||{};const cards=c?custCards(c.id).filter(k=>k.serviceId===it.serviceId):[];
       return '<div class="item"><div class="grow"><div class="t">'+esc(l.name||'')+'</div><div class="d">'+(it.cardId?'<span class="tag gold">次卡抵扣</span>':(l.mode==='member'?'会员价 '+money(D.services[it.serviceId].memberPrice)+' × '+it.qty:l.mode==='discount'?'原价 '+money(l.price)+' × '+it.qty+' · 会员'+rateText(l.rate):'原价 '+money(l.price)+' × '+it.qty))+'</div>'+
@@ -28,6 +35,7 @@ ACT.cashTab=el=>{UI.cashierTab=el.dataset.t;render()};
 ACT.cashCat=el=>{UI.cat=el.dataset.c;render()};
 ACT.cartPickCustomer=()=>pickCustomer({title:'选择顾客',allowGuest:true,onPick:id=>{UI.cart.customerId=id;UI.cart.items.forEach(i=>delete i.cardId);render()}});
 ACT.addItem=el=>{const id=el.dataset.id;const it=UI.cart.items.find(i=>i.serviceId===id&&!i.cardId);if(it)it.qty++;else UI.cart.items.push({serviceId:id,qty:1});render()};
+ACT.svcDec=el=>{const id=el.dataset.id;const its=UI.cart.items;for(let i=its.length-1;i>=0;i--){if(its[i].serviceId===id){its[i].qty--;if(its[i].qty<=0)its.splice(i,1);break}}render()};
 ACT.qtyInc=el=>{UI.cart.items[+el.dataset.i].qty++;render()};
 ACT.qtyDec=el=>{const i=+el.dataset.i;const it=UI.cart.items[i];it.qty--;if(it.qty<=0)UI.cart.items.splice(i,1);render()};
 ACT.cartClear=()=>{UI.cart.items=[];UI.cart.manual=0;render()};
@@ -51,7 +59,7 @@ function payWidget(need,allowBalance,balance){
   const def=allowBalance&&balance>=need&&need>0?'balance':'cash';
   return '<div class="payw" data-need="'+need+'" data-bal="'+balance+'"><div class="pay">'+ms.map(m=>'<button data-act="payPick" data-m="'+m+'" class="'+(m===def?'on':'')+'" '+(m==='balance'&&balance<need?'disabled title="余额不够"':'')+'>'+payName(m)+(m==='balance'?'<br><span class="small">'+money(balance)+'</span>':'')+'</button>').join('')+'<button data-act="payCombo">组合支付</button></div>'+
    (allowBalance&&balance<need&&balance>0?'<button class="payhint" data-act="payComboBal" id="balHint">余额不够（剩 '+money(balance)+'），请用组合支付 ›<br><span class="small">点这里：自动填好余额 '+money(balance)+'，其余用现金等补齐</span></button>':'')+
-   '<div class="cashgiven '+(def==='cash'?'':'hidden')+'"><div class="payrow"><span>顾客给了</span><input class="inp" inputmode="decimal" id="cashGiven" data-input="cashGivenInput" placeholder="现金实收（选填，算找零）"></div><div class="change" data-change-out></div></div>'+
+   '<div class="cashgiven '+(def==='cash'?'':'hidden')+'"><div class="payrow"><span>顾客给了</span><input class="inp" inputmode="decimal" id="cashGiven" data-input="cashGivenInput" placeholder="顾客给的现金（选填，算找零）"></div><div class="change" data-change-out></div></div>'+
    '<div class="combo hidden">'+ms.map(m=>'<div class="payrow"><span>'+payName(m)+'</span><input class="inp" inputmode="decimal" data-pm="'+m+'" data-input="comboInput" placeholder="0"></div>').join('')+'<div class="muted" data-combo-left>还差 '+money(need)+'</div></div>'+
    '<p class="small muted" style="margin:6px 0 0">微信、支付宝在本软件里只做记账，没有接入真实支付，请用店里自己的收款码收钱。</p></div>';
 }
@@ -90,7 +98,7 @@ function receiptHtml(o){const st=S();const c=o.customerId?D.customers[o.customer
   '<div class="kv"><span>单号</span><span>'+o.no+'</span></div><div class="kv"><span>时间</span><span>'+tstr(o.time)+'</span></div><div class="kv"><span>顾客</span><span>'+esc(o.customerName)+'</span></div>'+(o.staffId&&D.staff[o.staffId]?'<div class="kv"><span>服务员工</span><span>'+esc(D.staff[o.staffId].name)+'</span></div>':'')+'<hr>'+
   o.lines.map(lineHtml).join('')+'<hr>'+summaryHtml(o)+
   o.payments.map(p=>'<div class="kv"><span>'+payName(p.method)+'</span><span class="money">'+money(p.amount)+'</span></div>').join('')+
-  (o.change?'<div class="kv"><span>现金实收 / 找零</span><span class="money">'+money(o.cashGiven)+' / <b data-stat="rcpt.change">'+money(o.change)+'</b></span></div>':'')+
+  (o.change?'<div class="kv"><span>顾客给了 / 找零</span><span class="money">'+money(o.cashGiven)+' / <b data-stat="rcpt.change">'+money(o.change)+'</b></span></div>':'')+
   (o.alloc&&o.alloc.length?'<div class="small muted">余额扣款：本金 '+money(sum(o.alloc.filter(a=>a.b==='principal'),a=>a.amt))+'，赠送 '+money(sum(o.alloc.filter(a=>a.b==='gift'),a=>a.amt))+'</div>':'')+
   (c&&c.isMember?'<div class="small muted">当前余额：本金 '+money(c.principal||0)+'，赠送 '+money(c.gift||0)+'</div>':'')+
   (o.lines.some(l=>l.cardId)&&c?'<div class="small muted">'+o.lines.filter(l=>l.cardId).map(l=>{const k=D.countCards[l.cardId];return k?esc(k.name)+' 剩 '+(k.remainingPaid+k.remainingGift)+' 次':''}).join('；')+'</div>':'')+
@@ -108,7 +116,7 @@ ACT.saveReceipt=el=>{const o=D.orders[el.dataset.id];const st=S();
   const rows=[[st.storeName,'c',true],['消费小票'+(o.isDemo?'（演示）':''),'c'],'-',['单号 '+o.no],['时间 '+tstr(o.time)],['顾客 '+o.customerName],'-'];
   o.lines.forEach(l=>{rows.push([l.name+' ×'+l.qty,'l',false,l.cardId?'¥0':money(l.lineFinal)]);rows.push(['  原价'+money(l.lineOriginal)+(l.mode==='member'?' → 会员价'+money(l.lineFinal):l.mode==='discount'?' → 会员'+rateText(l.rate)+' '+money(l.lineFinal):'')+(l.cardId?' 次卡抵扣':''),'s'])});
   rows.push('-');rows.push(['原价合计','l',false,money(o.originalTotal)]);if(o.memberDiscount)rows.push(['会员优惠','l',false,negMoney(o.memberDiscount)]);if(o.cardDeduct)rows.push(['次卡抵扣','l',false,negMoney(o.cardDeduct)]);if(o.manual)rows.push(['手动优惠','l',false,negMoney(o.manual)]);
-  rows.push(['应收','l',true,money(o.payable)]);o.payments.forEach(p=>rows.push([payName(p.method),'l',false,money(p.amount)]));o.refunds.forEach(r=>rows.push([(r.type==='revoke'?'撤销退回 ':'退款 ')+payName(r.method),'l',false,negMoney(r.amount)]));if(o.change)rows.push(['现金实收'+money(o.cashGiven)+' 找零','l',false,money(o.change)]);
+  rows.push(['应收','l',true,money(o.payable)]);o.payments.forEach(p=>rows.push([payName(p.method),'l',false,money(p.amount)]));o.refunds.forEach(r=>rows.push([(r.type==='revoke'?'撤销退回 ':'退款 ')+payName(r.method),'l',false,negMoney(r.amount)]));if(o.change)rows.push(['顾客给了'+money(o.cashGiven)+' 找零','l',false,money(o.change)]);
   if(o.status==='revoked')rows.push(['【已撤销】','c',true]);rows.push('-');rows.push(['谢谢光临','c']);
   const W=600,lh=40;const cv=document.createElement('canvas');cv.width=W;cv.height=rows.length*lh+60;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,cv.height);g.fillStyle='#222';let y=50;
   rows.forEach(r=>{if(r==='-'){g.strokeStyle='#ccc';g.setLineDash([6,4]);g.beginPath();g.moveTo(30,y-12);g.lineTo(W-30,y-12);g.stroke();y+=lh*0.6;return}
@@ -122,7 +130,7 @@ function ordersHtml(){const f=UI.orderFilter;const t0=dayStart(now());
   if(f.q){const q=f.q.trim();os=os.filter(o=>o.no.includes(q)||(o.customerName||'').includes(q)||(o.customerId&&D.customers[o.customerId]&&(D.customers[o.customerId].phone||'').includes(q)))}
   const fk=JSON.stringify(f);if(UI.orderKey!==fk){UI.orderKey=fk;UI.orderShow=100}const show=UI.orderShow||100;
   const valid=os.filter(o=>o.status!=='revoked');const rec=sum(valid,orderReceived),gift=sum(valid,orderGiftNet);const rv=os.filter(o=>o.status==='revoked');
-  const foot=f.status==='revoked'?'<p class="muted small" style="text-align:center" id="ordTotal">共 '+os.length+' 单已撤销 · 合计实收 <span data-stat="orders.received">¥0</span><br>已撤销金额 <span data-stat="orders.revoked">'+money(sum(rv,o=>o.payable))+'</span>（已全部退回顾客，不是收入）</p>':'<p class="muted small" style="text-align:center" id="ordTotal">共 '+os.length+' 单'+(rv.length?'（含已撤销 '+rv.length+' 单）':'')+' · <b>合计实收 <span data-stat="orders.received">'+money(rec)+'</span></b><br>已去掉撤销单、减去退款；'+(gift?'会员赠送金付的 '+money(gift)+' 不算实收；':'')+'次卡核销单是 0 元</p>';
+  const foot=f.status==='revoked'?'<p class="muted small" style="text-align:center" id="ordTotal">共 '+os.length+' 单已撤销 · 合计营业额 <span data-stat="orders.received">¥0</span><br>已撤销金额 <span data-stat="orders.revoked">'+money(sum(rv,o=>o.payable))+'</span>（已全部退回顾客，不是收入）</p>':'<p class="muted small" style="text-align:center" id="ordTotal">共 '+os.length+' 单'+(rv.length?'（含已撤销 '+rv.length+' 单）':'')+' · <b>合计营业额 <span data-stat="orders.received">'+money(rec)+'</span></b><br>已去掉撤销单、减去退款；'+(gift?'会员赠送金付的 '+money(gift)+' 不算营业额；':'')+'次卡核销单是 0 元</p>';
   return '<div class="search">'+ic('search')+'<input id="ordQ" value="'+esc(f.q)+'" placeholder="单号 / 顾客姓名 / 手机号" data-input="ordQ" autocomplete="off"></div>'+
   '<div class="chips">'+[['today','今天'],['7d','近7天'],['30d','近30天'],['all','全部']].map(x=>'<button class="chip '+(f.range===x[0]?'on':'')+'" data-act="ordRange" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
   '<div class="chips">'+[['all','全部状态'],['normal','正常'],['refund','有退款'],['revoked','已撤销']].map(x=>'<button class="chip '+(f.status===x[0]?'on':'')+'" data-act="ordStatus" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
@@ -135,8 +143,13 @@ ACT.ordStatus=el=>{UI.orderFilter.status=el.dataset.v;render()};
 INPUT.ordQ=el=>{UI.orderFilter.q=el.value;const pos=el.selectionStart;render();const n=$('#ordQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};
 ACT.openOrder=el=>showReceipt(el.dataset.id,false);
 ACT.refundOrder=el=>{const o=D.orders[el.dataset.id];const ms=o.payments.filter(p=>p.amount-orderRefunded(o,p.method)>0);
-  const m=openSheet({title:'订单退款',body:'<div class="banner info">按原收款方式退回。退回会员余额时，本金和赠送金按当初扣的原路退回，并写入流水。</div>'+fld('退回方式',sel('rfM',ms.map(p=>[p.method,payName(p.method)+'（最多可退 '+money(p.amount-orderRefunded(o,p.method))+'）']),ms[0]&&ms[0].method))+fld('退款金额（元）',moneyInp('rfAmt',ms[0]?ms[0].amount-orderRefunded(o,ms[0].method):0))+fld('原因',inp('rfReason','','placeholder="选填"')),
-    foot:'<button class="btn ghost" data-act="closeSheet">取消</button><button class="btn danger" data-act="doRefund" data-id="'+o.id+'">确认退款</button>'})};
+  const m=openSheet({title:'订单退款',body:'<div class="banner info">按原收款方式退回。退回会员余额时，本金和赠送金按当初扣的原路退回，并写入流水。</div>'+fld('退回方式',sel('rfM',ms.map(p=>[p.method,payName(p.method)+'（最多可退 '+money(p.amount-orderRefunded(o,p.method))+'）']),ms[0]&&ms[0].method))+fld('退款金额（元）',moneyInp('rfAmt',ms[0]?ms[0].amount-orderRefunded(o,ms[0].method):0,'data-input="rfCheck" data-id="'+o.id+'"'))+'<div class="small" id="rfHint" style="margin:-6px 0 10px"></div>'+fld('原因',inp('rfReason','','placeholder="选填"')),
+    foot:'<button class="btn ghost" data-act="closeSheet">取消</button><button class="btn danger" data-act="doRefund" data-id="'+o.id+'">确认退款</button>'});
+  const sm=$('#rfM',m);if(sm){sm.setAttribute('data-change','rfCheck');sm.dataset.id=o.id}rfCheck(m,o.id)};
+/* 输入退款金额时就提示「最多可退」，超了立刻标红、按钮变灰 */
+function rfCheck(m,oid){const o=D.orders[oid];const method=$('#rfM',m).value;const can=orderPaid(o,method)-orderRefunded(o,method);const v=$('#rfAmt',m).value.trim();const c=toCents(v);const h=$('#rfHint',m);const b=$('[data-act="doRefund"]',m);
+  const bad=v!==''&&(isNaN(c)||c>can||c<=0);h.className='small '+(bad?'neg':'muted');h.textContent=isNaN(c)&&v!==''?'金额格式不对':(c>can?'超过了！'+payName(method)+'最多可退 '+money(can):payName(method)+'最多可退 '+money(can));if(b)b.disabled=bad}
+INPUT.rfCheck=el=>rfCheck(el.closest('.mask'),el.dataset.id);CHANGE.rfCheck=el=>rfCheck(el.closest('.mask'),el.dataset.id);
 ACT.doRefund=async el=>{const m=el.closest('.mask');const amt=readMoney('rfAmt');const method=val('rfM');
   if(!await confirmBox({title:'确认退款',html:'从<b>'+payName(method)+'</b>退给顾客 <b>'+money(amt)+'</b>。'+(method==='balance'?'<br>钱会退回到会员余额里。':'<br>请你实际把钱退给顾客。'),danger:true,ok:'确认退款'}))return;
   await opRefundOrder(el.dataset.id,method,amt,val('rfReason',m));closeAllSheets();toast('退款完成，已记流水');render();showReceipt(el.dataset.id,false)};

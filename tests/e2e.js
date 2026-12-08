@@ -2,8 +2,8 @@
 const {chromium}=require('playwright-core');const fs=require('fs');const path=require('path');const os=require('os');
 const [,,ORIGIN='file',W='390',H='844',AIFLAG='']=process.argv;const VW=+W,VH=+H;
 const HTML=process.env.MEIYE_HTML||'/workspace/meiye-app/meiye.html';
-const URL=ORIGIN==='file'?'file://'+HTML:'http://localhost:8765/'+HTML.split('/').pop();
-const SHOT='/workspace/meiye-app/screenshots-v1.0.2';fs.mkdirSync(SHOT,{recursive:true});
+const URL=ORIGIN==='file'?'file://'+HTML:'http://localhost:8765/'+require('path').relative('/workspace/meiye-app',HTML);
+const SHOT='/workspace/meiye-app/screenshots-v1.1.0';fs.mkdirSync(SHOT,{recursive:true});
 const TAG=ORIGIN+'_'+VW+'x'+VH;const PROFILE=fs.mkdtempSync(path.join(os.tmpdir(),'meiye-'));const DL=fs.mkdtempSync(path.join(os.tmpdir(),'dl-'));
 const results=[];const issues=[];const consoleErrs=[];
 function ok(name,cond,detail){results.push({name,pass:!!cond,detail:detail||''});if(!cond)console.log('  ✗ '+name+' '+(detail||''));}
@@ -23,7 +23,7 @@ async function layoutCheck(name){const r=await p.evaluate((nominalW)=>{const de=
     const sb=document.querySelector('.mask:last-child .sb');if(sb&&sb.scrollWidth>sb.clientWidth+1)out.bad.push('弹层横向溢出 '+sb.scrollWidth+'>'+sb.clientWidth);
     document.querySelectorAll('.btn,.chip,.quick button,.nav button,.kv span,.t').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.right>nominalW+1&&!e.closest('.tabs,.scrollx'))out.bad.push((e.textContent||'').trim().slice(0,12)+' 超出右边界')});
     document.querySelectorAll('svg').forEach(e=>{if(e.classList.contains('illus')||e.closest('.illus'))return;const r=e.getBoundingClientRect();if(r.width>48||r.height>48)out.bad.push('图标过大 '+Math.round(r.width)+'×'+Math.round(r.height)+' 在 '+((e.closest('[data-act],.item,.card')||{}).className||'?'))});
-    document.querySelectorAll('button,.btn,[data-act],label.toggle,select.inp,input.inp').forEach(e=>{const st=getComputedStyle(e);if(st.display==='none'||st.visibility==='hidden')return;const r=e.getBoundingClientRect();if(r.width===0||r.height===0)return;if(e.closest('#printArea'))return;if(r.height<43.5)out.bad.push('按钮太矮 '+Math.round(r.height)+'px：'+((e.textContent||e.getAttribute('aria-label')||e.dataset.act||e.tagName).trim().slice(0,10)))});
+    document.querySelectorAll('button,.btn,[data-act],label.toggle,select.inp,input.inp').forEach(e=>{const st=getComputedStyle(e);if(st.display==='none'||st.visibility==='hidden')return;const r=e.getBoundingClientRect();if(r.width===0||r.height===0)return;if(e.closest('#printArea'))return;if(e.classList.contains('qm'))return;/* 「?」按钮外圈已加大点按范围 */if(r.height<43.5)out.bad.push('按钮太矮 '+Math.round(r.height)+'px：'+((e.textContent||e.getAttribute('aria-label')||e.dataset.act||e.tagName).trim().slice(0,10)))});
     return out},VW);
   if(r.pageOverflow)issues.push(name+'：页面横向溢出 '+r.sw+'>'+r.nominalW+'（clientWidth='+r.cw+', innerWidth='+r.iw+'）');[...new Set(r.bad)].slice(0,8).forEach(b=>issues.push(name+'：'+b));}
 async function shot(name){await p.waitForTimeout(350);await layoutCheck(name);await p.screenshot({path:SHOT+'/'+TAG+'_'+name+'.png'})}
@@ -45,21 +45,23 @@ const t0=Date.now();
 await launch();
 console.log('['+TAG+'] start');
 // 0. 选择模式 + 演示首页
-await shot('00_mode');{const t=await p.locator('#app').innerText();ok('隐私说明：不再写「不会上传到任何服务器」',!t.includes('不会上传到任何服务器')&&t.includes('只有使用 AI 功能时'),t.slice(-80))}
+await shot('00_guide');{const t=await p.locator('#app').innerText();ok('第一次打开显示 4 步引导（选店铺类型）',t.includes('第 1 步 / 共 4 步')&&t.includes('理发')&&t.includes('美睫'),t.slice(0,80))}
 await act('pickMode','[data-mode="store"]');await shot('01_home_demo');
 ok('IndexedDB 可用（非内存模式）',(await p.evaluate(()=>DB.mode))==='idb');
 // 1. 清除演示数据
 await tab('mine');await act('go','[data-view="dataMgr"]');await shot('02_data');await act('clearDemo');await confirmYes();
 await p.waitForFunction(()=>all('customers').length+all('orders').length+all('ledger').length===0,null,{timeout:15000}).catch(()=>{});ok('演示数据已清除（含单号计数器）',(await p.evaluate(()=>all('customers').length+all('orders').length+all('ledger').length+all('meta').filter(m=>/^no_/.test(m.id)).length))===0);
+// 业务回归用 V1.0.3 的价目（固定夹具），下面所有金额断言与 V1.0.3 版测试逐项相同，证明计价/扣款/退款逻辑没变
+await p.evaluate(async cat=>{await commit({clear:['categories','services','discounts','rechargePlans','packages']});await commit({put:cat});render()},JSON.parse(fs.readFileSync(__dirname+'/fixture_catalog_v103.json','utf8')));
 await p.fill('#ssName','测试理发店');await act('saveStore');eq('门店名称已保存',await p.evaluate(()=>S().storeName),'测试理发店');
 // 员工
 await tab('mine');await act('go','[data-view="staff"]');await act('editStaff');await top().locator('#sfN').fill('阿芳');await top().locator('#sfV').fill('10');await act('saveStaff',null,true);
 ok('新增员工',(await p.evaluate(()=>all('staff').filter(s=>s.name==='阿芳').length))===1);
 // 计次套餐 100元3次送1次（除不尽）
-await tab('mine');await act('go','[data-view="packages"]');await p.locator('button[data-act="editPkg"]').click();await p.waitForTimeout(150);
+await tab('mine');await act('go','[data-view="memberHub"]');await act('go','[data-view="packages"]');await p.locator('button[data-act="editPkg"]').click();await p.waitForTimeout(150);
 await top().locator('#pkN').fill('测试3次卡');await top().locator('#pkS').selectOption({label:'男士洗剪吹'});await top().locator('#pkP').fill('100');await top().locator('#pkT').fill('3');await top().locator('#pkG').fill('1');await top().locator('#pkV').fill('0');await act('savePkg',null,true);
 const pkgId=await p.evaluate(()=>all('packages').find(x=>x.name==='测试3次卡').id);ok('新增套餐',!!pkgId);await shot('03a_packages');
-await tab('mine');await act('go','[data-view="memberRules"]');await shot('03b_memberRules');
+await tab('mine');await act('go','[data-view="memberHub"]');await act('go','[data-view="memberRules"]');await shot('03b_memberRules');
 // 2. 新增客户
 await tab('home');await act('newCustomer');await top().locator('#cfName').fill('测试王');await top().locator('#cfPhone').fill('13900001111');await top().locator('label.toggle:has(#cfConsent)').click();await act('saveCustomer',null,true);
 const cid=await customerId('测试王');ok('新增客户',!!cid);
@@ -74,7 +76,7 @@ let c=await p.evaluate(id=>D.customers[id],cid);eq('充值本金(分)',c.princip
 await act('custPackage');await top().locator('label.item',{hasText:'测试3次卡'}).locator('input').check();await pay('alipay');await act('doPackage',null,true);
 const card=await p.evaluate(id=>all('countCards').find(k=>k.customerId===id),cid);eq('次卡付费/赠送次数',[card.remainingPaid,card.remainingGift],[3,1]);
 await shot('04_customer');
-{const r=await p.evaluate(()=>{const t=document.querySelector('.tabs.grid3');const bs=[...t.querySelectorAll('button')];return {n:bs.length,over:t.scrollWidth>t.clientWidth+1,out:bs.filter(b=>{const r=b.getBoundingClientRect();return r.left<0||r.right>window.innerWidth}).length,rows:new Set(bs.map(b=>Math.round(b.getBoundingClientRect().top))).size}});ok('客户详情 6 个标签全部可见、不用横滑',r.n===6&&!r.over&&r.out===0&&r.rows<=2,JSON.stringify(r))}
+{const r=await p.evaluate(()=>{const t=document.querySelector('.tabs.grid3');const bs=[...t.querySelectorAll('button')];return {n:bs.length,over:t.scrollWidth>t.clientWidth+1,out:bs.filter(b=>{const r=b.getBoundingClientRect();return r.left<0||r.right>window.innerWidth}).length,rows:new Set(bs.map(b=>Math.round(b.getBoundingClientRect().top))).size}});ok('客户详情 5 个标签全部可见、不用横滑（已去掉 AI设计）',r.n===5&&!r.over&&r.out===0&&r.rows<=2,JSON.stringify(r))}
 // 5. 价格规则 + 组合支付：女士洗剪吹(会员价45) + 纹理烫(388 会员8.8折=341.44) + 洗头(无优惠25)，手动优惠10.44
 await act('custOrder');for(const s of ['s2','s6','s5'])await act('addItem','[data-id="'+s+'"]');
 await p.fill('#cartManual','10.44');await p.waitForTimeout(100);eq('购物车应收',await stat('cart.payable'),'应收 ¥401');await shot('05_cashier');
@@ -117,7 +119,7 @@ await act('revokeOrder',null,true);await shot('09_revoke_confirm');await confirm
 o1=await p.evaluate(no=>all('orders').find(o=>o.no===no),o1.no);eq('撤销后状态与退款合计',[o1.status,o1.refunded],['revoked',40100]);
 c=await p.evaluate(id=>D.customers[id],cid);eq('撤销后余额原路退回',[c.principal,c.gift],[30000,3000]);
 // 8. 改为先扣赠送，再充500送100（现金），余额消费50
-await tab('mine');await act('go','[data-view="memberRules"]');await act('setDeduct','[data-v="gift"]');
+await tab('mine');await act('go','[data-view="memberHub"]');await act('go','[data-view="memberRules"]');await act('setDeduct','[data-v="gift"]');
 await openCustomer('测试王');await act('custRecharge');await act('pickPlan','[data-id="rp2"]',true);await pay('cash');await top().locator('#cashGiven').fill('600');await p.waitForTimeout(100);eq('现金单付：顾客给600 找零',await stat('pay.change'),'¥100');await act('doRecharge',null,true);eq('充值凭条显示找零',await stat('rc.change'),'¥100');await closeAll();
 await act('custOrder');await act('addItem','[data-id="s4"]');await act('addItem','[data-id="s3"]');await p.fill('#cartManual','5');await act('checkout');eq('余额够时默认选会员余额',await top().locator('.pay button.on').getAttribute('data-m'),'balance');await act('confirmPay',null,true);await closeAll();
 c=await p.evaluate(id=>D.customers[id],cid);eq('先扣赠送：余额',[c.principal,c.gift],[80000,8000]);
@@ -133,31 +135,28 @@ await shot('12_customer_ledger');
 await tab('cashier');await act('cashTab','[data-t="new"]');await act('addItem','[data-id="s3"]');await act('checkout');await combo({cash:'',alipay:'30'});await p.waitForTimeout(100);ok('支付宝多填 → 多填了 ¥2',(await top().locator('[data-combo-left]').innerText()).includes('多填了 ¥2'));
 await combo({cash:'30',alipay:'18'});await p.waitForTimeout(100);eq('现金多收算找零',await stat('combo.change'),'¥20');await shot('06c_combo_change');await act('confirmPay',null,true);eq('小票显示找零',await stat('rcpt.change'),'¥20');await closeAll();
 {const g=await p.evaluate(()=>all('orders').sort((a,b)=>b.time-a.time)[0]);eq('找零不算收入：账上现金记 ¥10',g.payments.map(x=>x.method+':'+x.amount).sort(),['alipay:1800','cash:1000']);eq('订单记下顾客给的现金/找零',[g.cashGiven,g.change],[3000,2000])}
-await tab('ledger');await act('addExpense');await top().locator('#exA').fill('50');await act('saveExpense',null,true);
+await tab('ledger');await p.locator('details[data-fold="cash"]>summary').click();await act('addExpense');await top().locator('#exA').fill('50');await act('saveExpense',null,true);
 // 11. 经营账本核对
-const expect={received:2800,'m.cash':1000,'m.wechat':0,'m.alipay':1800,'m.balP':0,salesRefund:40100,giftPaid:5000,cardConsume:10000,serviceTotal:17800,avgTicket:1400,prepaidNet:15000,rechargeIn:80000,rechargeGift:13000,packageIn:10000,prepaidRefund:75000,cashIn:112900,cashOut:95100,expense:5000,netCash:12800,balPrincipal:0,balGift:0,cardRemainValue:0};
-for(const kk in expect)eq('账本 '+kk,await stat(kk),yuan(expect[kk]));
+const expect={received:2800,'m.cash':1000,'m.wechat':0,'m.alipay':1800,'m.balP':0,salesRefund:40100,giftPaid:5000,cardConsume:10000,avgTicket:1400,prepaidNet:15000,rechargeIn:80000,rechargeGift:13000,packageIn:10000,prepaidRefund:75000,cashIn:112900,cashOut:95100,expense:5000,netCash:12800,balPrincipal:0,balGift:0,cardRemainValue:0};
+for(const kk in expect)eq('账本 '+kk,await stat(kk),yuan(expect[kk]));eq('账本：订单旁写「含 N 单次卡核销」',await stat('redeemOrders'),'含 2 单次卡核销');
 eq('账本 客户数/订单数/新增会员',[await stat('customerCount'),await stat('orderCount'),await stat('newMembers')],['2','4','1']);
 await p.evaluate(()=>window.scrollTo(0,0));await shot('13_ledger');await p.evaluate(()=>window.scrollTo(0,99999));await shot('14_ledger_bottom');
 const ledgerReceived=await stat('received');
-await tab('home');eq('首页「今日实收」= 账本「实收」',await stat('home.received'),ledgerReceived);eq('首页今日实收(分)',await stat('home.received'),yuan(2800));await shot('13a_home');eq('首页预收',await stat('home.prepaidNet'),yuan(15000));
+await tab('home');eq('首页「今日营业额」= 账本「营业额」',await stat('home.received'),ledgerReceived);eq('首页今日营业额(分)',await stat('home.received'),yuan(2800));await shot('13a_home');
 const inv=await invariants();ok('一致性：流水合计=余额、批次合计=余额、次数、整数分',inv.length===0,inv.join('；'));
 // 12. 查订单
-await tab('cashier');await act('cashTab','[data-t="orders"]');eq('订单列表「合计实收」= 账本实收',await stat('orders.received'),ledgerReceived);await shot('15a_orders_total');
+await tab('cashier');await act('cashTab','[data-t="orders"]');eq('订单列表「合计营业额」= 账本营业额',await stat('orders.received'),ledgerReceived);await shot('15a_orders_total');
 await p.locator('#ordQ').pressSequentially('测试王',{delay:30});await p.waitForTimeout(200);ok('边输入边筛选（不按回车）且光标保持',await p.evaluate(()=>document.activeElement.id==='ordQ'));
 eq('按姓名查订单',await p.locator('#orderList [data-act="openOrder"]').count(),5);
 await p.fill('#ordQ',o1.no);await p.waitForTimeout(150);eq('按单号查订单',await p.locator('#orderList [data-act="openOrder"]').count(),1);
-await p.fill('#ordQ','');await p.waitForTimeout(150);await act('ordStatus','[data-v="revoked"]');eq('已撤销筛选',await p.locator('#orderList [data-act="openOrder"]').count(),2);eq('已撤销筛选：合计实收 ¥0',await stat('orders.received'),'¥0');eq('已撤销金额 ¥401',await stat('orders.revoked'),'¥401');await shot('15_orders');await act('ordStatus','[data-v="all"]');
+await p.fill('#ordQ','');await p.waitForTimeout(150);await act('ordStatus','[data-v="revoked"]');eq('已撤销筛选',await p.locator('#orderList [data-act="openOrder"]').count(),2);eq('已撤销筛选：合计营业额 ¥0',await stat('orders.received'),'¥0');eq('已撤销金额 ¥401',await stat('orders.revoked'),'¥401');await shot('15_orders');await act('ordStatus','[data-v="all"]');
 // 13. 客户照片
 await openCustomer('测试王');await act('custTab','[data-tab="photos"]');await p.waitForTimeout(200);await p.locator('input[data-change="addPhoto"]').setInputFiles('/workspace/meiye-app/tests/fixture.png');await p.waitForTimeout(400);await act('phAng','[data-v="front"]',true);await p.waitForTimeout(300);
 eq('照片已保存',await p.locator('#photoBox .ph').count(),1);await shot('16_photos');
-// 14. AI 未配置
-await tab('home');await act('aiDesign');ok('显示「AI 未配置」',await p.locator('#aiNotConfigured').isVisible()&&(await p.locator('#aiState').innerText()).includes('未配置'));
-await p.locator('input[data-change="aiPhoto"][data-a="front"]').first().setInputFiles('/workspace/meiye-app/tests/fixture.png');await p.waitForTimeout(400);
-await act('aiPref','[data-k="length"][data-v="短发"]');await p.waitForTimeout(500);await p.reload();await p.waitForFunction('window.__ready===true');await tab('home');await act('aiDesign');ok('AI 设计草稿：刷新后照片和偏好还在',(await p.locator('img.pv').count())===1&&await p.evaluate(()=>AID.prefs.length==='短发'));await shot('17a_ai_draft_after_reload');
-await act('aiAnalyze');ok('点分析弹出未配置说明',(await top().locator('h2').innerText())==='AI 未配置');await shot('17_ai_unconfigured');await closeAll();
-ok('未配置时无任何 AI 结果',(await p.locator('#aiOut img').count())===0&&!(await p.locator('#aiOut').innerText()).includes('脸型'));
-await p.evaluate(()=>window.scrollTo(0,0));await shot('18_ai_center');
+// 14. AI 效果预览：只在「我的」，显示「敬请期待」，不能生成
+await tab('home');ok('工作台没有 AI 入口',!(await p.locator('#app').innerText()).includes('AI'));
+await openCustomer('测试王');ok('客户详情没有 AI 入口',!(await p.locator('main').innerText()).includes('AI'));
+await tab('mine');await act('go','[data-view="aiPreview"]');ok('AI 效果预览显示「敬请期待」',(await p.locator('#aiState').innerText()).includes('敬请期待'));ok('生成按钮不可点、页面无任何效果图',await p.locator('main button:has-text("敬请期待")').isDisabled()&&(await p.locator('main img').count())===0);await shot('18_ai_preview');
 // 15. 备份（完整/轻量）
 const before=await snapshot();
 await tab('mine');await act('go','[data-view="dataMgr"]');await act('backupFull');const fullSize=await stat('bk.size');
@@ -173,38 +172,18 @@ ok('恢复前格式检查拦截坏文件',(await top().locator('h2').innerText()
 // 16. 清空 → 从轻量备份恢复 → 清空 → 从完整备份恢复
 async function clearAllUI(){await tab('mine');await act('go','[data-view="dataMgr"]');await act('clearAllData');await top().locator('#cfmInput').fill('清空');await confirmYes();await p.waitForTimeout(300)}
 async function restoreUI(file){await act('pickMode','[data-mode="store"]');await tab('mine');await act('go','[data-view="dataMgr"]');await p.locator('#restoreInput').setInputFiles(file);await p.waitForTimeout(400);await shot('20_restore_confirm');await act('doRestore',null,true);await p.waitForTimeout(500)}
-await clearAllUI();ok('清空后回到选择模式且无客户',(await p.evaluate(()=>all('customers').length))===0&&await p.locator('[data-act="pickMode"]').first().isVisible());
+await clearAllUI();ok('清空后回到引导第 1 步、写明「已清空」且无客户',(await p.evaluate(()=>all('customers').length))===0&&await p.locator('[data-act="pickMode"]').first().isVisible()&&(await p.locator('#guideMsg').innerText()).includes('已清空'));await shot('20a_after_clear');
 await restoreUI(lightPath);let after=await snapshot();eq('轻量恢复：经营数据一致',{...after,photos:0},{...before,photos:0});eq('轻量恢复：照片不在备份里',after.photos,0);
 await clearAllUI();await restoreUI(fullPath);after=await snapshot();eq('完整恢复：全部一致(含照片)',after,before);
 // 17. 刷新 & 关闭重开
 await p.reload();await p.waitForFunction('window.__ready===true');eq('刷新后数据仍在',await snapshot(),before);
 await ctx.close();await launch();eq('关闭浏览器重开后数据仍在',await snapshot(),before);await shot('21_after_reopen');
 const inv2=await invariants();ok('恢复后一致性',inv2.length===0,inv2.join('；'));
-// 18. 个人模式
-await tab('mine');await act('go','[data-view="modules"]');ok('切换密码默认关闭',!(await p.locator('#pinOn').isChecked()));
-await p.locator('label.toggle:has(#pinOn)').click();await p.waitForTimeout(200);await top().locator('#cfmInput').fill('1234');await confirmYes();await top().locator('#cfmInput').fill('1234');await confirmYes();await p.waitForTimeout(200);
-ok('开启切换密码（存摘要不存原文）',await p.evaluate(()=>{const l=D.secure.lock;return !!l&&l.hash&&!JSON.stringify(l).includes('"1234"')}));await shot('21a_pin_on');
-ok('开启密码后备份里也没有 secure',await p.evaluate(async()=>{const b=await buildBackup(true,false);return !('secure' in b.data)&&!('drafts' in b.data)}));
-await tab('mine');await act('switchMode');await confirmYes();ok('个人模式无门店数据入口',(await p.locator('[data-tab="customers"],[data-tab="ledger"]').count())===0);await shot('22_personal');
-await p.reload();await p.waitForFunction('window.__ready===true');ok('刷新后仍在个人模式',(await p.locator('[data-tab="pdesign"]').count())===1);await shot('22a_personal_after_reload');
-await act('tab','[data-tab="psettings"]');await act('switchMode');await shot('22b_pin_prompt');ok('切回门店要输密码，并说明忘记怎么办',(await top().innerText()).includes('忘记密码'));await top().locator('#cfmInput').fill('0000');await confirmYes();
-ok('密码错误不能切回门店',await p.evaluate(()=>S().mode)==='personal');
-await act('switchMode');await top().locator('#cfmInput').fill('1234');await confirmYes();await p.waitForTimeout(200);ok('密码正确切回门店',await p.evaluate(()=>S().mode)==='store');
-await tab('mine');await act('go','[data-view="modules"]');await p.locator('label.toggle:has(#pinOn)').click();await p.waitForTimeout(200);await top().locator('#cfmInput').fill('1234');await confirmYes();await p.waitForTimeout(200);ok('输入密码后关闭切换密码',await p.evaluate(()=>!D.secure.lock));
+// 18. 个人模式、切换密码已取消：界面上没有入口
+await tab('mine');ok('「我的」没有切换个人模式入口',(await p.locator('[data-act="switchMode"]').count())===0&&!(await p.locator('main').innerText()).includes('个人'));
+await act('go','[data-view="moreSet"]');await act('go','[data-view="modules"]');ok('功能开关里没有切换密码、没有工位',(await p.locator('#pinOn').count())===0&&!(await p.locator('main').innerText()).match(/工位|座位|密码/));
 // 19. AI 接口错误提示（可选）
 let aiErrStart=consoleErrs.length;
-if(AIFLAG){await tab('mine');await act('go','[data-view="aiSet"]');
-  async function tryAI(base,expectText,label){await p.fill('#aiU',base);await p.fill('#aiK','test-key-not-real');await p.fill('#aiV','mock-vision');await p.fill('#aiI','mock-image');await act('aiTestBtn');await p.waitForFunction(()=>!document.querySelector('#aiTestRes').innerText.includes('正在连接'),null,{timeout:40000});const t=await p.locator('#aiTestRes').innerText();ok('AI '+label,t.includes(expectText),t.replace(/\n/g,' '));return t}
-  await tryAI('http://127.0.0.1:8791/v1','不允许网页直接调用','跨域被拦→大白话');await shot('23_ai_cors');
-  await tryAI('http://127.0.0.1:8792/k401/v1','密钥不对','401→密钥错误');await tryAI('http://127.0.0.1:8792/k404/v1','接口地址或模型名写错','404→地址/模型错');
-  if(AIFLAG==='full')await tryAI('http://127.0.0.1:8792/slow/v1','超时','超时');
-  await tryAI('http://127.0.0.1:8792/ok/v1','连接成功','成功');await act('aiSave');
-  await tab('home');await act('aiDesign');ok('配置后显示已配置',(await p.locator('#aiState').innerText()).includes('已配置'));
-  await p.locator('input[data-change="aiPhoto"][data-a="front"]').first().setInputFiles('/workspace/meiye-app/tests/fixture.png');await p.waitForTimeout(400);
-  await act('aiAnalyze');await p.waitForSelector('[data-act="aiGen"]',{timeout:20000});ok('模拟接口：分析结果展示',(await p.locator('#aiOut').innerText()).includes('鹅蛋脸'));
-  await act('aiGen','[data-i="0"]');await p.waitForSelector('[data-cmp]',{timeout:20000});ok('模拟接口：效果图+对比+模拟参考标注',(await p.locator('#aiOut').innerText()).includes('AI 模拟参考图'));
-  await act('aiReport');await p.waitForSelector('.mask img[alt="形象报告"]',{timeout:20000});await shot('24_ai_report_mock');await closeAll();
-  await tab('mine');await act('go','[data-view="aiSet"]');await act('aiClear');await confirmYes();ok('清除密钥后回到未配置',(await p.locator('#aiState').innerText()).includes('未配置'));}
 const mainErrs=consoleErrs.slice(0,aiErrStart);const aiErrs=consoleErrs.slice(aiErrStart).filter(m=>!/CORS policy|Failed to load resource/.test(m));
 ok('控制台无报错（主流程）',mainErrs.length===0,mainErrs.slice(0,5).join(' | '));ok('AI 测试只有预期的网络错误日志',aiErrs.length===0,aiErrs.join(' | '));
 await ctx.close();

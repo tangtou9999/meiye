@@ -1,0 +1,78 @@
+{
+  "W": 360,
+  "H": 640,
+  "html": "/workspace/meiye-app/staging/meiye_test.html",
+  "summary": [
+    {
+      "moment": "周一开门前",
+      "iso": "2026-12-07T08:30:00+07:00",
+      "before": true,
+      "today": "2026-12-07",
+      "homeReceived": 113400,
+      "homeReceivedText": "¥1134",
+      "todayOrders": 0,
+      "yestOrders": 12,
+      "yestReceived": "¥1134",
+      "weekDays": [],
+      "pass": true,
+      "failed": [],
+      "total": 13
+    },
+    {
+      "moment": "周一刚开门",
+      "iso": "2026-12-07T10:15:00+07:00",
+      "before": false,
+      "today": "2026-12-07",
+      "homeReceived": 9600,
+      "homeReceivedText": "¥96",
+      "todayOrders": 3,
+      "yestOrders": 12,
+      "yestReceived": "¥1134",
+      "weekDays": [],
+      "pass": true,
+      "failed": [],
+      "total": 13
+    },
+    {
+      "moment": "周三下午",
+      "iso": "2026-12-09T15:30:00+07:00",
+      "before": false,
+      "today": "2026-12-09",
+      "homeReceived": 15400,
+      "homeReceivedText": "¥154",
+      "todayOrders": 4,
+      "yestOrders": 7,
+      "yestReceived": "¥882",
+      "weekDays": [
+        "2026-12-07 7单 ¥408",
+        "2026-12-08 7单 ¥882"
+      ],
+      "pass": true,
+      "failed": [],
+      "total": 13
+    },
+    {
+      "moment": "周日晚上",
+      "iso": "2026-12-13T20:30:00+07:00",
+      "before": false,
+      "today": "2026-12-13",
+      "homeReceived": 65300,
+      "homeReceivedText": "¥653",
+      "todayOrders": 11,
+      "yestOrders": 13,
+      "yestReceived": "¥1939",
+      "weekDays": [
+        "2026-12-07 7单 ¥398",
+        "2026-12-08 7单 ¥240",
+        "2026-12-09 7单 ¥1197",
+        "2026-12-10 7单 ¥508",
+        "2026-12-11 9单 ¥733",
+        "2026-12-12 13单 ¥1939"
+      ],
+      "pass": true,
+      "failed": [],
+      "total": 13
+    }
+  ],
+  "failed": []
+}

@@ -1,0 +1,16 @@
+{
+ "无indexedDB对象": {
+  "pass": true,
+  "mode": "⚠ 现在的打开方式不能保存数据（这个浏览器不支持本地数据库），可以试用，但关闭页",
+  "banner": "⚠ 现在的打开方式不能保存数据。浏览器不允许这个页面使用本地数据库（原因：这个浏览器不支持本地数据库）。你可以先试用，但",
+  "ordersInMemory": 1,
+  "errs": []
+ },
+ "indexedDB.open报错": {
+  "pass": true,
+  "mode": "⚠ 现在的打开方式不能保存数据（The user denied permissi",
+  "banner": "⚠ 现在的打开方式不能保存数据。浏览器不允许这个页面使用本地数据库（原因：The user denied permiss",
+  "ordersInMemory": 1,
+  "errs": []
+ }
+}

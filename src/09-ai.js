@@ -174,10 +174,19 @@ VIEWS.psettings=()=>({title:'设置',html:'<div class="card menu list">'+menuIte
 ACT.pClearPhotos=async()=>{if(!await confirmBox({text:'删除个人模式下所有照片和报告？不能恢复。',danger:true,ok:'删除'}))return;const ds=(await idbAll('designs')).filter(d=>d.mode==='personal').map(d=>d.id);await commit({del:{designs:ds,drafts:['draft_personal']}});resetAID();toast('已删除');render()};
 /* ---------- 客户照片 ---------- */
 async function renderPhotos(cid){const ps=(await idbByIndex('photos','customerId',cid)).sort((a,b)=>b.time-a.time);const b=$('#photoBox');if(!b)return;const c=D.customers[cid];
-  b.innerHTML='<div class="row" style="margin-bottom:10px"><div class="grow small muted">历史发型照片（'+ps.length+'）· 宣传授权：'+(c.consent?'<span class="tag ok">已同意</span>':'<span class="tag gray">未同意</span>')+'</div><label class="btn sm">+ 添加照片<input type="file" accept="image/*" class="hidden" data-change="addPhoto" data-id="'+cid+'"></label></div>'+
+  b.innerHTML='<div class="row" style="margin-bottom:10px"><div class="grow small muted">历史照片（'+ps.length+'）· 宣传授权：'+(c.consent?'<span class="tag ok">已同意</span>':'<span class="tag gray">未同意</span>')+'</div><label class="btn sm">+ 添加照片<input type="file" accept="image/*" class="hidden" data-change="addPhoto" data-id="'+cid+'"></label></div>'+
   (ps.length?'<div class="photos">'+ps.map(p=>'<div class="ph"><img src="'+p.img+'" alt=""><span class="lb">'+dstr(p.time)+' '+({front:'正面',left:'左侧',right:'右侧',back:'后面'}[p.angle]||esc(p.angle||''))+'</span><button class="del" data-act="delPhoto" data-id="'+p.id+'" data-c="'+cid+'" aria-label="删除照片">×</button></div>').join('')+'</div>':'<div class="empty">还没有照片</div>')}
 CHANGE.addPhoto=async el=>{const f=el.files[0];if(!f)return;const img=await fileToDataURL(f,1280,0.85);const cid=el.dataset.id;
   const ang=await new Promise(res=>{const m=openSheet({title:'这张照片是',body:'<div class="chips">'+[['front','正面'],['left','左侧'],['right','右侧'],['back','后面'],['other','其他']].map(x=>'<button class="chip" data-act="phAng" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>',onClose:()=>res(null)});m._res=res});
   if(!ang)return;await commit({put:{photos:[{id:uid(),customerId:cid,angle:ang,img,time:now(),source:'手动上传'}]}});toast('照片已保存');renderPhotos(cid)};
 ACT.phAng=el=>{const m=el.closest('.mask');m._res(el.dataset.v);closeSheet(m)};
 ACT.delPhoto=async el=>{if(!await confirmBox({text:'删除这张照片？不能恢复。',danger:true,ok:'删除'}))return;await commit({del:{photos:[el.dataset.id]}});toast('已删除');renderPhotos(el.dataset.c)};
+/* ---------- AI 效果预览（V1.1.0：只在「我的」里有入口，显示「敬请期待」，不生成任何结果） ---------- */
+const AI_KIND={hair:['发型','换个发型、发色看看效果'],beauty:['妆容','面部护理前后、妆容参考'],nail:['美甲','款式、颜色上手效果'],lash:['美睫','不同睫毛款式的效果']};
+VIEWS.aiPreview=()=>{const ks=storeTypes();const cur=ks.includes(UI.aiKind)?UI.aiKind:ks[0];
+  return {title:'AI 效果预览',html:'<div class="card"><div class="row"><div class="grow"><b style="font-size:17px">AI 效果预览</b><div class="small muted">按你的店铺类型准备</div></div><span class="tag gray" id="aiState">敬请期待</span></div>'+
+  '<div class="chips" style="margin-top:12px">'+ks.map(k=>'<button class="chip '+(k===cur?'on':'')+'" data-act="aiKind" data-k="'+k+'">'+AI_KIND[k][0]+'</button>').join('')+'</div>'+
+  '<p class="muted" style="margin:4px 0 12px">上线后可以：给顾客拍一张照片 → 选'+AI_KIND[cur][0]+'款式 → 看'+AI_KIND[cur][1].replace(/^.*?、/,'')+'。</p>'+
+  '<div class="banner info"><div class="grow">这个功能<b>还在准备中</b>，现在不能生成，也<b>不会出现任何假的效果图</b>。开单、充值、账本都不受影响。</div></div>'+
+  '<button class="btn block" disabled>生成效果图（敬请期待）</button></div>'}};
+ACT.aiKind=el=>{UI.aiKind=el.dataset.k;render()};

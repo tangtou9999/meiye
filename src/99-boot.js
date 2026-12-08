@@ -6,7 +6,9 @@ async function boot(){
   try{await loadAll()}catch(e){DB.mode='memory';DB.error=e.message;CACHED.forEach(s=>D[s]={})}
   if(!D.settings.main){await loadDemoWithProgress('第一次打开：正在生成演示数据')}
   if(DB.mode==='idb'&&navigator.storage&&navigator.storage.persist){try{await navigator.storage.persist()}catch(e){}}
-  UI.tab=S().mode==='personal'?'pdesign':'home';
+  /* 升级兼容：个人模式已取消；没设密码的直接回到门店模式（数据不动） */
+  if(S().mode==='personal'&&!pinLock()){const st=clone(S());st.mode='store';await commit({put:{settings:[st]}})}
+  UI.tab='home';
   await loadDraft();
   render();
   window.__ready=true;

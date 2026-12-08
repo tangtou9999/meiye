@@ -53,7 +53,7 @@ const checkPageOverflow=()=>window.__checkOverflow=function(nominalW){
   for(const t of ['home','customers','cashier','ledger','mine']){await p.evaluate(t=>setTab(t),t);await p.waitForTimeout(150);await scan('tab:'+t)}
   await p.evaluate(()=>{UI.cashierTab='orders';setTab('cashier')});await p.waitForTimeout(150);await scan('历史订单');
   const cid=await p.evaluate(()=>(all('customers')[0]||{}).id);
-  if(cid){for(const tb of ['ledger','orders','recharges','photos','designs','info']){await p.evaluate(([id,tb])=>{UI.stack=[];go('customer',{id,tab:tb})},[cid,tb]);await p.waitForTimeout(120);await scan('客户:'+tb)}}
+  if(cid){for(const tb of ['ledger','orders','recharges','photos','info']){await p.evaluate(([id,tb])=>{UI.stack=[];go('customer',{id,tab:tb})},[cid,tb]);await p.waitForTimeout(120);await scan('客户:'+tb)}}
   for(const v of views){try{await p.evaluate(v=>{UI.stack=[];go(v,{})},v);await p.waitForTimeout(80);await scan('view:'+v)}catch(e){}}
   await p.evaluate(()=>{UI.stack=[];setTab('ledger')});
   for(const k of ['today','week','month','year','custom']){

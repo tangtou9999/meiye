@@ -3,7 +3,7 @@
 const {chromium}=require('playwright-core');const fs=require('fs');const path=require('path');const os=require('os');
 const HTML=process.env.MEIYE_HTML||'/workspace/meiye-app/meiye.html';
 const W=+(process.argv[2]||390),H=+(process.argv[3]||844);
-const SHOT='/workspace/meiye-app/screenshots-v1.0.2';
+const SHOT='/workspace/meiye-app/screenshots-v1.1.0';
 const yuan=c=>{const s=c<0?'-':'';c=Math.abs(c);const y=Math.floor(c/100),f=c%100;return s+'¥'+y+(f?'.'+String(f).padStart(2,'0'):'')};
 const moments=[
   {key:'mon_before',name:'周一开门前',iso:'2026-12-07T08:30:00+07:00',before:true},
@@ -41,6 +41,7 @@ for(const m of moments){
     const future=os.filter(o=>o.time>now()).length+all('recharges').filter(x=>x.time>now()).length+all('expenses').filter(e=>e.time>now()).length+all('ledger').filter(l=>l.time>now()).length;
     return {ref:demoUseYesterdayRef(),open:storeOpenOffset(),now:now(),today:dstr(today),f:dstr(f),homeRec:r.received,homeOrders:r.orderCount,homePrepaid:r.prepaidNet,gift:r.giftPaid,card:r.cardConsume,
       todayN:todays.length,yestN:yest.length,yestRec:stats(today-86400000,today).received,types,weekDays,future,
+      pastAvgN:(()=>{const off=now()-today;const a=[];for(let k=1;k<=8;k++){const d=today-7*k*86400000;a.push(os.filter(o=>o.time>=d&&o.time<d+off+1000&&o.status!=='revoked').length)}return a.reduce((x,y)=>x+y,0)/a.length})(),
       orders:all('orders').length,customers:all('customers').length};
   });
   await p.screenshot({path:SHOT+'/clock_'+m.key+'_'+W+'x'+H+'_home.png'});
@@ -49,15 +50,17 @@ for(const m of moments){
     ok('开门前启用昨日参考',info.ref===true);
     ok('开门前不生成今天的单',info.todayN===0,'todayN='+info.todayN);
     ok('首页显示昨日参考横幅',await p.locator('[data-demo-ref="yesterday"]').count()>0&&(await p.locator('[data-demo-ref="yesterday"]').innerText()).includes('还没开门，下面是昨天的数据供参考'));
-    ok('昨日参考数字 > 0 且昨天是完整营业日',info.yestRec>0&&info.yestN>=8,'yesterday rec='+info.yestRec+' n='+info.yestN);
+    ok('昨日参考数字 > 0 且昨天是完整营业日',info.yestRec>0&&info.yestN>=5,'yesterday rec='+info.yestRec+' n='+info.yestN);
     eq('首页实收 = 昨天完整实收',info.homeRec,info.yestRec);
   }else{
     ok('开门后不走昨日参考',info.ref===false);
-    ok('开门后今日实收 > 0',info.homeRec>0,'received='+info.homeRec);
-    ok('今日含散客单',info.types.guest);ok('今日含会员余额支付单',info.types.balance);ok('今日含次卡核销单',info.types.redeem);
-    ok('今日至少 3 单',info.todayN>=3,'n='+info.todayN);
+    /* V1.1.1：今天单量按「过去 8 周同一星期、同一时段平均」安排；只有今天已有 3 单以上时才要求三种单各至少 1 单 */
+    {const av=info.pastAvgN;const okN=av===0?info.todayN===0:((info.todayN>=av*0.6&&info.todayN<=av*1.4)||(av<2&&Math.abs(info.todayN-av)<=1));
+     ok('今日单量与过去 8 周同时段平均相符',okN,'today='+info.todayN+' avg='+av);}
+    ok('今日营业额与单量一致（有付钱的单才有营业额）',info.todayN>0||info.homeRec===0,'received='+info.homeRec);
+    if(info.todayN>=3){ok('今日含散客单',info.types.guest);ok('今日含会员余额支付单',info.types.balance);ok('今日含次卡核销单',info.types.redeem)}
   }
-  ok('本周已过营业日都不为空（每日常规单量）',info.weekDays.every(d=>d.n>=8&&d.rec>0),JSON.stringify(info.weekDays));
+  ok('本周已过营业日都不为空（每日常规单量）',info.weekDays.every(d=>d.n>=5&&d.rec>0),JSON.stringify(info.weekDays));
   await p.click('[data-act="tab"][data-tab="ledger"]');await p.waitForTimeout(200);
   if(await p.locator('[data-act="ledRange"][data-v="today"]').count())await p.click('[data-act="ledRange"][data-v="today"]');
   await p.waitForTimeout(200);

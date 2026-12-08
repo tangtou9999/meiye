@@ -1,7 +1,7 @@
 // V1.0.2 五条建议改的截图与断言
 const {chromium}=require('playwright-core');const fs=require('fs');const path=require('path');const os=require('os');
 const HTML=process.env.MEIYE_HTML||'/workspace/meiye-app/meiye.html';
-const SHOT='/workspace/meiye-app/screenshots-v1.0.2';fs.mkdirSync(SHOT,{recursive:true});
+const SHOT='/workspace/meiye-app/screenshots-v1.1.0';fs.mkdirSync(SHOT,{recursive:true});
 const res=[];const ok=(n,c,d)=>{res.push({n,pass:!!c,d:d||''});if(!c)console.log('  ✗ '+n+' '+(d||''))};
 async function launch(W,H,iso){
   const ctx=await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(),'f102-')),{
@@ -133,7 +133,7 @@ async function launch(W,H,iso){
   await p.click('[data-act="pickMode"][data-mode="store"]');await p.waitForTimeout(300);
   await p.screenshot({path:SHOT+'/after_5_home_beforeopen_360.png'});
   const home=await p.evaluate((H)=>{
-    const banners=document.querySelectorAll('.main .banner, .banner');
+    const banners=document.querySelectorAll('.main .banner, .main .demostrip');
     const rec=document.querySelector('[data-stat="home.received"]');
     const rr=rec.getBoundingClientRect();
     const nav=64;

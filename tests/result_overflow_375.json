@@ -1,0 +1,249 @@
+{
+  "W": 375,
+  "H": 667,
+  "isMobile": true,
+  "total": 48,
+  "failed": [],
+  "res": [
+    {
+      "n": "tab:home 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "tab:customers 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "tab:cashier 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "tab:ledger 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "tab:mine 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "历史订单 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "客户:ledger 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "客户:orders 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "客户:recharges 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "客户:photos 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "客户:info 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:guide 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:home 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:customers 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:customer 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:cashier 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:ledger 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:mine 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:memberHub 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:moreSet 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:storeTypes 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:lockScreen 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:storeSet 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:modules 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:services 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:memberRules 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:plans 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:packages 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:staff 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:appts 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:help 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:aiSet 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:aidesign 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:pdesign 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:preports 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:psettings 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:aiPreview 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:marketing 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "view:dataMgr 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:today 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:today 上一期 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:week 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:week 上一期 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:month 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:month 上一期 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:year 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:year 上一期 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    },
+    {
+      "n": "账本:custom 无横向溢出",
+      "pass": true,
+      "d": "sw=375 cw=375 iw=375"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+const {chromium}=require('playwright-core');
+const cpu=+(process.argv[2]||1);
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:390,height:844}});const cdp=await p.context().newCDPSession(p);
+if(cpu>1)await cdp.send('Emulation.setCPUThrottlingRate',{rate:cpu});
+await p.goto('file://'+(process.env.MEIYE_HTML||'/workspace/meiye-app/meiye.html'));
+await p.waitForFunction('window.__ready===true',null,{timeout:120000});
+const t0=Date.now();
+const r=await p.evaluate(async()=>{const days=new Set(all('orders').map(o=>dstr(o.time)));const per={};days.forEach(d=>per[d]=0);all('orders').forEach(o=>per[dstr(o.time)]++);const ns=Object.values(per);
+ const y=[new Date(new Date().getFullYear(),0,1).getTime(),new Date(new Date().getFullYear()+1,0,1).getTime()];
+ return {orders:all('orders').length,days:days.size,ledger:all('ledger').length,recharges:all('recharges').length,min:Math.min(...ns),max:Math.max(...ns),genMs:window.__demoLoadMs,yearRev:stats(...y).received}});
+console.log('cpu x'+cpu,JSON.stringify(r));await b.close()})();

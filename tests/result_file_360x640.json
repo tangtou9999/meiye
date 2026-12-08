@@ -1,0 +1,571 @@
+{
+ "tag": "file_360x640",
+ "pass": true,
+ "total": 112,
+ "failed": [],
+ "issues": [],
+ "consoleErrs": [],
+ "seconds": 48,
+ "results": [
+  {
+   "name": "第一次打开显示 4 步引导（选店铺类型）",
+   "pass": true,
+   "detail": "美掌柜\n第 1 步 / 共 4 步\n跳过\n你的店做哪些生意？\n\n可以多选，以后在「我的 → 更多设置 → 店铺类型」随时改。\n\n理发\n美容\n美甲\n美睫\n下一步"
+  },
+  {
+   "name": "IndexedDB 可用（非内存模式）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "演示数据已清除（含单号计数器）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "门店名称已保存",
+   "pass": true,
+   "detail": "实际=\"测试理发店\" 期望=\"测试理发店\""
+  },
+  {
+   "name": "新增员工",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "新增套餐",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "新增客户",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "后4位查到客户",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "充值后余额显示",
+   "pass": true,
+   "detail": "实际=\"¥330\" 期望=\"¥330\""
+  },
+  {
+   "name": "充值本金(分)",
+   "pass": true,
+   "detail": "实际=30000 期望=30000"
+  },
+  {
+   "name": "赠送(分)",
+   "pass": true,
+   "detail": "实际=3000 期望=3000"
+  },
+  {
+   "name": "首充自动成为会员",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "次卡付费/赠送次数",
+   "pass": true,
+   "detail": "实际=[3,1] 期望=[3,1]"
+  },
+  {
+   "name": "客户详情 5 个标签全部可见、不用横滑（已去掉 AI设计）",
+   "pass": true,
+   "detail": "{\"n\":5,\"over\":false,\"out\":0,\"rows\":2}"
+  },
+  {
+   "name": "购物车应收",
+   "pass": true,
+   "detail": "实际=\"应收 ¥401\" 期望=\"应收 ¥401\""
+  },
+  {
+   "name": "收银分类标签换行、不超出屏幕",
+   "pass": true,
+   "detail": "{\"over\":false,\"out\":0}"
+  },
+  {
+   "name": "小票分行：会员价优惠 -¥13",
+   "pass": true,
+   "detail": "女士洗剪吹 ×1 | 原价 ¥58 → 会员价 ¥45 | ¥45 | 纹理烫 ×1 | 原价 ¥388 → 会员8.8折 ¥341.44 | ¥341.44 | 洗头 ×1 | 原价 ¥25 | ¥25 | 原价合计 | ¥471 | 会员价优惠 | -¥13 | 会员折扣优惠 | -¥46.56 | 手动优惠 | -¥10.44 | 应收 | ¥401"
+  },
+  {
+   "name": "小票分行：会员折扣优惠 -¥46.56",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "小票分行：手动优惠 -¥10.44",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "原价合计 471",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "纹理烫显示 8.8折 341.44",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "洗头按原价25",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "余额不够时默认不选余额",
+   "pass": true,
+   "detail": "实际=\"cash\" 期望=\"cash\""
+  },
+  {
+   "name": "余额不够提示「余额不够（剩 ¥330），请用组合支付」",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "点提示进入组合支付并预填余额",
+   "pass": true,
+   "detail": "实际=\"330\" 期望=\"330\""
+  },
+  {
+   "name": "预填后显示还差 ¥71",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "非现金多填 → 「多填了 ¥1」",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "多填了时不能确认收款",
+   "pass": true,
+   "detail": "实际=0 期望=0"
+  },
+  {
+   "name": "组合支付提示还差1元",
+   "pass": true,
+   "detail": "还差 ¥1"
+  },
+  {
+   "name": "订单应收(分)",
+   "pass": true,
+   "detail": "实际=40100 期望=40100"
+  },
+  {
+   "name": "订单拆分",
+   "pass": true,
+   "detail": "实际=[47100,5956,1044] 期望=[47100,5956,1044]"
+  },
+  {
+   "name": "组合支付明细",
+   "pass": true,
+   "detail": "实际=[\"balance:20000\",\"cash:10000\",\"wechat:10100\"] 期望=[\"balance:20000\",\"cash:10000\",\"wechat:10100\"]"
+  },
+  {
+   "name": "余额扣本金(先本金)",
+   "pass": true,
+   "detail": "实际=[10000,3000] 期望=[10000,3000]"
+  },
+  {
+   "name": "会员价和折扣不叠加",
+   "pass": true,
+   "detail": "实际=[\"member\",4500,\"original\",2500] 期望=[\"member\",4500,\"original\",2500]"
+  },
+  {
+   "name": "核销4次后：剩余/消耗",
+   "pass": true,
+   "detail": "实际=[0,0,10000] 期望=[0,0,10000]"
+  },
+  {
+   "name": "核销消耗折算 3333×2 + 补齐3334(含1次赠送0元)",
+   "pass": true,
+   "detail": "实际=[6666,3334] 期望=[6666,3334]"
+  },
+  {
+   "name": "核销单金额为0",
+   "pass": true,
+   "detail": "实际=[0,0] 期望=[0,0]"
+  },
+  {
+   "name": "撤销核销后次数/消耗回退",
+   "pass": true,
+   "detail": "实际=[1,1,6666] 期望=[1,1,6666]"
+  },
+  {
+   "name": "重新核销后消耗合计=售价",
+   "pass": true,
+   "detail": "实际=10000 期望=10000"
+  },
+  {
+   "name": "部分退款后状态",
+   "pass": true,
+   "detail": "实际=[\"partial\",5000] 期望=[\"partial\",5000]"
+  },
+  {
+   "name": "撤销后状态与退款合计",
+   "pass": true,
+   "detail": "实际=[\"revoked\",40100] 期望=[\"revoked\",40100]"
+  },
+  {
+   "name": "撤销后余额原路退回",
+   "pass": true,
+   "detail": "实际=[30000,3000] 期望=[30000,3000]"
+  },
+  {
+   "name": "现金单付：顾客给600 找零",
+   "pass": true,
+   "detail": "实际=\"¥100\" 期望=\"¥100\""
+  },
+  {
+   "name": "充值凭条显示找零",
+   "pass": true,
+   "detail": "实际=\"¥100\" 期望=\"¥100\""
+  },
+  {
+   "name": "余额够时默认选会员余额",
+   "pass": true,
+   "detail": "实际=\"balance\" 期望=\"balance\""
+  },
+  {
+   "name": "先扣赠送：余额",
+   "pass": true,
+   "detail": "实际=[80000,8000] 期望=[80000,8000]"
+  },
+  {
+   "name": "充500送100 实退=500−20",
+   "pass": true,
+   "detail": "实际=\"¥480\" 期望=\"¥480\""
+  },
+  {
+   "name": "退款框写明算式",
+   "pass": true,
+   "detail": "这笔充值：本金 ¥500，送了 ¥100。 · 本金还剩 ¥500（X） · 送的钱已经用掉 ¥20（Y） · 送的钱还剩 ¥80，退款后作废  实退 = X − Y = 500 − 20 = ¥480 规则：送的钱是因为充值才送的，退充值时，已经用掉的赠送金要从退款里扣回。"
+  },
+  {
+   "name": "充300送30 实退=300−30",
+   "pass": true,
+   "detail": "实际=\"¥270\" 期望=\"¥270\""
+  },
+  {
+   "name": "两笔退完余额为0",
+   "pass": true,
+   "detail": "实际=[0,0] 期望=[0,0]"
+  },
+  {
+   "name": "退款额不为负/未用赠送不扣",
+   "pass": true,
+   "detail": "实际=[0,30000] 期望=[0,30000]"
+  },
+  {
+   "name": "支付宝多填 → 多填了 ¥2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "现金多收算找零",
+   "pass": true,
+   "detail": "实际=\"¥20\" 期望=\"¥20\""
+  },
+  {
+   "name": "小票显示找零",
+   "pass": true,
+   "detail": "实际=\"¥20\" 期望=\"¥20\""
+  },
+  {
+   "name": "找零不算收入：账上现金记 ¥10",
+   "pass": true,
+   "detail": "实际=[\"alipay:1800\",\"cash:1000\"] 期望=[\"alipay:1800\",\"cash:1000\"]"
+  },
+  {
+   "name": "订单记下顾客给的现金/找零",
+   "pass": true,
+   "detail": "实际=[3000,2000] 期望=[3000,2000]"
+  },
+  {
+   "name": "账本 received",
+   "pass": true,
+   "detail": "实际=\"¥28\" 期望=\"¥28\""
+  },
+  {
+   "name": "账本 m.cash",
+   "pass": true,
+   "detail": "实际=\"¥10\" 期望=\"¥10\""
+  },
+  {
+   "name": "账本 m.wechat",
+   "pass": true,
+   "detail": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "name": "账本 m.alipay",
+   "pass": true,
+   "detail": "实际=\"¥18\" 期望=\"¥18\""
+  },
+  {
+   "name": "账本 m.balP",
+   "pass": true,
+   "detail": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "name": "账本 salesRefund",
+   "pass": true,
+   "detail": "实际=\"¥401\" 期望=\"¥401\""
+  },
+  {
+   "name": "账本 giftPaid",
+   "pass": true,
+   "detail": "实际=\"¥50\" 期望=\"¥50\""
+  },
+  {
+   "name": "账本 cardConsume",
+   "pass": true,
+   "detail": "实际=\"¥100\" 期望=\"¥100\""
+  },
+  {
+   "name": "账本 avgTicket",
+   "pass": true,
+   "detail": "实际=\"¥14\" 期望=\"¥14\""
+  },
+  {
+   "name": "账本 prepaidNet",
+   "pass": true,
+   "detail": "实际=\"¥150\" 期望=\"¥150\""
+  },
+  {
+   "name": "账本 rechargeIn",
+   "pass": true,
+   "detail": "实际=\"¥800\" 期望=\"¥800\""
+  },
+  {
+   "name": "账本 rechargeGift",
+   "pass": true,
+   "detail": "实际=\"¥130\" 期望=\"¥130\""
+  },
+  {
+   "name": "账本 packageIn",
+   "pass": true,
+   "detail": "实际=\"¥100\" 期望=\"¥100\""
+  },
+  {
+   "name": "账本 prepaidRefund",
+   "pass": true,
+   "detail": "实际=\"¥750\" 期望=\"¥750\""
+  },
+  {
+   "name": "账本 cashIn",
+   "pass": true,
+   "detail": "实际=\"¥1129\" 期望=\"¥1129\""
+  },
+  {
+   "name": "账本 cashOut",
+   "pass": true,
+   "detail": "实际=\"¥951\" 期望=\"¥951\""
+  },
+  {
+   "name": "账本 expense",
+   "pass": true,
+   "detail": "实际=\"¥50\" 期望=\"¥50\""
+  },
+  {
+   "name": "账本 netCash",
+   "pass": true,
+   "detail": "实际=\"¥128\" 期望=\"¥128\""
+  },
+  {
+   "name": "账本 balPrincipal",
+   "pass": true,
+   "detail": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "name": "账本 balGift",
+   "pass": true,
+   "detail": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "name": "账本 cardRemainValue",
+   "pass": true,
+   "detail": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "name": "账本：订单旁写「含 N 单次卡核销」",
+   "pass": true,
+   "detail": "实际=\"含 2 单次卡核销\" 期望=\"含 2 单次卡核销\""
+  },
+  {
+   "name": "账本 客户数/订单数/新增会员",
+   "pass": true,
+   "detail": "实际=[\"2\",\"4\",\"1\"] 期望=[\"2\",\"4\",\"1\"]"
+  },
+  {
+   "name": "首页「今日营业额」= 账本「营业额」",
+   "pass": true,
+   "detail": "实际=\"¥28\" 期望=\"¥28\""
+  },
+  {
+   "name": "首页今日营业额(分)",
+   "pass": true,
+   "detail": "实际=\"¥28\" 期望=\"¥28\""
+  },
+  {
+   "name": "一致性：流水合计=余额、批次合计=余额、次数、整数分",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "订单列表「合计营业额」= 账本营业额",
+   "pass": true,
+   "detail": "实际=\"¥28\" 期望=\"¥28\""
+  },
+  {
+   "name": "边输入边筛选（不按回车）且光标保持",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "按姓名查订单",
+   "pass": true,
+   "detail": "实际=5 期望=5"
+  },
+  {
+   "name": "按单号查订单",
+   "pass": true,
+   "detail": "实际=1 期望=1"
+  },
+  {
+   "name": "已撤销筛选",
+   "pass": true,
+   "detail": "实际=2 期望=2"
+  },
+  {
+   "name": "已撤销筛选：合计营业额 ¥0",
+   "pass": true,
+   "detail": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "name": "已撤销金额 ¥401",
+   "pass": true,
+   "detail": "实际=\"¥401\" 期望=\"¥401\""
+  },
+  {
+   "name": "照片已保存",
+   "pass": true,
+   "detail": "实际=1 期望=1"
+  },
+  {
+   "name": "工作台没有 AI 入口",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "客户详情没有 AI 入口",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "AI 效果预览显示「敬请期待」",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "生成按钮不可点、页面无任何效果图",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "备份不含本机密码和草稿",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "完整备份含照片 base64",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "备份不含密钥",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "导出前显示大小 ≈ 实际大小",
+   "pass": true,
+   "detail": "52.3 KB vs 53606"
+  },
+  {
+   "name": "轻量备份不含照片",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "轻量备份更小",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "恢复前格式检查拦截坏文件",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "清空后回到引导第 1 步、写明「已清空」且无客户",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "轻量恢复：经营数据一致",
+   "pass": true,
+   "detail": "实际={\"customers\":1,\"orders\":6,\"ledger\":12,\"recharges\":3,\"cards\":1,\"photos\":0,\"stats\":{\"salesGross\":47900,\"salesRefund\":40100,\"serviceNet\":7800,\"byMethod\":{\"cash\":1000,\"wechat\":0,\"alipay\":1800,\"balance\":5000},\"cardConsume\":10000,\"balP\":0,\"giftPaid\":5000,\"received\":2800,\"serviceTotal\":17800,\"actualService\":17800,\"rechargeIn\":80000,\"rechargeGift\":13000,\"packageIn\":10000,\"prepaidRefund\":75000,\"prepaidNet\":15000,\"cashIn\":112900,\"cashOut\":95100,\"expense\":5000,\"netCash\":12800,\"customerCount\":2,\"orderCount\":4,\"paidOrderCount\":2,\"redeemOrderCount\":2,\"avgTicket\":1400,\"newMembers\":1,\"balPrincipal\":0,\"balGift\":0,\"cardRemainValue\":0,\"cardRemainCount\":0,\"services\":[{\"name\":\"男士洗剪吹\",\"qty\":5,\"amount\":3500,\"cardQty\":4},{\"name\":\"男士洗吹\",\"qty\":2,\"amount\":4800,\"cardQty\":0}]},\"store\":\"测试理发店\",\"dbmode\":\"idb\"} 期望={\"customers\":1,\"orders\":6,\"ledger\":12,\"recharges\":3,\"cards\":1,\"photos\":0,\"stats\":{\"salesGross\":47900,\"salesRefund\":40100,\"serviceNet\":7800,\"byMethod\":{\"cash\":1000,\"wechat\":0,\"alipay\":1800,\"balance\":5000},\"cardConsume\":10000,\"balP\":0,\"giftPaid\":5000,\"received\":2800,\"serviceTotal\":17800,\"actualService\":17800,\"rechargeIn\":80000,\"rechargeGift\":13000,\"packageIn\":10000,\"prepaidRefund\":75000,\"prepaidNet\":15000,\"cashIn\":112900,\"cashOut\":95100,\"expense\":5000,\"netCash\":12800,\"customerCount\":2,\"orderCount\":4,\"paidOrderCount\":2,\"redeemOrderCount\":2,\"avgTicket\":1400,\"newMembers\":1,\"balPrincipal\":0,\"balGift\":0,\"cardRemainValue\":0,\"cardRemainCount\":0,\"services\":[{\"name\":\"男士洗剪吹\",\"qty\":5,\"amount\":3500,\"cardQty\":4},{\"name\":\"男士洗吹\",\"qty\":2,\"amount\":4800,\"cardQty\":0}]},\"store\":\"测试理发店\",\"dbmode\":\"idb\"}"
+  },
+  {
+   "name": "轻量恢复：照片不在备份里",
+   "pass": true,
+   "detail": "实际=0 期望=0"
+  },
+  {
+   "name": "完整恢复：全部一致(含照片)",
+   "pass": true,
+   "detail": "实际={\"customers\":1,\"orders\":6,\"ledger\":12,\"recharges\":3,\"cards\":1,\"photos\":1,\"stats\":{\"salesGross\":47900,\"salesRefund\":40100,\"serviceNet\":7800,\"byMethod\":{\"cash\":1000,\"wechat\":0,\"alipay\":1800,\"balance\":5000},\"cardConsume\":10000,\"balP\":0,\"giftPaid\":5000,\"received\":2800,\"serviceTotal\":17800,\"actualService\":17800,\"rechargeIn\":80000,\"rechargeGift\":13000,\"packageIn\":10000,\"prepaidRefund\":75000,\"prepaidNet\":15000,\"cashIn\":112900,\"cashOut\":95100,\"expense\":5000,\"netCash\":12800,\"customerCount\":2,\"orderCount\":4,\"paidOrderCount\":2,\"redeemOrderCount\":2,\"avgTicket\":1400,\"newMembers\":1,\"balPrincipal\":0,\"balGift\":0,\"cardRemainValue\":0,\"cardRemainCount\":0,\"services\":[{\"name\":\"男士洗剪吹\",\"qty\":5,\"amount\":3500,\"cardQty\":4},{\"name\":\"男士洗吹\",\"qty\":2,\"amount\":4800,\"cardQty\":0}]},\"store\":\"测试理发店\",\"dbmode\":\"idb\"} 期望={\"customers\":1,\"orders\":6,\"ledger\":12,\"recharges\":3,\"cards\":1,\"photos\":1,\"stats\":{\"salesGross\":47900,\"salesRefund\":40100,\"serviceNet\":7800,\"byMethod\":{\"cash\":1000,\"wechat\":0,\"alipay\":1800,\"balance\":5000},\"cardConsume\":10000,\"balP\":0,\"giftPaid\":5000,\"received\":2800,\"serviceTotal\":17800,\"actualService\":17800,\"rechargeIn\":80000,\"rechargeGift\":13000,\"packageIn\":10000,\"prepaidRefund\":75000,\"prepaidNet\":15000,\"cashIn\":112900,\"cashOut\":95100,\"expense\":5000,\"netCash\":12800,\"customerCount\":2,\"orderCount\":4,\"paidOrderCount\":2,\"redeemOrderCount\":2,\"avgTicket\":1400,\"newMembers\":1,\"balPrincipal\":0,\"balGift\":0,\"cardRemainValue\":0,\"cardRemainCount\":0,\"services\":[{\"name\":\"男士洗剪吹\",\"qty\":5,\"amount\":3500,\"cardQty\":4},{\"name\":\"男士洗吹\",\"qty\":2,\"amount\":4800,\"cardQty\":0}]},\"store\":\"测试理发店\",\"dbmode\":\"idb\"}"
+  },
+  {
+   "name": "刷新后数据仍在",
+   "pass": true,
+   "detail": "实际={\"customers\":1,\"orders\":6,\"ledger\":12,\"recharges\":3,\"cards\":1,\"photos\":1,\"stats\":{\"salesGross\":47900,\"salesRefund\":40100,\"serviceNet\":7800,\"byMethod\":{\"cash\":1000,\"wechat\":0,\"alipay\":1800,\"balance\":5000},\"cardConsume\":10000,\"balP\":0,\"giftPaid\":5000,\"received\":2800,\"serviceTotal\":17800,\"actualService\":17800,\"rechargeIn\":80000,\"rechargeGift\":13000,\"packageIn\":10000,\"prepaidRefund\":75000,\"prepaidNet\":15000,\"cashIn\":112900,\"cashOut\":95100,\"expense\":5000,\"netCash\":12800,\"customerCount\":2,\"orderCount\":4,\"paidOrderCount\":2,\"redeemOrderCount\":2,\"avgTicket\":1400,\"newMembers\":1,\"balPrincipal\":0,\"balGift\":0,\"cardRemainValue\":0,\"cardRemainCount\":0,\"services\":[{\"name\":\"男士洗剪吹\",\"qty\":5,\"amount\":3500,\"cardQty\":4},{\"name\":\"男士洗吹\",\"qty\":2,\"amount\":4800,\"cardQty\":0}]},\"store\":\"测试理发店\",\"dbmode\":\"idb\"} 期望={\"customers\":1,\"orders\":6,\"ledger\":12,\"recharges\":3,\"cards\":1,\"photos\":1,\"stats\":{\"salesGross\":47900,\"salesRefund\":40100,\"serviceNet\":7800,\"byMethod\":{\"cash\":1000,\"wechat\":0,\"alipay\":1800,\"balance\":5000},\"cardConsume\":10000,\"balP\":0,\"giftPaid\":5000,\"received\":2800,\"serviceTotal\":17800,\"actualService\":17800,\"rechargeIn\":80000,\"rechargeGift\":13000,\"packageIn\":10000,\"prepaidRefund\":75000,\"prepaidNet\":15000,\"cashIn\":112900,\"cashOut\":95100,\"expense\":5000,\"netCash\":12800,\"customerCount\":2,\"orderCount\":4,\"paidOrderCount\":2,\"redeemOrderCount\":2,\"avgTicket\":1400,\"newMembers\":1,\"balPrincipal\":0,\"balGift\":0,\"cardRemainValue\":0,\"cardRemainCount\":0,\"services\":[{\"name\":\"男士洗剪吹\",\"qty\":5,\"amount\":3500,\"cardQty\":4},{\"name\":\"男士洗吹\",\"qty\":2,\"amount\":4800,\"cardQty\":0}]},\"store\":\"测试理发店\",\"dbmode\":\"idb\"}"
+  },
+  {
+   "name": "关闭浏览器重开后数据仍在",
+   "pass": true,
+   "detail": "实际={\"customers\":1,\"orders\":6,\"ledger\":12,\"recharges\":3,\"cards\":1,\"photos\":1,\"stats\":{\"salesGross\":47900,\"salesRefund\":40100,\"serviceNet\":7800,\"byMethod\":{\"cash\":1000,\"wechat\":0,\"alipay\":1800,\"balance\":5000},\"cardConsume\":10000,\"balP\":0,\"giftPaid\":5000,\"received\":2800,\"serviceTotal\":17800,\"actualService\":17800,\"rechargeIn\":80000,\"rechargeGift\":13000,\"packageIn\":10000,\"prepaidRefund\":75000,\"prepaidNet\":15000,\"cashIn\":112900,\"cashOut\":95100,\"expense\":5000,\"netCash\":12800,\"customerCount\":2,\"orderCount\":4,\"paidOrderCount\":2,\"redeemOrderCount\":2,\"avgTicket\":1400,\"newMembers\":1,\"balPrincipal\":0,\"balGift\":0,\"cardRemainValue\":0,\"cardRemainCount\":0,\"services\":[{\"name\":\"男士洗剪吹\",\"qty\":5,\"amount\":3500,\"cardQty\":4},{\"name\":\"男士洗吹\",\"qty\":2,\"amount\":4800,\"cardQty\":0}]},\"store\":\"测试理发店\",\"dbmode\":\"idb\"} 期望={\"customers\":1,\"orders\":6,\"ledger\":12,\"recharges\":3,\"cards\":1,\"photos\":1,\"stats\":{\"salesGross\":47900,\"salesRefund\":40100,\"serviceNet\":7800,\"byMethod\":{\"cash\":1000,\"wechat\":0,\"alipay\":1800,\"balance\":5000},\"cardConsume\":10000,\"balP\":0,\"giftPaid\":5000,\"received\":2800,\"serviceTotal\":17800,\"actualService\":17800,\"rechargeIn\":80000,\"rechargeGift\":13000,\"packageIn\":10000,\"prepaidRefund\":75000,\"prepaidNet\":15000,\"cashIn\":112900,\"cashOut\":95100,\"expense\":5000,\"netCash\":12800,\"customerCount\":2,\"orderCount\":4,\"paidOrderCount\":2,\"redeemOrderCount\":2,\"avgTicket\":1400,\"newMembers\":1,\"balPrincipal\":0,\"balGift\":0,\"cardRemainValue\":0,\"cardRemainCount\":0,\"services\":[{\"name\":\"男士洗剪吹\",\"qty\":5,\"amount\":3500,\"cardQty\":4},{\"name\":\"男士洗吹\",\"qty\":2,\"amount\":4800,\"cardQty\":0}]},\"store\":\"测试理发店\",\"dbmode\":\"idb\"}"
+  },
+  {
+   "name": "恢复后一致性",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "「我的」没有切换个人模式入口",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "功能开关里没有切换密码、没有工位",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "控制台无报错（主流程）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "AI 测试只有预期的网络错误日志",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

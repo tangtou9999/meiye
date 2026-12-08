@@ -1,5 +1,7 @@
 'use strict';
-const APP_VERSION='1.0.3';
+const APP_VERSION='1.1.2';
+/* 客单价口径（只改这一处）：'paid' = 营业额 ÷ 付了钱的单（不算 0 元次卡核销单）；'all' = 营业额 ÷ 全部订单 */
+const AVG_TICKET_MODE='paid';
 const DB_NAME='meiye_assistant_v1';
 const DB_VER=2;
 const STORES=['settings','aiConfig','categories','services','rechargePlans','packages','discounts','customers','countCards','orders','recharges','ledger','staff','appointments','expenses','photos','designs','meta','secure','drafts'];

@@ -1,0 +1,6 @@
+{
+  "_说明": "换品牌只改这里：name 产品名；logo 图标文件（SVG）；themeColor 浏览器顶栏颜色。主题色在 style.css 第一行 :root 变量里。改完运行 python3 src/build.py。",
+  "name": "美掌柜",
+  "logo": "logo.svg",
+  "themeColor": "#E8456F"
+}

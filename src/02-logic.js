@@ -108,11 +108,10 @@ async function opCreateOrder(cart,payments){return runOp(async()=>{
     l.redeem=r;consumeTotal+=r.value;
     puts.ledger.push(ledgerEntry({time:t,customerId:c.id,type:'redeem',countDelta:-l.qty,cardId:card.id,serviceId:l.serviceId,countAfter:card.remainingPaid+card.remainingGift,consumeValue:r.value,refType:'order',refId:oid,refNo:no,staffId:cart.staffId||'',note:'计次核销 '+l.name+'（付费'+r.paidUsed+'次、赠送'+r.giftUsed+'次，消耗 '+money(r.value)+'）'}))}
   if(Object.keys(cardPuts).length)puts.countCards=Object.values(cardPuts);
-  const order={id:oid,no,time:t,customerId:c?c.id:null,customerName:c?c.name:'散客',lines:q.lines,originalTotal:q.originalTotal,memberDiscount:q.memberDiscount,cardDeduct:q.cardDeduct,subtotal:q.subtotal,manual:q.manual,payable:q.payable,payments:pays,alloc,consumeValue:consumeTotal,staffId:cart.staffId||'',note:cart.note||'',status:'normal',refunds:[],refunded:0,appointmentId:cart.appointmentId||'',seat:cart.seat||'',isDemo:!!cart.isDemo,cashGiven:cart.cashGiven||0,change:cart.change||0};
+  const order={id:oid,no,time:t,customerId:c?c.id:null,customerName:c?c.name:'散客',lines:q.lines,originalTotal:q.originalTotal,memberDiscount:q.memberDiscount,cardDeduct:q.cardDeduct,subtotal:q.subtotal,manual:q.manual,payable:q.payable,payments:pays,alloc,consumeValue:consumeTotal,staffId:cart.staffId||'',note:cart.note||'',status:'normal',refunds:[],refunded:0,appointmentId:cart.appointmentId||'',isDemo:!!cart.isDemo,cashGiven:cart.cashGiven||0,change:cart.change||0};
   puts.orders.push(order);
   if(c){c.totalSpent=(c.totalSpent||0)+q.payable+consumeTotal;c.lastVisit=t;puts.customers=[c]}
   if(cart.appointmentId&&D.appointments[cart.appointmentId]){const ap=clone(D.appointments[cart.appointmentId]);ap.status='done';ap.orderId=oid;puts.appointments=[ap]}
-  if(cart.seat){const st=clone(S());st.seatState=st.seatState||{};delete st.seatState[cart.seat];puts.settings=[st]}
   await commit({put:puts});return order;
 })}
 function allocSum(o,b){return sum((o.alloc||[]).filter(a=>a.b===b),a=>a.amt)}
@@ -231,7 +230,7 @@ function stats(from,to){
   r.cardConsume=sum(led.filter(l=>l.type==='redeem'||l.type==='revoke_redeem'),l=>l.consumeValue);
   r.balP=sum(created,o=>allocSum(o,'principal'))-sum(refundEv,f=>refundSplit(f,'principal'));
   r.giftPaid=sum(created,o=>allocSum(o,'gift'))-sum(refundEv,f=>refundSplit(f,'gift'));
-  /* 实收 = 现金+微信+支付宝+会员本金（已减退款），不含赠送金和次卡 */
+  /* 营业额（received）= 现金+微信+支付宝+会员本金（已减退款），不含赠送金和次卡 */
   r.received=r.byMethod.cash+r.byMethod.wechat+r.byMethod.alipay+r.balP;
   r.serviceTotal=r.received+r.giftPaid+r.cardConsume;r.actualService=r.serviceTotal;
   const recs=all('recharges').filter(x=>x.kind==='balance'||x.kind==='package');
@@ -248,7 +247,8 @@ function stats(from,to){
   r.netCash=r.cashIn-r.cashOut-r.expense;
   const valid=created.filter(o=>o.status!=='revoked');
   r.customerCount=new Set(valid.map(o=>o.customerId||('g'+o.id))).size;
-  r.orderCount=valid.length;r.paidOrderCount=valid.filter(o=>o.payable>0).length;r.avgTicket=r.paidOrderCount?Math.round(r.received/r.paidOrderCount):0;
+  r.orderCount=valid.length;r.paidOrderCount=valid.filter(o=>o.payable>0).length;r.redeemOrderCount=valid.filter(o=>o.payable===0&&o.lines.some(l=>l.cardId)).length;
+  r.avgTicket=AVG_TICKET_MODE==='all'?(r.orderCount?Math.round(r.received/r.orderCount):0):(r.paidOrderCount?Math.round(r.received/r.paidOrderCount):0);
   r.newMembers=all('customers').filter(c=>c.memberSince&&inR(c.memberSince)).length;
   const cs=all('customers');r.balPrincipal=sum(cs,c=>c.principal||0);r.balGift=sum(cs,c=>c.gift||0);
   r.cardRemainValue=sum(all('countCards').filter(c=>c.status==='active'),c=>c.price-c.consumedValue);

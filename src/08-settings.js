@@ -1,13 +1,25 @@
 /* ================= 我的 / 设置 ================= */
 function menuItem(act,icon,t,d,extra){return '<div class="item" data-act="'+act+'" '+(extra||'')+'>'+ic(icon)+'<div class="grow"><div class="t">'+t+'</div>'+(d?'<div class="d">'+d+'</div>':'')+'</div>'+ic('chev')+'</div>'}
-VIEWS.mine=()=>{const st=S();const ai=aiReady();
-  let h='<div class="card"><div class="row"><span class="logo" style="width:52px;height:52px;border-radius:14px;background:var(--p2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--p);font-weight:700;font-size:20px">'+(st.logo?'<img src="'+st.logo+'" style="width:100%;height:100%;object-fit:cover">':esc(st.storeName.slice(0,1)))+'</span><div class="grow"><div style="font-weight:700;font-size:18px">'+esc(st.storeName)+'</div><div class="muted small">'+esc(st.phone||'未填电话')+' · '+esc(st.hours||'')+'</div></div><button class="btn sm sec" data-act="go" data-view="storeSet">编辑</button></div></div>';
-  h+='<div class="sec-title">日常设置</div><div class="card menu list">'+menuItem('go','list','服务项目与分类','新增、编辑、停用、排序','data-view="services"')+menuItem('go','crown','会员制度','折扣规则、扣款顺序、提醒条件','data-view="memberRules"')+menuItem('go','gift','充值活动','如充300送30','data-view="plans"')+menuItem('go','ticket','计次套餐','如洗剪吹10次卡','data-view="packages"')+'</div>';
-  h+='<div class="sec-title">功能模块</div><div class="card menu list">'+(staffOn()?menuItem('go','staff','员工与提成','','data-view="staff"'):'')+(seatsOn()?menuItem('go','chair','工位与预约','','data-view="appts"'):'')+(mktOn()?menuItem('go','mega','客户维护与营销','提醒、海报、价目表、朋友圈文案','data-view="marketing"'):'')+menuItem('go','ai','AI 接口设置','<span class="aistate '+(ai?'on':'')+'">'+(ai?'已配置':'AI 未配置')+'</span>','data-view="aiSet"')+menuItem('go','gear','模块开关与主题','员工、工位预约、营销可以关闭','data-view="modules"')+'</div>';
-  h+='<div class="sec-title">数据</div><div class="card menu list">'+menuItem('go','db','数据备份与安全','备份、恢复、导出、导入、清除演示数据','data-view="dataMgr"')+menuItem('switchMode','swap','切换到个人发型设计模式','')+menuItem('go','help','使用说明','','data-view="help"')+'</div>'+
-  '<div class="sec-title">演示与清空</div><div class="card"><button class="btn sec block" data-act="reloadDemo" id="btnReloadDemo">重新载入演示数据</button><p class="small muted">装回一整年的「赫也造型」虚构演示数据，方便拿出去给人看。</p><button class="btn danger block" data-act="clearAllData" id="btnClearAll" style="margin-top:8px">一键清除所有数据</button><p class="small muted">演示完、或想从零开始时用。清空前建议先备份。</p></div>'+
-  '<p class="muted small" style="text-align:center">AI 美业经营助手 V'+APP_VERSION+' · 本地版</p>';
+function shopLogo(st,cls){return st.logo?'<img class="'+(cls||'')+'" src="'+st.logo+'" alt="">':'<img class="'+(cls||'')+'" src="'+BRAND.logo+'" alt="'+esc(BRAND.name)+'">'}
+VIEWS.mine=()=>{const st=S();const ap=all('appointments').filter(a=>a.date===dstr(now())&&a.status==='booked').length;
+  let h='<div class="card shopcard"><div class="row">'+shopLogo(st,'shoplogo')+'<div class="grow"><div class="sn">'+esc(st.storeName)+'</div><div class="tags">'+storeTypeNames().map(n=>'<span class="tag">'+n+'</span>').join('')+'</div><div class="muted small">营业 '+esc(st.hours||'未填')+'</div></div><button class="btn sm sec" data-act="go" data-view="storeSet">编辑</button></div></div>';
+  const big=[['services','list','服务项目'],['memberHub','crown','会员与卡']];if(staffOn())big.push(['staff','staff','员工提成']);if(mktOn())big.push(['marketing','mega','客户营销']);
+  h+='<div class="card bigents" style="grid-template-columns:repeat('+big.length+',1fr)">'+big.map(x=>'<button data-act="go" data-view="'+x[0]+'"><span class="ic">'+ic(x[1])+'</span>'+x[2]+'</button>').join('')+'</div>';
+  h+='<div class="card menu list">'+(apptsOn()?menuItem('go','cal','预约管理',ap?'今天 '+ap+' 个预约':'今天没有预约','data-view="appts"'):'')+
+    menuItem('go','magic','AI 效果预览',storeTypeNames().join('、')+' <span class="tag gray">敬请期待</span>','data-view="aiPreview"')+
+    menuItem('go','db','数据备份与导出',st.lastBackup?'上次备份 '+dstr(st.lastBackup):'<span class="tag warn">还没备份</span> 换手机前先备份','data-view="dataMgr"')+
+    menuItem('showGuide','help','新手引导','1 分钟学会开单、充值、看账')+'</div>';
+  h+='<div class="card menu list">'+menuItem('go','gear','更多设置','店铺类型、主题、功能开关、演示数据、使用说明','data-view="moreSet"')+'</div>';
+  h+='<p class="muted small" style="text-align:center" id="verLine">'+esc(BRAND.name)+' V'+APP_VERSION+' · 数据只保存在这台设备里</p>';
   return {title:'我的',html:h}};
+VIEWS.memberHub=()=>({title:'会员与卡',html:'<div class="card menu list">'+menuItem('go','crown','会员制度','会员价、折扣规则、扣款顺序、提醒条件','data-view="memberRules"')+menuItem('go','gift','充值活动','如充300送30','data-view="plans"')+menuItem('go','ticket','计次套餐（次卡）','如男士剪发10次卡','data-view="packages"')+'</div>'});
+VIEWS.moreSet=()=>({title:'更多设置',html:'<div class="card menu list">'+menuItem('go','store','店铺信息','店名、电话、营业时间、图标','data-view="storeSet"')+menuItem('go','list','店铺类型',storeTypeNames().join('、'),'data-view="storeTypes"')+menuItem('go','gear','功能开关与主题','员工、预约、营销可以关闭','data-view="modules"')+menuItem('go','crown','提醒条件与扣款顺序','余额不足、久未到店的标准','data-view="memberRules"')+menuItem('go','help','使用说明','','data-view="help"')+'</div>'+
+  '<div class="sec-title">演示与数据</div><div class="card"><button class="btn sec block" data-act="reloadDemo" id="btnReloadDemo">重新载入演示数据</button><p class="small muted">装回「美掌柜体验店」最近一年的虚构演示数据，方便给人看年报、月报。</p><button class="btn danger block" data-act="clearAllData" id="btnClearAll" style="margin-top:8px">一键清除所有数据</button><p class="small muted">演示完、或想从零开始时用。清空前建议先备份。</p></div>'});
+VIEWS.storeTypes=()=>{const t=storeTypes();return {title:'店铺类型',html:'<div class="card"><p class="muted" style="margin-top:0">你的店做哪些生意？可以多选。选了哪类，收银页就出现哪类的默认项目；取消的类型，项目会停用（不删除，重新选上就回来）。</p><div class="typegrid">'+
+  STORE_TYPES.map(x=>'<button class="typeb '+(t.includes(x[0])?'on':'')+'" data-act="typeToggle" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><button class="btn block" data-act="saveTypes" style="margin-top:12px">保存</button></div>'}};
+ACT.typeToggle=el=>{el.classList.toggle('on')};
+async function applyStoreTypes(types){const puts=storeTypePuts(types);const st=clone(S());st.storeTypes=types;puts.settings=[st];await commit({put:puts})}
+ACT.saveTypes=async el=>{const types=$$('.typeb.on').map(b=>b.dataset.k);if(!types.length)throw new Error('至少选一种');await applyStoreTypes(types);toast('已保存');back()};
 /* ---------- 切换模式密码锁（PIN，4 位数字，选用） ----------
    只防止别人随手从「个人模式」切回「门店模式」看账本；不是加密，数据本身没有加密。
    只保存在这台设备的 secure 表里（存的是加盐后的摘要，不是密码原文），不进备份。 */
@@ -20,28 +32,22 @@ async function pinCheck(pin){const l=pinLock();if(!l)return true;const txt=l.sal
   return r===l.hash}
 const PIN_FORGOT='<b>忘记密码怎么办？</b>密码只存在这台设备上，没有人能帮你找回，也没有「重置」后门。唯一办法是在下面点「忘记密码，清空全部数据」：会删除这台设备上所有客户、订单、账本和照片，密码也一起删除。所以请<b>定期导出完整备份</b>，清空后可以用备份恢复数据（备份里不含这个密码）。';
 async function askPin(title,text){const v=await confirmBox({title,html:esc(text),input:'4 位数字密码',pin:true,ok:'确定'});if(v===false)return null;if(!/^\d{4}$/.test(v||'')){toast('请输入 4 位数字');return null}return v}
-CHANGE.pinToggle=async el=>{
-  if(el.checked){el.checked=false;const a=await askPin('设置切换密码','设置后，从「个人模式」切回「门店模式」时要输入这个 4 位数字密码。');if(!a)return;const b=await askPin('再输一次','请再输入一次刚才的 4 位数字密码。');if(!b)return;if(a!==b){toast('两次输入不一样，没有设置');return}
-    const salt=uid();const h=await pinHash(a,salt);await commit({put:{secure:[{id:'lock',salt,hash:h.hash,algo:h.algo,time:now()}]}});toast('已开启切换密码');render()}
-  else{el.checked=true;const a=await askPin('关闭切换密码','请输入当前的 4 位数字密码。');if(!a)return;if(!await pinCheck(a)){toast('密码不对');return}await commit({del:{secure:['lock']}});toast('已关闭切换密码');render()}};
 ACT.pinForgot=()=>{closeAllSheets();ACT.clearAllData()};
-ACT.switchMode=async()=>{const to=mode()==='personal'?'store':'personal';
-  if(to==='store'&&pinLock()){const v=await confirmBox({title:'输入切换密码',html:'切回「门店经营模式」需要输入 4 位数字密码。<p class="small muted" style="margin-top:10px">'+PIN_FORGOT+'</p><button class="btn sm ghost neg" data-act="pinForgot">忘记密码，清空全部数据</button>',input:'4 位数字密码',pin:true,ok:'确定'});if(v===false)return;if(!await pinCheck(v||'')){toast('密码不对，没有切换');return}}
-  else if(!await confirmBox({text:'切换到「'+(to==='store'?'门店经营模式':'个人发型设计模式')+'」？'}))return;
-  const st=clone(S());st.mode=to;await commit({put:{settings:[st]}});UI.tab=to==='store'?'home':'pdesign';UI.stack=[];await loadDraft();render()};
+/* 老版本「个人模式 + 切换密码」的设备：升级后先输一次密码才能进门店（个人模式已取消） */
+VIEWS.lockScreen=()=>({html:'<div class="modehero"><img class="guidelogo" src="'+BRAND.logo+'" alt=""><h1>请输入密码</h1><p class="muted">这台设备以前设置过 4 位数字的切换密码。输入正确后进入门店，之后不再需要这个密码（个人模式已取消）。</p><input class="inp" id="lockPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位数字"><button class="btn block" data-act="unlockStore" style="margin-top:12px">确定</button><p class="small muted" style="margin-top:16px">'+PIN_FORGOT+'</p><button class="btn sm ghost neg" data-act="pinForgot">忘记密码，清空全部数据</button></div>'});
+ACT.unlockStore=async()=>{const v=($('#lockPin')||{}).value||'';if(!await pinCheck(v)){toast('密码不对');return}const st=clone(S());st.mode='store';await commit({put:{settings:[st]},del:{secure:['lock']}});UI.tab='home';UI.stack=[];render()};
 VIEWS.storeSet=()=>{const st=S();return {title:'门店信息',html:'<div class="card">'+
   '<div class="row" style="margin-bottom:12px"><span style="width:64px;height:64px;border-radius:16px;background:var(--p2);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">'+(st.logo?'<img src="'+st.logo+'" style="width:100%;height:100%;object-fit:cover">':'Logo')+'</span><label class="btn sm sec">上传 Logo<input type="file" accept="image/*" class="hidden" data-change="logoFile"></label>'+(st.logo?'<button class="btn sm ghost" data-act="delLogo">删除</button>':'')+'</div>'+
-  fld('门店名称 *',inp('ssName',st.storeName,'maxlength="30"'))+fld('联系电话',inp('ssPhone',st.phone,'inputmode="tel"'))+fld('门店地址',inp('ssAddr',st.address))+fld('营业时间',inp('ssHours',st.hours,'placeholder="如 10:00-21:00"'))+fld('理发座位（工位）数量',inp('ssSeats',st.seats,'inputmode="numeric"'))+
+  fld('门店名称 *',inp('ssName',st.storeName,'maxlength="30"'))+fld('联系电话',inp('ssPhone',st.phone,'inputmode="tel"'))+fld('门店地址',inp('ssAddr',st.address))+fld('营业时间',inp('ssHours',st.hours,'placeholder="如 10:00-21:00"'))+
   '<button class="btn block" data-act="saveStore">保存</button></div>'}};
 CHANGE.logoFile=async el=>{const f=el.files[0];if(!f)return;const url=await fileToDataURL(f,240,0.85);const st=clone(S());st.logo=url;await commit({put:{settings:[st]}});toast('Logo 已更新');render()};
 ACT.delLogo=async()=>{const st=clone(S());st.logo='';await commit({put:{settings:[st]}});render()};
-ACT.saveStore=async()=>{const st=clone(S());const n=val('ssName');if(!n)throw new Error('请填写门店名称');const seats=parseInt(val('ssSeats'),10);if(!(seats>=0&&seats<=30))throw new Error('工位数量填 0～30');
-  Object.assign(st,{storeName:n,phone:val('ssPhone'),address:val('ssAddr'),hours:val('ssHours'),seats});await commit({put:{settings:[st]}});toast('已保存');back()};
-VIEWS.modules=()=>{const st=S();const md=st.modules||{};return {title:'模块开关与主题',html:'<div class="card">'+
-  [['staff','员工管理','只有老板一个人可以关闭'],['seats','工位与预约','不需要预约的门店可以关闭'],['marketing','客户维护与营销','提醒、海报、文案']].map(x=>'<div class="sw"><span>'+x[1]+'<br><span class="small muted">'+x[2]+'</span></span>'+tog('mod_'+x[0],md[x[0]],'data-change="modToggle" data-k="'+x[0]+'"')+'</div>').join('')+'</div>'+
-  '<div class="sec-title">页面主题</div><div class="card"><div class="chips">'+[['rose','玫瑰（默认）'],['gold','墨黑金'],['mint','薄荷']].map(x=>'<button class="chip '+((st.theme||'rose')===x[0]?'on':'')+'" data-act="setTheme" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div><p class="small muted">员工选择只用于经营记录，不是账号权限隔离。</p>'+
-  '<div class="sec-title">切换模式密码（选用）</div><div class="card"><div class="sw"><span>从个人模式切回门店模式要输密码<br><span class="small muted">4 位数字，默认关闭。只防别人随手切回门店看账本，数据本身没有加密。密码只存在这台设备上，不进备份。</span></span>'+tog('pinOn',!!pinLock(),'data-change="pinToggle"')+'</div><p class="small muted">'+PIN_FORGOT+'</p></div>'}};
-CHANGE.modToggle=async el=>{const st=clone(S());st.modules=Object.assign({},st.modules);st.modules[el.dataset.k]=el.checked;await commit({put:{settings:[st]}});toast('已'+(el.checked?'开启':'关闭'));render()};
+ACT.saveStore=async()=>{const st=clone(S());const n=val('ssName');if(!n)throw new Error('请填写门店名称');
+  Object.assign(st,{storeName:n,phone:val('ssPhone'),address:val('ssAddr'),hours:val('ssHours')});delete st.seats;delete st.seatState;await commit({put:{settings:[st]}});toast('已保存');back()};
+VIEWS.modules=()=>{const st=S();const md=Object.assign({},st.modules||{},{appts:apptsOn()});return {title:'功能开关与主题',html:'<div class="card">'+
+  [['staff','员工管理','只有老板一个人可以关闭'],['appts','预约','不需要预约的门店可以关闭'],['marketing','客户维护与营销','提醒、海报、文案']].map(x=>'<div class="sw"><span>'+x[1]+'<br><span class="small muted">'+x[2]+'</span></span>'+tog('mod_'+x[0],md[x[0]],'data-change="modToggle" data-k="'+x[0]+'"')+'</div>').join('')+'</div>'+
+  '<div class="sec-title">页面主题</div><div class="card"><div class="chips">'+[['rose','玫红（默认）'],['gold','墨黑金'],['mint','薄荷青']].map(x=>'<button class="chip '+((st.theme||'rose')===x[0]?'on':'')+'" data-act="setTheme" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div><p class="small muted">员工选择只用于经营记录，不是账号权限隔离。</p>'}};
+CHANGE.modToggle=async el=>{const st=clone(S());st.modules=Object.assign({},st.modules);st.modules[el.dataset.k]=el.checked;if(el.dataset.k==='appts')delete st.modules.seats;await commit({put:{settings:[st]}});toast('已'+(el.checked?'开启':'关闭'));render()};
 ACT.setTheme=async el=>{const st=clone(S());st.theme=el.dataset.v;await commit({put:{settings:[st]}});render()};
 /* ---------- 服务项目 ---------- */
 VIEWS.services=()=>{const cats=sorted('categories');let h='<div class="btns" style="margin-bottom:12px"><button class="btn" data-act="editService">+ 新增项目</button><button class="btn sec" data-act="manageCats">管理分类</button></div>';
@@ -103,46 +109,40 @@ ACT.editStaff=el=>{const id=el.dataset.id;const s=id?D.staff[id]:{name:'',title:
 ACT.saveStaff=async el=>{const m=el.closest('.mask');const n=val('sfN');if(!n)throw new Error('请填写姓名');const ct=val('sfC');const v=toCents(val('sfV')||'0');if(isNaN(v))throw new Error('提成数值格式不对');if(ct==='percent'&&v>10000)throw new Error('百分比不能超过 100');
   const s=m._id?clone(D.staff[m._id]):{id:uid()};Object.assign(s,{name:n,title:val('sfT'),commType:ct,commValue:v,active:chk('sfA')});await commit({put:{staff:[s]}});closeSheet(m);render()};
 ACT.delStaff=async el=>{if(!await confirmBox({text:'删除这个员工？历史业绩记录会显示为“未指定员工”。建议改为离职。',danger:true,ok:'删除'}))return;await commit({del:{staff:[el.dataset.id]}});closeAllSheets();render()};
-/* ---------- 工位与预约 ---------- */
+/* ---------- 预约 ---------- */
 VIEWS.appts=()=>{const today=dstr(now());const list=all('appointments').filter(a=>a.date>=today||a.status==='booked').sort((a,b)=>a.time-b.time);
   const past=all('appointments').filter(a=>a.date<today&&a.status!=='booked').sort((a,b)=>b.time-a.time).slice(0,20);
   const stTag=a=>({booked:'<span class="tag info">待到店</span>',done:'<span class="tag ok">已完成</span>',canceled:'<span class="tag gray">已取消</span>'}[a.status]);
-  const row=a=>'<div class="item"><div class="grow"><div class="t">'+dstr(a.time).slice(5)+' '+hm(a.time)+' · '+esc(a.name||custName(a.customerId))+' '+stTag(a)+'</div><div class="d">'+esc((a.serviceIds||[]).map(i=>D.services[i]?D.services[i].name:'').join('、'))+(a.seat?' · '+a.seat+'号位':'')+(a.staffId&&D.staff[a.staffId]?' · '+esc(D.staff[a.staffId].name):'')+(a.phone?' · '+esc(a.phone):'')+'</div></div>'+(a.status==='booked'?'<div class="r btns" style="flex-wrap:nowrap"><button class="btn sm" data-act="apptArrive" data-id="'+a.id+'">到店开单</button><button class="btn sm ghost" data-act="apptMore" data-id="'+a.id+'">⋯</button></div>':'')+'</div>';
-  return {title:'工位与预约',html:'<div class="card"><h3>工位状态</h3><div class="seats">'+seatList().map(s=>'<button class="seat '+s.cls+'" data-act="seatTap" data-seat="'+s.no+'"><b>'+s.no+' 号位</b><span><i class="dot"></i>'+s.label+'</span></button>').join('')+'</div><p class="small muted">工位数量在「门店信息」里修改。</p></div><button class="btn block" data-act="newAppt" style="margin-bottom:12px">+ 登记预约</button><div class="card"><h3>今天及以后的预约</h3>'+(list.length?'<div class="list">'+list.map(row).join('')+'</div>':'<div class="empty">暂无预约</div>')+'</div>'+(past.length?'<div class="card"><h3>最近历史</h3><div class="list">'+past.map(row).join('')+'</div></div>':'')}};
+  const row=a=>'<div class="item"><div class="grow"><div class="t">'+dstr(a.time).slice(5)+' '+hm(a.time)+' · '+esc(a.name||custName(a.customerId))+' '+stTag(a)+'</div><div class="d">'+esc((a.serviceIds||[]).map(i=>D.services[i]?D.services[i].name:'').join('、'))+(a.staffId&&D.staff[a.staffId]?' · '+esc(D.staff[a.staffId].name):'')+(a.phone?' · '+esc(a.phone):'')+'</div></div>'+(a.status==='booked'?'<div class="r btns" style="flex-wrap:nowrap"><button class="btn sm" data-act="apptArrive" data-id="'+a.id+'">到店开单</button><button class="btn sm ghost" data-act="apptMore" data-id="'+a.id+'">⋯</button></div>':'')+'</div>';
+  return {title:'预约管理',html:'<button class="btn block" data-act="newAppt" style="margin-bottom:12px">+ 登记预约</button><div class="card"><h3>今天及以后的预约</h3>'+(list.length?'<div class="list">'+list.map(row).join('')+'</div>':'<div class="empty">暂无预约</div>')+'</div>'+(past.length?'<div class="card"><h3>最近历史</h3><div class="list">'+past.map(row).join('')+'</div></div>':'')}};
 ACT.newAppt=el=>apptForm(null,{});
-function apptForm(id,pre){const a=id?D.appointments[id]:Object.assign({time:null,customerId:null,name:'',phone:'',serviceIds:[],staffId:'',seat:'',duration:0,note:''},pre);
-  const d=a.time?new Date(a.time):new Date(Date.now()+3600000);const n=S().seats||0;
+function apptForm(id,pre){const a=id?D.appointments[id]:Object.assign({time:null,customerId:null,name:'',phone:'',serviceIds:[],staffId:'',duration:0,note:''},pre);
+  const d=a.time?new Date(a.time):new Date(Date.now()+3600000);
   const m=openSheet({title:id?'修改预约':'登记预约',body:'<div class="row" style="margin-bottom:12px"><div class="grow"><b id="apCust">'+esc(a.customerId?custName(a.customerId):'未选会员（可直接填姓名）')+'</b></div><button class="btn sm sec" data-act="apPick">选会员</button></div>'+'<div class="grid2">'+fld('顾客姓名 *',inp('apN',a.name||(a.customerId?custName(a.customerId):'')))+fld('电话',inp('apP',a.phone,'inputmode="tel"'))+'</div>'+
     '<div class="grid2">'+fld('日期','<input type="date" class="inp" id="apD" value="'+dstr(d.getTime())+'">')+fld('时间','<input type="time" class="inp" id="apT" value="'+hm(d.getTime())+'">')+'</div>'+
     fld('预约项目（可多选）','<div class="chips">'+sorted('services').filter(s=>s.enabled).map(s=>'<button class="chip '+(a.serviceIds.includes(s.id)?'on':'')+'" data-act="apSvc" data-id="'+s.id+'">'+esc(s.name)+'</button>').join('')+'</div>')+
-    '<div class="grid2">'+(staffOn()?fld('指定员工',sel('apS',staffOpts(),a.staffId)):'<span></span>')+fld('工位',sel('apSeat',[['','不指定']].concat(Array.from({length:n},(_,i)=>[String(i+1),(i+1)+' 号位'])),a.seat))+'</div>'+fld('预计时长（分钟，留空按项目自动算）',inp('apDur',a.duration||'','inputmode="numeric"'))+fld('备注',inp('apNote',a.note)),
+    '<div class="grid2">'+(staffOn()?fld('指定员工',sel('apS',staffOpts(),a.staffId)):'<span></span>')+'</div>'+fld('预计时长（分钟，留空按项目自动算）',inp('apDur',a.duration||'','inputmode="numeric"'))+fld('备注',inp('apNote',a.note)),
     foot:'<button class="btn ghost" data-act="closeSheet">取消</button><button class="btn" data-act="saveAppt">保存预约</button>'});m._id=id;m._cid=a.customerId;m._svcs=a.serviceIds.slice()}
 ACT.apPick=el=>{const m=el.closest('.mask');pickCustomer({title:'选择会员',onPick:id=>{if(!id)return;m._cid=id;const c=D.customers[id];$('#apCust',m).textContent=c.name;$('#apN',m).value=c.name;$('#apP',m).value=c.phone||''}})};
 ACT.apSvc=el=>{const m=el.closest('.mask');const id=el.dataset.id;const i=m._svcs.indexOf(id);if(i>=0)m._svcs.splice(i,1);else m._svcs.push(id);el.classList.toggle('on')};
 ACT.saveAppt=async el=>{const m=el.closest('.mask');const name=val('apN');if(!name)throw new Error('请填写顾客姓名');const d=val('apD'),t=val('apT');if(!d||!/^\d{2}:\d{2}$/.test(t))throw new Error('请选择日期和时间');
   const [hh,mm]=t.split(':').map(Number);const time=parseDate(d)+hh*3600000+mm*60000;const dur=parseInt(val('apDur'),10)||sum(m._svcs,i=>D.services[i]?D.services[i].duration||0:0);
-  const a=m._id?clone(D.appointments[m._id]):{id:uid(),status:'booked',createdAt:now()};Object.assign(a,{time,date:dstr(time),customerId:m._cid||null,name,phone:val('apP'),serviceIds:m._svcs,staffId:val('apS'),seat:val('apSeat'),duration:dur,note:val('apNote')});
+  const a=m._id?clone(D.appointments[m._id]):{id:uid(),status:'booked',createdAt:now()};Object.assign(a,{time,date:dstr(time),customerId:m._cid||null,name,phone:val('apP'),serviceIds:m._svcs,staffId:val('apS'),duration:dur,note:val('apNote')});
   await commit({put:{appointments:[a]}});closeSheet(m);toast('预约已保存');render()};
-ACT.apptArrive=el=>{const a=D.appointments[el.dataset.id];UI.cart=newCart();UI.cart.customerId=a.customerId&&D.customers[a.customerId]?a.customerId:null;UI.cart.items=(a.serviceIds||[]).filter(i=>D.services[i]).map(i=>({serviceId:i,qty:1}));UI.cart.staffId=a.staffId||'';UI.cart.appointmentId=a.id;UI.cart.seat=a.seat||'';
-  const go2=async()=>{if(a.seat){const st=clone(S());st.seatState=Object.assign({},st.seatState);st.seatState[a.seat]={name:a.name,since:now(),apptId:a.id};await commit({put:{settings:[st]}})}closeAllSheets();UI.cashierTab='new';setTab('cashier');toast('已转到开单，项目已带入')};return go2()};
+ACT.apptArrive=el=>{const a=D.appointments[el.dataset.id];UI.cart=newCart();UI.cart.customerId=a.customerId&&D.customers[a.customerId]?a.customerId:null;UI.cart.items=(a.serviceIds||[]).filter(i=>D.services[i]).map(i=>({serviceId:i,qty:1}));UI.cart.staffId=a.staffId||'';UI.cart.appointmentId=a.id;
+  const go2=async()=>{closeAllSheets();UI.cashierTab='new';setTab('cashier');toast('已转到开单，项目已带入')};return go2()};
 ACT.apptCancel=async el=>{if(!await confirmBox({text:'取消这个预约？',ok:'取消预约',danger:true}))return;const a=clone(D.appointments[el.dataset.id]);a.status='canceled';await commit({put:{appointments:[a]}});closeAllSheets();toast('已取消');render()};
 ACT.apptMore=el=>{const id=el.dataset.id;openSheet({title:'预约操作',body:'<div class="list menu"><div class="item" data-act="apptEdit" data-id="'+id+'"><div class="grow t">修改预约</div></div><div class="item" data-act="apptDone" data-id="'+id+'"><div class="grow t">标记完成（不开单）</div></div><div class="item" data-act="apptCancel" data-id="'+id+'"><div class="grow t">取消预约</div></div></div>'})};
 ACT.apptEdit=el=>{closeAllSheets();apptForm(el.dataset.id)};
 ACT.apptDone=async el=>{const a=clone(D.appointments[el.dataset.id]);a.status='done';await commit({put:{appointments:[a]}});closeAllSheets();render()};
-ACT.seatTap=el=>{const k=el.dataset.seat;const ss=(S().seatState||{})[k];const ap=all('appointments').filter(a=>a.date===dstr(now())&&a.status==='booked'&&a.seat===k).sort((a,b)=>a.time-b.time);
-  openSheet({title:k+' 号位',body:(ss?'<div class="banner warn">服务中：'+esc(ss.name||'')+'（'+hm(ss.since)+' 开始）</div>':'<div class="banner info">当前空闲</div>')+(ap.length?'<div class="sec-title">今日预约</div><div class="list">'+ap.map(apptRow).join('')+'</div>':'')+(!ss?fld('顾客称呼（开始服务用）',inp('seatName','','placeholder="如：散客、王姐"')):''),
-    foot:ss?'<button class="btn ghost" data-act="seatEnd" data-seat="'+k+'">结束服务</button><button class="btn" data-act="seatOrder" data-seat="'+k+'">去开单</button>':'<button class="btn ghost" data-act="seatStart" data-seat="'+k+'">开始服务</button><button class="btn" data-act="seatOrder" data-seat="'+k+'">直接开单</button>'})};
-ACT.seatStart=async el=>{const st=clone(S());st.seatState=Object.assign({},st.seatState);st.seatState[el.dataset.seat]={name:val('seatName')||'顾客',since:now()};await commit({put:{settings:[st]}});closeAllSheets();render()};
-ACT.seatEnd=async el=>{const st=clone(S());st.seatState=Object.assign({},st.seatState);delete st.seatState[el.dataset.seat];await commit({put:{settings:[st]}});closeAllSheets();render()};
-ACT.seatOrder=el=>{UI.cart=newCart();UI.cart.seat=el.dataset.seat;const ss=(S().seatState||{})[el.dataset.seat];if(ss&&ss.apptId&&D.appointments[ss.apptId]){const a=D.appointments[ss.apptId];UI.cart.appointmentId=a.id;UI.cart.customerId=a.customerId||null;UI.cart.items=(a.serviceIds||[]).map(i=>({serviceId:i,qty:1}))}closeAllSheets();UI.cashierTab='new';setTab('cashier')};
 /* ---------- 使用说明 ---------- */
 VIEWS.help=()=>({title:'使用说明',html:'<div class="card" style="line-height:1.8"><h3>三分钟上手</h3>'+
- '<p><b>1. 开单收钱：</b>底部中间「收银」→ 点项目 →「去结账」→ 选现金/微信/支付宝/会员余额 →「确认收款」。要用会员价，先点「选会员」。</p>'+
- '<p><b>2. 会员充值：</b>首页「会员充值」→ 选客户 → 点充值活动（如充300送30）→「确认充值」。第一次充值自动开卡。</p>'+
- '<p><b>3. 次卡核销：</b>首页「消费核销」→ 选会员 → 选次卡 →「确认核销」。</p>'+
+ '<p><b>1. 开单收钱：</b>底部中间「收银」→ 点项目卡上的「＋」→「去结账」→ 选现金/微信/支付宝/会员余额 →「确认收款」。要用会员价，先点「选会员」。</p>'+
+ '<p><b>2. 会员充值：</b>工作台「会员充值」→ 选客户 → 点充值活动（如充300送30）→「确认充值」。第一次充值自动开卡。</p>'+
+ '<p><b>3. 次卡核销：</b>工作台「次卡核销」→ 选会员 → 选次卡 →「确认核销」。</p>'+
  '<p><b>4. 退款撤销：</b>「收银 → 历史订单」→ 点订单 →「退款」或「撤销」。充值退款在客户详情的「充值」里。</p>'+
- '<p><b>5. 看账：</b>底部「账本」。充值是预收，不算营业额；服务消费 = 订单实收 + 次卡消耗。</p>'+
+ '<p><b>5. 看账：</b>底部「账本」。<b>营业额</b> = 现金 + 微信 + 支付宝 + 会员余额本金（已减退款）；充值、卖次卡是预收，不算营业额；赠送金、次卡核销也不算。<b>实际到手</b> = 收到的钱 − 退款 − 支出。不懂的数字点旁边的「?」。</p>'+
  '<p><b>6. 价格规则：</b>设了会员价就用会员价；没设会员价但参与折扣的打折；不叠加；手动优惠最后减。</p>'+
- '<p><b>7. 数据安全：</b>数据只存在这台设备的这个浏览器里。清理浏览器数据、换手机、手机丢失都会丢数据。请每周到「我的 → 数据备份与安全」导出备份，并把备份文件另存到别处。</p>'+
- '<p><b>8. AI 发型设计：</b>需要你自己在「我的 → AI 接口设置」填写服务商的接口地址和密钥。没填时显示「AI 未配置」，不会出现任何假结果。</p>'+
+ '<p><b>7. 数据安全：</b>数据只存在这台设备的这个浏览器里。清理浏览器数据、换手机、手机丢失都会丢数据。请每周到「我的 → 数据备份与导出」导出备份，并把备份文件另存到别处。</p>'+
+ '<p><b>8. AI 效果预览：</b>在「我的 → AI 效果预览」，目前显示「敬请期待」，还不能生成，也不会出现任何假结果。</p>'+
  '<p><b>9. 微信/支付宝：</b>只做记账，不接真实支付。</p></div>'});

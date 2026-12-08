@@ -1,0 +1,554 @@
+{
+ "scale": {
+  "customers": 18,
+  "orders": 3194,
+  "ledger": 234,
+  "recharges": 30,
+  "cards": 5,
+  "expenses": 91,
+  "refunds": 1,
+  "revoked": 1,
+  "rechargeRefunds": 0,
+  "redeems": 23,
+  "days": 372,
+  "members": 14,
+  "staff": 2,
+  "services": 9,
+  "genMs": 406
+ },
+ "bootMs": 551,
+ "reloadMs": [
+  404,
+  428,
+  407
+ ],
+ "total": 105,
+ "failed": [],
+ "res": [
+  {
+   "n": "首次打开显示进度条（生成太快<500ms 时一闪而过也算通过）",
+   "pass": true,
+   "d": "genMs=406"
+  },
+  {
+   "n": "订单覆盖最近一年（每天 5～15 单，今天未完可以少一点）",
+   "pass": true,
+   "d": "{\"customers\":18,\"orders\":3194,\"ledger\":234,\"recharges\":30,\"cards\":5,\"expenses\":91,\"refunds\":1,\"revoked\":1,\"rechargeRefunds\":0,\"redeems\":23,\"days\":372,\"members\":14,\"staff\":2,\"services\":9,\"genMs\":406}"
+  },
+  {
+   "n": "除今天外每天至少 5 单、至多 15 单",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "会员 12～15 个、员工 2～3 人、启用项目 8～10 个",
+   "pass": true,
+   "d": "{\"customers\":18,\"orders\":3194,\"ledger\":234,\"recharges\":30,\"cards\":5,\"expenses\":91,\"refunds\":1,\"revoked\":1,\"rechargeRefunds\":0,\"redeems\":23,\"days\":372,\"members\":14,\"staff\":2,\"services\":9,\"genMs\":406}"
+  },
+  {
+   "n": "演示数据有充值/次卡/核销/退款/撤销/支出",
+   "pass": true,
+   "d": "{\"customers\":18,\"orders\":3194,\"ledger\":234,\"recharges\":30,\"cards\":5,\"expenses\":91,\"refunds\":1,\"revoked\":1,\"rechargeRefunds\":0,\"redeems\":23,\"days\":372,\"members\":14,\"staff\":2,\"services\":9,\"genMs\":406}"
+  },
+  {
+   "n": "订单都在最近 13 个月内、没有未来的单",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "演示客户都标演示、备注虚构",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "名字不重复、没有奇怪的测试名",
+   "pass": true,
+   "d": "王雅琴、李建国、张丽、刘洋、陈静、杨帆、黄婷婷、赵磊、周婷、吴昊、徐敏、孙浩、马晓燕、朱伟、郭强、林悦、罗斌、高翔"
+  },
+  {
+   "n": "演示数据一致性：流水合计=余额=批次、次数、整数分、单号不重复",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "首次 日报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"} 期望={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"}"
+  },
+  {
+   "n": "首次 日报：图表合计 = 近 7 天营业额",
+   "pass": true,
+   "d": "实际=\"¥4895\" 期望=\"¥4895\""
+  },
+  {
+   "n": "首次 日报：本期或上一期有数（今天是周一上午时本周数据还很少）",
+   "pass": true,
+   "d": "{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6} 上一期={\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6}"
+  },
+  {
+   "n": "首次 周报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"} 期望={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"}"
+  },
+  {
+   "n": "首次 周报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥340\" 期望=\"¥340\""
+  },
+  {
+   "n": "首次 周报：本期或上一期有数（今天是周一上午时本周数据还很少）",
+   "pass": true,
+   "d": "{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6} 上一期={\"received\":484300,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":492500,\"prepaidNet\":330000,\"orders\":59}"
+  },
+  {
+   "n": "首次 月报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥4895\",\"giftPaid\":\"¥52\",\"cardConsume\":\"¥30\",\"prepaidNet\":\"¥3600\",\"orders\":\"58\"} 期望={\"received\":\"¥4895\",\"giftPaid\":\"¥52\",\"cardConsume\":\"¥30\",\"prepaidNet\":\"¥3600\",\"orders\":\"58\"}"
+  },
+  {
+   "n": "首次 月报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥4895\" 期望=\"¥4895\""
+  },
+  {
+   "n": "首次 月报：有数",
+   "pass": true,
+   "d": "{\"received\":489500,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":497700,\"prepaidNet\":360000,\"orders\":58}"
+  },
+  {
+   "n": "首次 年报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥264854\",\"giftPaid\":\"¥800\",\"cardConsume\":\"¥810\",\"prepaidNet\":\"¥20950\",\"orders\":\"2933\"} 期望={\"received\":\"¥264854\",\"giftPaid\":\"¥800\",\"cardConsume\":\"¥810\",\"prepaidNet\":\"¥20950\",\"orders\":\"2933\"}"
+  },
+  {
+   "n": "首次 年报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥264854\" 期望=\"¥264854\""
+  },
+  {
+   "n": "首次 年报：有数",
+   "pass": true,
+   "d": "{\"received\":26485400,\"giftPaid\":80000,\"cardConsume\":81000,\"serviceTotal\":26646400,\"prepaidNet\":2095000,\"orders\":2933}"
+  },
+  {
+   "n": "首次 上月：实收对得上",
+   "pass": true,
+   "d": "实际=\"¥19524\" 期望=\"¥19524\""
+  },
+  {
+   "n": "首次 上月有数（12 个月都有单）",
+   "pass": true,
+   "d": "{\"received\":1952400,\"giftPaid\":7000,\"cardConsume\":12000,\"serviceTotal\":1971400,\"prepaidNet\":130000,\"orders\":254}"
+  },
+  {
+   "n": "首次 上月图表合计对得上",
+   "pass": true,
+   "d": "实际=\"¥19524\" 期望=\"¥19524\""
+  },
+  {
+   "n": "首次 去年：实收对得上",
+   "pass": true,
+   "d": "实际=\"¥25918\" 期望=\"¥25918\""
+  },
+  {
+   "n": "首次 去年有数（含去年年末）",
+   "pass": true,
+   "d": "{\"received\":2591800,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":2591800,\"prepaidNet\":50000,\"orders\":260}"
+  },
+  {
+   "n": "首次 前年（无数据）营业额 ¥0",
+   "pass": true,
+   "d": "实际=[\"¥0\",0] 期望=[\"¥0\",0]"
+  },
+  {
+   "n": "首次 空时段显示「这段时间还没有数据」",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "首次 空时段客单价显示 ¥0 不报 NaN",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "首次 年报图表[orderCount]合计",
+   "pass": true,
+   "d": "实际=\"2933 单\" 期望=\"2933 单\""
+  },
+  {
+   "n": "首次 12 个月逐月相加 = 整段合计",
+   "pass": true,
+   "d": "实际=26485400 期望=26485400"
+  },
+  {
+   "n": "首次 首页今日实收 = 日报实收",
+   "pass": true,
+   "d": "实际=\"¥340\" 期望=\"¥340\""
+  },
+  {
+   "n": "历史订单分页显示（不一次画几千行）",
+   "pass": true,
+   "d": 100
+  },
+  {
+   "n": "清空弹框：大白话列出会删什么",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "清空弹框有「先去备份」",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "点「先去备份」到备份页且未清空",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "清空后：客户/订单/流水/充值/支出/预约都为 0",
+   "pass": true,
+   "d": "实际=[0,0,0,0,0,0,0] 期望=[0,0,0,0,0,0,0]"
+  },
+  {
+   "n": "清空后回到新手引导并有明确提示",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "清空后today 实收 ¥0",
+   "pass": true,
+   "d": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "n": "清空后today 图表合计 ¥0",
+   "pass": true,
+   "d": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "n": "清空后week 实收 ¥0",
+   "pass": true,
+   "d": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "n": "清空后week 图表合计 ¥0",
+   "pass": true,
+   "d": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "n": "清空后month 实收 ¥0",
+   "pass": true,
+   "d": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "n": "清空后month 图表合计 ¥0",
+   "pass": true,
+   "d": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "n": "清空后year 实收 ¥0",
+   "pass": true,
+   "d": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "n": "清空后year 图表合计 ¥0",
+   "pass": true,
+   "d": "实际=\"¥0\" 期望=\"¥0\""
+  },
+  {
+   "n": "清空后各页都能打开、不报错",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "载入弹框（无数据时不提示覆盖）",
+   "pass": true,
+   "d": "重新载入演示数据\n×\n会装回「美掌柜体验店」最近一年的虚构演示数据（十几位会员、每天几单、充值、次卡、支出），几秒就好。"
+  },
+  {
+   "n": "第1轮载入后一致性",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "重新载入与首次打开生成的数据一致（固定种子）",
+   "pass": true,
+   "d": "实际={\"n\":[18,3194,234,35,5,91],\"s\":{\"salesGross\":29165000,\"salesRefund\":7800,\"serviceNet\":29157200,\"byMethod\":{\"cash\":7528200,\"wechat\":13616400,\"alipay\":6528400,\"balance\":1484200},\"cardConsume\":81000,\"balP\":1404200,\"giftPaid\":80000,\"received\":29077200,\"serviceTotal\":29238200,\"actualService\":29238200,\"rechargeIn\":1980000,\"rechargeGift\":354000,\"packageIn\":165000,\"prepaidRefund\":0,\"prepaidNet\":2145000,\"cashIn\":29825800,\"cashOut\":7800,\"expense\":18425000,\"netCash\":11393000,\"customerCount\":2967,\"orderCount\":3193,\"paidOrderCount\":3173,\"redeemOrderCount\":20,\"avgTicket\":9164,\"newMembers\":14,\"balPrincipal\":575800,\"balGift\":274000,\"cardRemainValue\":84000,\"cardRemainCount\":23},\"nos\":114821} 期望={\"n\":[18,3194,234,35,5,91],\"s\":{\"salesGross\":29165000,\"salesRefund\":7800,\"serviceNet\":29157200,\"byMethod\":{\"cash\":7528200,\"wechat\":13616400,\"alipay\":6528400,\"balance\":1484200},\"cardConsume\":81000,\"balP\":1404200,\"giftPaid\":80000,\"received\":29077200,\"serviceTotal\":29238200,\"actualService\":29238200,\"rechargeIn\":1980000,\"rechargeGift\":354000,\"packageIn\":165000,\"prepaidRefund\":0,\"prepaidNet\":2145000,\"cashIn\":29825800,\"cashOut\":7800,\"expense\":18425000,\"netCash\":11393000,\"customerCount\":2967,\"orderCount\":3193,\"paidOrderCount\":3173,\"redeemOrderCount\":20,\"avgTicket\":9164,\"newMembers\":14,\"balPrincipal\":575800,\"balGift\":274000,\"cardRemainValue\":84000,\"cardRemainCount\":23},\"nos\":114821}"
+  },
+  {
+   "n": "第1轮 日报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"} 期望={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"}"
+  },
+  {
+   "n": "第1轮 日报：图表合计 = 近 7 天营业额",
+   "pass": true,
+   "d": "实际=\"¥4895\" 期望=\"¥4895\""
+  },
+  {
+   "n": "第1轮 日报：本期或上一期有数（今天是周一上午时本周数据还很少）",
+   "pass": true,
+   "d": "{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6} 上一期={\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6}"
+  },
+  {
+   "n": "第1轮 周报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"} 期望={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"}"
+  },
+  {
+   "n": "第1轮 周报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥340\" 期望=\"¥340\""
+  },
+  {
+   "n": "第1轮 周报：本期或上一期有数（今天是周一上午时本周数据还很少）",
+   "pass": true,
+   "d": "{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6} 上一期={\"received\":484300,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":492500,\"prepaidNet\":330000,\"orders\":59}"
+  },
+  {
+   "n": "第1轮 月报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥4895\",\"giftPaid\":\"¥52\",\"cardConsume\":\"¥30\",\"prepaidNet\":\"¥3600\",\"orders\":\"58\"} 期望={\"received\":\"¥4895\",\"giftPaid\":\"¥52\",\"cardConsume\":\"¥30\",\"prepaidNet\":\"¥3600\",\"orders\":\"58\"}"
+  },
+  {
+   "n": "第1轮 月报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥4895\" 期望=\"¥4895\""
+  },
+  {
+   "n": "第1轮 月报：有数",
+   "pass": true,
+   "d": "{\"received\":489500,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":497700,\"prepaidNet\":360000,\"orders\":58}"
+  },
+  {
+   "n": "第1轮 年报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥264854\",\"giftPaid\":\"¥800\",\"cardConsume\":\"¥810\",\"prepaidNet\":\"¥20950\",\"orders\":\"2933\"} 期望={\"received\":\"¥264854\",\"giftPaid\":\"¥800\",\"cardConsume\":\"¥810\",\"prepaidNet\":\"¥20950\",\"orders\":\"2933\"}"
+  },
+  {
+   "n": "第1轮 年报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥264854\" 期望=\"¥264854\""
+  },
+  {
+   "n": "第1轮 年报：有数",
+   "pass": true,
+   "d": "{\"received\":26485400,\"giftPaid\":80000,\"cardConsume\":81000,\"serviceTotal\":26646400,\"prepaidNet\":2095000,\"orders\":2933}"
+  },
+  {
+   "n": "第1轮 上月：实收对得上",
+   "pass": true,
+   "d": "实际=\"¥19524\" 期望=\"¥19524\""
+  },
+  {
+   "n": "第1轮 上月有数（12 个月都有单）",
+   "pass": true,
+   "d": "{\"received\":1952400,\"giftPaid\":7000,\"cardConsume\":12000,\"serviceTotal\":1971400,\"prepaidNet\":130000,\"orders\":254}"
+  },
+  {
+   "n": "第1轮 上月图表合计对得上",
+   "pass": true,
+   "d": "实际=\"¥19524\" 期望=\"¥19524\""
+  },
+  {
+   "n": "第1轮 去年：实收对得上",
+   "pass": true,
+   "d": "实际=\"¥25918\" 期望=\"¥25918\""
+  },
+  {
+   "n": "第1轮 去年有数（含去年年末）",
+   "pass": true,
+   "d": "{\"received\":2591800,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":2591800,\"prepaidNet\":50000,\"orders\":260}"
+  },
+  {
+   "n": "第1轮 前年（无数据）营业额 ¥0",
+   "pass": true,
+   "d": "实际=[\"¥0\",0] 期望=[\"¥0\",0]"
+  },
+  {
+   "n": "第1轮 空时段显示「这段时间还没有数据」",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "第1轮 空时段客单价显示 ¥0 不报 NaN",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "第1轮 年报图表[orderCount]合计",
+   "pass": true,
+   "d": "实际=\"2933 单\" 期望=\"2933 单\""
+  },
+  {
+   "n": "第1轮 12 个月逐月相加 = 整段合计",
+   "pass": true,
+   "d": "实际=26485400 期望=26485400"
+  },
+  {
+   "n": "第1轮 首页今日实收 = 日报实收",
+   "pass": true,
+   "d": "实际=\"¥340\" 期望=\"¥340\""
+  },
+  {
+   "n": "第1轮各报表与首次一致",
+   "pass": true,
+   "d": "实际={\"today\":{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6},\"week\":{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6},\"month\":{\"received\":489500,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":497700,\"prepaidNet\":360000,\"orders\":58},\"year\":{\"received\":26485400,\"giftPaid\":80000,\"cardConsume\":81000,\"serviceTotal\":26646400,\"prepaidNet\":2095000,\"orders\":2933}} 期望={\"today\":{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6},\"week\":{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6},\"month\":{\"received\":489500,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":497700,\"prepaidNet\":360000,\"orders\":58},\"year\":{\"received\":26485400,\"giftPaid\":80000,\"cardConsume\":81000,\"serviceTotal\":26646400,\"prepaidNet\":2095000,\"orders\":2933}}"
+  },
+  {
+   "n": "载入弹框提示会覆盖现有数据",
+   "pass": true,
+   "d": "重新载入演示数据\n×\n这台设备上现在有数据（客户 18 位、订单 3194 单），载入演示数据会把它们全部覆盖删掉。\n建"
+  },
+  {
+   "n": "覆盖载入后数据一致",
+   "pass": true,
+   "d": "实际={\"n\":[18,3194,234,35,5,91],\"s\":{\"salesGross\":29165000,\"salesRefund\":7800,\"serviceNet\":29157200,\"byMethod\":{\"cash\":7528200,\"wechat\":13616400,\"alipay\":6528400,\"balance\":1484200},\"cardConsume\":81000,\"balP\":1404200,\"giftPaid\":80000,\"received\":29077200,\"serviceTotal\":29238200,\"actualService\":29238200,\"rechargeIn\":1980000,\"rechargeGift\":354000,\"packageIn\":165000,\"prepaidRefund\":0,\"prepaidNet\":2145000,\"cashIn\":29825800,\"cashOut\":7800,\"expense\":18425000,\"netCash\":11393000,\"customerCount\":2967,\"orderCount\":3193,\"paidOrderCount\":3173,\"redeemOrderCount\":20,\"avgTicket\":9164,\"newMembers\":14,\"balPrincipal\":575800,\"balGift\":274000,\"cardRemainValue\":84000,\"cardRemainCount\":23},\"nos\":114821} 期望={\"n\":[18,3194,234,35,5,91],\"s\":{\"salesGross\":29165000,\"salesRefund\":7800,\"serviceNet\":29157200,\"byMethod\":{\"cash\":7528200,\"wechat\":13616400,\"alipay\":6528400,\"balance\":1484200},\"cardConsume\":81000,\"balP\":1404200,\"giftPaid\":80000,\"received\":29077200,\"serviceTotal\":29238200,\"actualService\":29238200,\"rechargeIn\":1980000,\"rechargeGift\":354000,\"packageIn\":165000,\"prepaidRefund\":0,\"prepaidNet\":2145000,\"cashIn\":29825800,\"cashOut\":7800,\"expense\":18425000,\"netCash\":11393000,\"customerCount\":2967,\"orderCount\":3193,\"paidOrderCount\":3173,\"redeemOrderCount\":20,\"avgTicket\":9164,\"newMembers\":14,\"balPrincipal\":575800,\"balGift\":274000,\"cardRemainValue\":84000,\"cardRemainCount\":23},\"nos\":114821}"
+  },
+  {
+   "n": "载入弹框（无数据时不提示覆盖）",
+   "pass": true,
+   "d": "重新载入演示数据\n×\n会装回「美掌柜体验店」最近一年的虚构演示数据（十几位会员、每天几单、充值、次卡、支出），几秒就好。"
+  },
+  {
+   "n": "第2轮 清空→载入 结果一致",
+   "pass": true,
+   "d": "实际={\"n\":[18,3194,234,35,5,91],\"s\":{\"salesGross\":29165000,\"salesRefund\":7800,\"serviceNet\":29157200,\"byMethod\":{\"cash\":7528200,\"wechat\":13616400,\"alipay\":6528400,\"balance\":1484200},\"cardConsume\":81000,\"balP\":1404200,\"giftPaid\":80000,\"received\":29077200,\"serviceTotal\":29238200,\"actualService\":29238200,\"rechargeIn\":1980000,\"rechargeGift\":354000,\"packageIn\":165000,\"prepaidRefund\":0,\"prepaidNet\":2145000,\"cashIn\":29825800,\"cashOut\":7800,\"expense\":18425000,\"netCash\":11393000,\"customerCount\":2967,\"orderCount\":3193,\"paidOrderCount\":3173,\"redeemOrderCount\":20,\"avgTicket\":9164,\"newMembers\":14,\"balPrincipal\":575800,\"balGift\":274000,\"cardRemainValue\":84000,\"cardRemainCount\":23},\"nos\":114821} 期望={\"n\":[18,3194,234,35,5,91],\"s\":{\"salesGross\":29165000,\"salesRefund\":7800,\"serviceNet\":29157200,\"byMethod\":{\"cash\":7528200,\"wechat\":13616400,\"alipay\":6528400,\"balance\":1484200},\"cardConsume\":81000,\"balP\":1404200,\"giftPaid\":80000,\"received\":29077200,\"serviceTotal\":29238200,\"actualService\":29238200,\"rechargeIn\":1980000,\"rechargeGift\":354000,\"packageIn\":165000,\"prepaidRefund\":0,\"prepaidNet\":2145000,\"cashIn\":29825800,\"cashOut\":7800,\"expense\":18425000,\"netCash\":11393000,\"customerCount\":2967,\"orderCount\":3193,\"paidOrderCount\":3173,\"redeemOrderCount\":20,\"avgTicket\":9164,\"newMembers\":14,\"balPrincipal\":575800,\"balGift\":274000,\"cardRemainValue\":84000,\"cardRemainCount\":23},\"nos\":114821}"
+  },
+  {
+   "n": "第2轮 日报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"} 期望={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"}"
+  },
+  {
+   "n": "第2轮 日报：图表合计 = 近 7 天营业额",
+   "pass": true,
+   "d": "实际=\"¥4895\" 期望=\"¥4895\""
+  },
+  {
+   "n": "第2轮 日报：本期或上一期有数（今天是周一上午时本周数据还很少）",
+   "pass": true,
+   "d": "{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6} 上一期={\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6}"
+  },
+  {
+   "n": "第2轮 周报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"} 期望={\"received\":\"¥340\",\"giftPaid\":\"¥0\",\"cardConsume\":\"¥0\",\"prepaidNet\":\"¥300\",\"orders\":\"6\"}"
+  },
+  {
+   "n": "第2轮 周报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥340\" 期望=\"¥340\""
+  },
+  {
+   "n": "第2轮 周报：本期或上一期有数（今天是周一上午时本周数据还很少）",
+   "pass": true,
+   "d": "{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6} 上一期={\"received\":484300,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":492500,\"prepaidNet\":330000,\"orders\":59}"
+  },
+  {
+   "n": "第2轮 月报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥4895\",\"giftPaid\":\"¥52\",\"cardConsume\":\"¥30\",\"prepaidNet\":\"¥3600\",\"orders\":\"58\"} 期望={\"received\":\"¥4895\",\"giftPaid\":\"¥52\",\"cardConsume\":\"¥30\",\"prepaidNet\":\"¥3600\",\"orders\":\"58\"}"
+  },
+  {
+   "n": "第2轮 月报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥4895\" 期望=\"¥4895\""
+  },
+  {
+   "n": "第2轮 月报：有数",
+   "pass": true,
+   "d": "{\"received\":489500,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":497700,\"prepaidNet\":360000,\"orders\":58}"
+  },
+  {
+   "n": "第2轮 年报：账本数字 = 订单+流水独立重算（到分）",
+   "pass": true,
+   "d": "实际={\"received\":\"¥264854\",\"giftPaid\":\"¥800\",\"cardConsume\":\"¥810\",\"prepaidNet\":\"¥20950\",\"orders\":\"2933\"} 期望={\"received\":\"¥264854\",\"giftPaid\":\"¥800\",\"cardConsume\":\"¥810\",\"prepaidNet\":\"¥20950\",\"orders\":\"2933\"}"
+  },
+  {
+   "n": "第2轮 年报：图表合计 = 营业额",
+   "pass": true,
+   "d": "实际=\"¥264854\" 期望=\"¥264854\""
+  },
+  {
+   "n": "第2轮 年报：有数",
+   "pass": true,
+   "d": "{\"received\":26485400,\"giftPaid\":80000,\"cardConsume\":81000,\"serviceTotal\":26646400,\"prepaidNet\":2095000,\"orders\":2933}"
+  },
+  {
+   "n": "第2轮 上月：实收对得上",
+   "pass": true,
+   "d": "实际=\"¥19524\" 期望=\"¥19524\""
+  },
+  {
+   "n": "第2轮 上月有数（12 个月都有单）",
+   "pass": true,
+   "d": "{\"received\":1952400,\"giftPaid\":7000,\"cardConsume\":12000,\"serviceTotal\":1971400,\"prepaidNet\":130000,\"orders\":254}"
+  },
+  {
+   "n": "第2轮 上月图表合计对得上",
+   "pass": true,
+   "d": "实际=\"¥19524\" 期望=\"¥19524\""
+  },
+  {
+   "n": "第2轮 去年：实收对得上",
+   "pass": true,
+   "d": "实际=\"¥25918\" 期望=\"¥25918\""
+  },
+  {
+   "n": "第2轮 去年有数（含去年年末）",
+   "pass": true,
+   "d": "{\"received\":2591800,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":2591800,\"prepaidNet\":50000,\"orders\":260}"
+  },
+  {
+   "n": "第2轮 前年（无数据）营业额 ¥0",
+   "pass": true,
+   "d": "实际=[\"¥0\",0] 期望=[\"¥0\",0]"
+  },
+  {
+   "n": "第2轮 空时段显示「这段时间还没有数据」",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "第2轮 空时段客单价显示 ¥0 不报 NaN",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "第2轮 年报图表[orderCount]合计",
+   "pass": true,
+   "d": "实际=\"2933 单\" 期望=\"2933 单\""
+  },
+  {
+   "n": "第2轮 12 个月逐月相加 = 整段合计",
+   "pass": true,
+   "d": "实际=26485400 期望=26485400"
+  },
+  {
+   "n": "第2轮 首页今日实收 = 日报实收",
+   "pass": true,
+   "d": "实际=\"¥340\" 期望=\"¥340\""
+  },
+  {
+   "n": "第2轮各报表与第1轮一致",
+   "pass": true,
+   "d": "实际={\"today\":{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6},\"week\":{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6},\"month\":{\"received\":489500,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":497700,\"prepaidNet\":360000,\"orders\":58},\"year\":{\"received\":26485400,\"giftPaid\":80000,\"cardConsume\":81000,\"serviceTotal\":26646400,\"prepaidNet\":2095000,\"orders\":2933}} 期望={\"today\":{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6},\"week\":{\"received\":34000,\"giftPaid\":0,\"cardConsume\":0,\"serviceTotal\":34000,\"prepaidNet\":30000,\"orders\":6},\"month\":{\"received\":489500,\"giftPaid\":5200,\"cardConsume\":3000,\"serviceTotal\":497700,\"prepaidNet\":360000,\"orders\":58},\"year\":{\"received\":26485400,\"giftPaid\":80000,\"cardConsume\":81000,\"serviceTotal\":26646400,\"prepaidNet\":2095000,\"orders\":2933}}"
+  },
+  {
+   "n": "第2轮一致性",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "刷新后演示数据还在",
+   "pass": true,
+   "d": "实际={\"n\":[18,3194,234,35,5,91],\"s\":{\"salesGross\":29165000,\"salesRefund\":7800,\"serviceNet\":29157200,\"byMethod\":{\"cash\":7528200,\"wechat\":13616400,\"alipay\":6528400,\"balance\":1484200},\"cardConsume\":81000,\"balP\":1404200,\"giftPaid\":80000,\"received\":29077200,\"serviceTotal\":29238200,\"actualService\":29238200,\"rechargeIn\":1980000,\"rechargeGift\":354000,\"packageIn\":165000,\"prepaidRefund\":0,\"prepaidNet\":2145000,\"cashIn\":29825800,\"cashOut\":7800,\"expense\":18425000,\"netCash\":11393000,\"customerCount\":2967,\"orderCount\":3193,\"paidOrderCount\":3173,\"redeemOrderCount\":20,\"avgTicket\":9164,\"newMembers\":14,\"balPrincipal\":575800,\"balGift\":274000,\"cardRemainValue\":84000,\"cardRemainCount\":23},\"nos\":114821} 期望={\"n\":[18,3194,234,35,5,91],\"s\":{\"salesGross\":29165000,\"salesRefund\":7800,\"serviceNet\":29157200,\"byMethod\":{\"cash\":7528200,\"wechat\":13616400,\"alipay\":6528400,\"balance\":1484200},\"cardConsume\":81000,\"balP\":1404200,\"giftPaid\":80000,\"received\":29077200,\"serviceTotal\":29238200,\"actualService\":29238200,\"rechargeIn\":1980000,\"rechargeGift\":354000,\"packageIn\":165000,\"prepaidRefund\":0,\"prepaidNet\":2145000,\"cashIn\":29825800,\"cashOut\":7800,\"expense\":18425000,\"netCash\":11393000,\"customerCount\":2967,\"orderCount\":3193,\"paidOrderCount\":3173,\"redeemOrderCount\":20,\"avgTicket\":9164,\"newMembers\":14,\"balPrincipal\":575800,\"balGift\":274000,\"cardRemainValue\":84000,\"cardRemainCount\":23},\"nos\":114821}"
+  },
+  {
+   "n": "控制台无报错",
+   "pass": true,
+   "d": ""
+  }
+ ]
+}

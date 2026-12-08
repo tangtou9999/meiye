@@ -1,0 +1,450 @@
+{
+ "total": 82,
+ "failed": [],
+ "seatsInOld": {
+  "seats": 0,
+  "ordersWithSeat": 0,
+  "apptWithSeat": 2
+ },
+ "oldUi": {
+  "week": {
+   "received": "¥498.44",
+   "giftPaid": "¥182",
+   "cardConsume": "¥60",
+   "prepaidNet": "¥500",
+   "orderCount": "8",
+   "avgTicket": "¥71.21",
+   "netCash": "¥460.28"
+  },
+  "month": {
+   "received": "¥7227.36",
+   "giftPaid": "¥573.44",
+   "cardConsume": "¥135",
+   "prepaidNet": "¥2600",
+   "orderCount": "80",
+   "avgTicket": "¥93.86",
+   "netCash": "¥1505.56"
+  },
+  "year": {
+   "received": "¥277612.12",
+   "giftPaid": "¥13408.04",
+   "cardConsume": "¥7200",
+   "prepaidNet": "¥105494",
+   "orderCount": "3373",
+   "avgTicket": "¥85.92",
+   "netCash": "¥99922.20"
+  }
+ },
+ "res": [
+  {
+   "n": "旧版是 1.0.3",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "旧版无报错",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "新版是 1.1.1",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "升级后直接进工作台（不弹引导、不丢数据）",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "IDB 升级：数据条数一致",
+   "pass": true,
+   "d": "实际=\"customers=110 orders=3627 ledger=1577 recharges=249 countCards=43 expenses=103 appointments=2 services=12 staff=3\" 期望=\"customers=110 orders=3627 ledger=1577 recharges=249 countCards=43 expenses=103 appointments=2 services=12 staff=3\""
+  },
+  {
+   "n": "IDB 升级：每个客户本金/赠送/批次一致",
+   "pass": true,
+   "d": "实际=\"mxdrl3al02mwzd:石先生（演示）:12000:3000:12000:3000,mxdrl3al0bf93o:韦女士（演示）:52300:30000:52300:30000,mxdrl3al44xngj:龚女士（演示）:0:0:0:0,mxdrl3al5gc943:张女士（演示）:25016:30000:25016:30000,mxdrl3al5r3pkx:郝先生（演示）:0:0:0:0,mxdrl3al6jhbtu:王女士（演示）:0:29012:0:29012,mxdrl3al8g09e5:卢先生（演示）:36616:30000:36616:30000,mxdrl3ala5mlkv:邱女士（演示）:59900:34400:59900:34400,mxdrl3alavfpr0:黄女士（演示）:16416:6000:16416:6000,mxdrl3albznpqm:熊女士（演 期望=\"mxdrl3al02mwzd:石先生（演示）:12000:3000:12000:3000,mxdrl3al0bf93o:韦女士（演示）:52300:30000:52300:30000,mxdrl3al44xngj:龚女士（演示）:0:0:0:0,mxdrl3al5gc943:张女士（演示）:25016:30000:25016:30000,mxdrl3al5r3pkx:郝先生（演示）:0:0:0:0,mxdrl3al6jhbtu:王女士（演示）:0:29012:0:29012,mxdrl3al8g09e5:卢先生（演示）:36616:30000:36616:30000,mxdrl3ala5mlkv:邱女士（演示）:59900:34400:59900:34400,mxdrl3alavfpr0:黄女士（演示）:16416:6000:16416:6000,mxdrl3albznpqm:熊女士（演"
+  },
+  {
+   "n": "IDB 升级：次卡剩余一致",
+   "pass": true,
+   "d": "实际=\"mxdrl3cto3784b:active:0:0:50000,mxdrl3cuo7q5hq:active:5:2:25000,mxdrl3ebxrgumw:active:0:2:50000,mxdrl3f58fuyq3:active:0:0:30000,mxdrl3gtb2onwp:active:0:0:30000,mxdrl3gubbev8r:active:2:2:40000,mxdrl3gv1gdkjc:active:6:0:5000,mxdrl3j424u4tw:active:0:0:30000,mxdrl3j4onfunw:active:3:2:35000,mxdrl3j6y2wsic:active:0:0:30000,mxdrl3jh7a06mb:active:7:2:15000,mxdrl3jvtga99o:active:7:0:2500,mxdrl3k2agukoq:ac 期望=\"mxdrl3cto3784b:active:0:0:50000,mxdrl3cuo7q5hq:active:5:2:25000,mxdrl3ebxrgumw:active:0:2:50000,mxdrl3f58fuyq3:active:0:0:30000,mxdrl3gtb2onwp:active:0:0:30000,mxdrl3gubbev8r:active:2:2:40000,mxdrl3gv1gdkjc:active:6:0:5000,mxdrl3j424u4tw:active:0:0:30000,mxdrl3j4onfunw:active:3:2:35000,mxdrl3j6y2wsic:active:0:0:30000,mxdrl3jh7a06mb:active:7:2:15000,mxdrl3jvtga99o:active:7:0:2500,mxdrl3k2agukoq:ac"
+  },
+  {
+   "n": "IDB 升级：订单一致",
+   "pass": true,
+   "d": "实际=\"138591/31407652\" 期望=\"138591/31407652\""
+  },
+  {
+   "n": "IDB 升级：流水合计一致",
+   "pass": true,
+   "d": "实际=[980940,599812,228,746000] 期望=[980940,599812,228,746000]"
+  },
+  {
+   "n": "IDB 升级：统计[today]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":0,\"giftPaid\":0,\"cardConsume\":0,\"prepaidNet\":50000,\"orderCount\":0,\"paidOrderCount\":0,\"avgTicket\":0,\"customerCount\":0,\"newMembers\":0,\"salesRefund\":0,\"rechargeIn\":50000,\"rechargeGift\":8000,\"packageIn\":0,\"prepaidRefund\":0,\"netCash\":50000,\"cashIn\":50000,\"cashOut\":0,\"expense\":0,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724000,\"byMethod\":{\"cash\":0,\"wechat\" 期望={\"received\":0,\"giftPaid\":0,\"cardConsume\":0,\"prepaidNet\":50000,\"orderCount\":0,\"paidOrderCount\":0,\"avgTicket\":0,\"customerCount\":0,\"newMembers\":0,\"salesRefund\":0,\"rechargeIn\":50000,\"rechargeGift\":8000,\"packageIn\":0,\"prepaidRefund\":0,\"netCash\":50000,\"cashIn\":50000,\"cashOut\":0,\"expense\":0,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724000,\"byMethod\":{\"cash\":0,\"wechat\""
+  },
+  {
+   "n": "IDB 升级：统计[yesterday]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":49844,\"giftPaid\":18200,\"cardConsume\":6000,\"prepaidNet\":0,\"orderCount\":8,\"paidOrderCount\":7,\"avgTicket\":7121,\"customerCount\":7,\"newMembers\":0,\"salesRefund\":0,\"rechargeIn\":0,\"rechargeGift\":0,\"packageIn\":0,\"prepaidRefund\":0,\"netCash\":-3972,\"cashIn\":32028,\"cashOut\":0,\"expense\":36000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724000,\"byMethod\":{\"cash\":300 期望={\"received\":49844,\"giftPaid\":18200,\"cardConsume\":6000,\"prepaidNet\":0,\"orderCount\":8,\"paidOrderCount\":7,\"avgTicket\":7121,\"customerCount\":7,\"newMembers\":0,\"salesRefund\":0,\"rechargeIn\":0,\"rechargeGift\":0,\"packageIn\":0,\"prepaidRefund\":0,\"netCash\":-3972,\"cashIn\":32028,\"cashOut\":0,\"expense\":36000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724000,\"byMethod\":{\"cash\":300"
+  },
+  {
+   "n": "IDB 升级：统计[last7]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":627708,\"giftPaid\":52844,\"cardConsume\":11000,\"prepaidNet\":230000,\"orderCount\":70,\"paidOrderCount\":67,\"avgTicket\":9369,\"customerCount\":62,\"newMembers\":1,\"salesRefund\":0,\"rechargeIn\":190000,\"rechargeGift\":27000,\"packageIn\":40000,\"prepaidRefund\":0,\"netCash\":580412,\"cashIn\":616412,\"cashOut\":0,\"expense\":36000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":7240 期望={\"received\":627708,\"giftPaid\":52844,\"cardConsume\":11000,\"prepaidNet\":230000,\"orderCount\":70,\"paidOrderCount\":67,\"avgTicket\":9369,\"customerCount\":62,\"newMembers\":1,\"salesRefund\":0,\"rechargeIn\":190000,\"rechargeGift\":27000,\"packageIn\":40000,\"prepaidRefund\":0,\"netCash\":580412,\"cashIn\":616412,\"cashOut\":0,\"expense\":36000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":7240"
+  },
+  {
+   "n": "IDB 升级：统计[month]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":722736,\"giftPaid\":57344,\"cardConsume\":13500,\"prepaidNet\":260000,\"orderCount\":80,\"paidOrderCount\":77,\"avgTicket\":9386,\"customerCount\":67,\"newMembers\":1,\"salesRefund\":0,\"rechargeIn\":220000,\"rechargeGift\":30000,\"packageIn\":40000,\"prepaidRefund\":0,\"netCash\":150556,\"cashIn\":686556,\"cashOut\":0,\"expense\":536000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724 期望={\"received\":722736,\"giftPaid\":57344,\"cardConsume\":13500,\"prepaidNet\":260000,\"orderCount\":80,\"paidOrderCount\":77,\"avgTicket\":9386,\"customerCount\":67,\"newMembers\":1,\"salesRefund\":0,\"rechargeIn\":220000,\"rechargeGift\":30000,\"packageIn\":40000,\"prepaidRefund\":0,\"netCash\":150556,\"cashIn\":686556,\"cashOut\":0,\"expense\":536000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724"
+  },
+  {
+   "n": "IDB 升级：统计[prevMonth]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":2219572,\"giftPaid\":92872,\"cardConsume\":70500,\"prepaidNet\":510000,\"orderCount\":288,\"paidOrderCount\":277,\"avgTicket\":8013,\"customerCount\":200,\"newMembers\":0,\"salesRefund\":5800,\"rechargeIn\":410000,\"rechargeGift\":71000,\"packageIn\":100000,\"prepaidRefund\":0,\"netCash\":390720,\"cashIn\":2129520,\"cashOut\":5800,\"expense\":1733000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRem 期望={\"received\":2219572,\"giftPaid\":92872,\"cardConsume\":70500,\"prepaidNet\":510000,\"orderCount\":288,\"paidOrderCount\":277,\"avgTicket\":8013,\"customerCount\":200,\"newMembers\":0,\"salesRefund\":5800,\"rechargeIn\":410000,\"rechargeGift\":71000,\"packageIn\":100000,\"prepaidRefund\":0,\"netCash\":390720,\"cashIn\":2129520,\"cashOut\":5800,\"expense\":1733000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRem"
+  },
+  {
+   "n": "IDB 升级：统计[year]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":27761212,\"giftPaid\":1340804,\"cardConsume\":720000,\"prepaidNet\":10549400,\"orderCount\":3373,\"paidOrderCount\":3231,\"avgTicket\":8592,\"customerCount\":1528,\"newMembers\":45,\"salesRefund\":96300,\"rechargeIn\":9320000,\"rechargeGift\":1865000,\"packageIn\":1290000,\"prepaidRefund\":60600,\"netCash\":9992220,\"cashIn\":29859820,\"cashOut\":130600,\"expense\":19737000,\"balPrincipal\":980940,\"balGift\":599812,\"cardR 期望={\"received\":27761212,\"giftPaid\":1340804,\"cardConsume\":720000,\"prepaidNet\":10549400,\"orderCount\":3373,\"paidOrderCount\":3231,\"avgTicket\":8592,\"customerCount\":1528,\"newMembers\":45,\"salesRefund\":96300,\"rechargeIn\":9320000,\"rechargeGift\":1865000,\"packageIn\":1290000,\"prepaidRefund\":60600,\"netCash\":9992220,\"cashIn\":29859820,\"cashOut\":130600,\"expense\":19737000,\"balPrincipal\":980940,\"balGift\":599812,\"cardR"
+  },
+  {
+   "n": "IDB 升级：统计[all]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":30064464,\"giftPaid\":1343188,\"cardConsume\":746000,\"prepaidNet\":11259400,\"orderCount\":3618,\"paidOrderCount\":3472,\"avgTicket\":8659,\"customerCount\":1629,\"newMembers\":54,\"salesRefund\":135300,\"rechargeIn\":9850000,\"rechargeGift\":1983000,\"packageIn\":1470000,\"prepaidRefund\":60600,\"netCash\":11582404,\"cashIn\":32684004,\"cashOut\":168600,\"expense\":20933000,\"balPrincipal\":980940,\"balGift\":599812,\"car 期望={\"received\":30064464,\"giftPaid\":1343188,\"cardConsume\":746000,\"prepaidNet\":11259400,\"orderCount\":3618,\"paidOrderCount\":3472,\"avgTicket\":8659,\"customerCount\":1629,\"newMembers\":54,\"salesRefund\":135300,\"rechargeIn\":9850000,\"rechargeGift\":1983000,\"packageIn\":1470000,\"prepaidRefund\":60600,\"netCash\":11582404,\"cashIn\":32684004,\"cashOut\":168600,\"expense\":20933000,\"balPrincipal\":980940,\"balGift\":599812,\"car"
+  },
+  {
+   "n": "IDB 升级：账本页[week received]显示一致",
+   "pass": true,
+   "d": "实际=\"¥498.44\" 期望=\"¥498.44\""
+  },
+  {
+   "n": "IDB 升级：账本页[week giftPaid]显示一致",
+   "pass": true,
+   "d": "实际=\"¥182\" 期望=\"¥182\""
+  },
+  {
+   "n": "IDB 升级：账本页[week cardConsume]显示一致",
+   "pass": true,
+   "d": "实际=\"¥60\" 期望=\"¥60\""
+  },
+  {
+   "n": "IDB 升级：账本页[week prepaidNet]显示一致",
+   "pass": true,
+   "d": "实际=\"¥500\" 期望=\"¥500\""
+  },
+  {
+   "n": "IDB 升级：账本页[week orderCount]显示一致",
+   "pass": true,
+   "d": "实际=\"8\" 期望=\"8\""
+  },
+  {
+   "n": "IDB 升级：账本页[week avgTicket]显示一致",
+   "pass": true,
+   "d": "实际=\"¥71.21\" 期望=\"¥71.21\""
+  },
+  {
+   "n": "IDB 升级：账本页[week netCash]显示一致",
+   "pass": true,
+   "d": "实际=\"¥460.28\" 期望=\"¥460.28\""
+  },
+  {
+   "n": "IDB 升级：账本页[month received]显示一致",
+   "pass": true,
+   "d": "实际=\"¥7227.36\" 期望=\"¥7227.36\""
+  },
+  {
+   "n": "IDB 升级：账本页[month giftPaid]显示一致",
+   "pass": true,
+   "d": "实际=\"¥573.44\" 期望=\"¥573.44\""
+  },
+  {
+   "n": "IDB 升级：账本页[month cardConsume]显示一致",
+   "pass": true,
+   "d": "实际=\"¥135\" 期望=\"¥135\""
+  },
+  {
+   "n": "IDB 升级：账本页[month prepaidNet]显示一致",
+   "pass": true,
+   "d": "实际=\"¥2600\" 期望=\"¥2600\""
+  },
+  {
+   "n": "IDB 升级：账本页[month orderCount]显示一致",
+   "pass": true,
+   "d": "实际=\"80\" 期望=\"80\""
+  },
+  {
+   "n": "IDB 升级：账本页[month avgTicket]显示一致",
+   "pass": true,
+   "d": "实际=\"¥93.86\" 期望=\"¥93.86\""
+  },
+  {
+   "n": "IDB 升级：账本页[month netCash]显示一致",
+   "pass": true,
+   "d": "实际=\"¥1505.56\" 期望=\"¥1505.56\""
+  },
+  {
+   "n": "IDB 升级：账本页[year received]显示一致",
+   "pass": true,
+   "d": "实际=\"¥277612.12\" 期望=\"¥277612.12\""
+  },
+  {
+   "n": "IDB 升级：账本页[year giftPaid]显示一致",
+   "pass": true,
+   "d": "实际=\"¥13408.04\" 期望=\"¥13408.04\""
+  },
+  {
+   "n": "IDB 升级：账本页[year cardConsume]显示一致",
+   "pass": true,
+   "d": "实际=\"¥7200\" 期望=\"¥7200\""
+  },
+  {
+   "n": "IDB 升级：账本页[year prepaidNet]显示一致",
+   "pass": true,
+   "d": "实际=\"¥105494\" 期望=\"¥105494\""
+  },
+  {
+   "n": "IDB 升级：账本页[year orderCount]显示一致",
+   "pass": true,
+   "d": "实际=\"3373\" 期望=\"3373\""
+  },
+  {
+   "n": "IDB 升级：账本页[year avgTicket]显示一致",
+   "pass": true,
+   "d": "实际=\"¥85.92\" 期望=\"¥85.92\""
+  },
+  {
+   "n": "IDB 升级：账本页[year netCash]显示一致",
+   "pass": true,
+   "d": "实际=\"¥99922.20\" 期望=\"¥99922.20\""
+  },
+  {
+   "n": "升级后界面没有座位/工位/床位",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "升级后各页不报错",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "V1.0.3 备份通过检查、出现确认恢复",
+   "pass": true,
+   "d": "确认恢复\n×\n门店\n赫也造型\n备份时间\n2026-12-08 04:10\n类型\n完整备份（含照片）\n客户\n110\n订单\n3627\n流水\n1577\n照片\n0\n恢复会覆盖当前设备上的经营数据，不能撤回。\n取消\n确认恢复"
+  },
+  {
+   "n": "备份恢复：数据条数一致",
+   "pass": true,
+   "d": "实际=\"customers=110 orders=3627 ledger=1577 recharges=249 countCards=43 expenses=103 appointments=2 services=12 staff=3\" 期望=\"customers=110 orders=3627 ledger=1577 recharges=249 countCards=43 expenses=103 appointments=2 services=12 staff=3\""
+  },
+  {
+   "n": "备份恢复：客户余额一致",
+   "pass": true,
+   "d": "实际=\"mxdrl3al02mwzd:石先生（演示）:12000:3000:12000:3000,mxdrl3al0bf93o:韦女士（演示）:52300:30000:52300:30000,mxdrl3al44xngj:龚女士（演示）:0:0:0:0,mxdrl3al5gc943:张女士（演示）:25016:30000:25016:30000,mxdrl3al5r3pkx:郝先生（演示）:0:0:0:0,mxdrl3al6jhbtu:王女士（演示）:0:29012:0:29012,mxdrl3al8g09e5:卢先生（演示）:36616:30000:36616:30000,mxdrl3ala5mlkv:邱女士（演示）:59900:34400:59900:34400,mxdrl3alavfpr0:黄女士（演示）:16416:6000:16416:6000,mxdrl3albznpqm:熊女士（演 期望=\"mxdrl3al02mwzd:石先生（演示）:12000:3000:12000:3000,mxdrl3al0bf93o:韦女士（演示）:52300:30000:52300:30000,mxdrl3al44xngj:龚女士（演示）:0:0:0:0,mxdrl3al5gc943:张女士（演示）:25016:30000:25016:30000,mxdrl3al5r3pkx:郝先生（演示）:0:0:0:0,mxdrl3al6jhbtu:王女士（演示）:0:29012:0:29012,mxdrl3al8g09e5:卢先生（演示）:36616:30000:36616:30000,mxdrl3ala5mlkv:邱女士（演示）:59900:34400:59900:34400,mxdrl3alavfpr0:黄女士（演示）:16416:6000:16416:6000,mxdrl3albznpqm:熊女士（演"
+  },
+  {
+   "n": "备份恢复：次卡一致",
+   "pass": true,
+   "d": "实际=\"mxdrl3cto3784b:active:0:0:50000,mxdrl3cuo7q5hq:active:5:2:25000,mxdrl3ebxrgumw:active:0:2:50000,mxdrl3f58fuyq3:active:0:0:30000,mxdrl3gtb2onwp:active:0:0:30000,mxdrl3gubbev8r:active:2:2:40000,mxdrl3gv1gdkjc:active:6:0:5000,mxdrl3j424u4tw:active:0:0:30000,mxdrl3j4onfunw:active:3:2:35000,mxdrl3j6y2wsic:active:0:0:30000,mxdrl3jh7a06mb:active:7:2:15000,mxdrl3jvtga99o:active:7:0:2500,mxdrl3k2agukoq:ac 期望=\"mxdrl3cto3784b:active:0:0:50000,mxdrl3cuo7q5hq:active:5:2:25000,mxdrl3ebxrgumw:active:0:2:50000,mxdrl3f58fuyq3:active:0:0:30000,mxdrl3gtb2onwp:active:0:0:30000,mxdrl3gubbev8r:active:2:2:40000,mxdrl3gv1gdkjc:active:6:0:5000,mxdrl3j424u4tw:active:0:0:30000,mxdrl3j4onfunw:active:3:2:35000,mxdrl3j6y2wsic:active:0:0:30000,mxdrl3jh7a06mb:active:7:2:15000,mxdrl3jvtga99o:active:7:0:2500,mxdrl3k2agukoq:ac"
+  },
+  {
+   "n": "备份恢复：订单一致",
+   "pass": true,
+   "d": "实际=\"138591/31407652\" 期望=\"138591/31407652\""
+  },
+  {
+   "n": "备份恢复：流水合计一致",
+   "pass": true,
+   "d": "实际=[980940,599812,228,746000] 期望=[980940,599812,228,746000]"
+  },
+  {
+   "n": "备份恢复：统计[today]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":0,\"giftPaid\":0,\"cardConsume\":0,\"prepaidNet\":50000,\"orderCount\":0,\"paidOrderCount\":0,\"avgTicket\":0,\"customerCount\":0,\"newMembers\":0,\"salesRefund\":0,\"rechargeIn\":50000,\"rechargeGift\":8000,\"packageIn\":0,\"prepaidRefund\":0,\"netCash\":50000,\"cashIn\":50000,\"cashOut\":0,\"expense\":0,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724000,\"byMethod\":{\"cash\":0,\"wechat\" 期望={\"received\":0,\"giftPaid\":0,\"cardConsume\":0,\"prepaidNet\":50000,\"orderCount\":0,\"paidOrderCount\":0,\"avgTicket\":0,\"customerCount\":0,\"newMembers\":0,\"salesRefund\":0,\"rechargeIn\":50000,\"rechargeGift\":8000,\"packageIn\":0,\"prepaidRefund\":0,\"netCash\":50000,\"cashIn\":50000,\"cashOut\":0,\"expense\":0,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724000,\"byMethod\":{\"cash\":0,\"wechat\""
+  },
+  {
+   "n": "备份恢复：统计[yesterday]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":49844,\"giftPaid\":18200,\"cardConsume\":6000,\"prepaidNet\":0,\"orderCount\":8,\"paidOrderCount\":7,\"avgTicket\":7121,\"customerCount\":7,\"newMembers\":0,\"salesRefund\":0,\"rechargeIn\":0,\"rechargeGift\":0,\"packageIn\":0,\"prepaidRefund\":0,\"netCash\":-3972,\"cashIn\":32028,\"cashOut\":0,\"expense\":36000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724000,\"byMethod\":{\"cash\":300 期望={\"received\":49844,\"giftPaid\":18200,\"cardConsume\":6000,\"prepaidNet\":0,\"orderCount\":8,\"paidOrderCount\":7,\"avgTicket\":7121,\"customerCount\":7,\"newMembers\":0,\"salesRefund\":0,\"rechargeIn\":0,\"rechargeGift\":0,\"packageIn\":0,\"prepaidRefund\":0,\"netCash\":-3972,\"cashIn\":32028,\"cashOut\":0,\"expense\":36000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724000,\"byMethod\":{\"cash\":300"
+  },
+  {
+   "n": "备份恢复：统计[last7]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":627708,\"giftPaid\":52844,\"cardConsume\":11000,\"prepaidNet\":230000,\"orderCount\":70,\"paidOrderCount\":67,\"avgTicket\":9369,\"customerCount\":62,\"newMembers\":1,\"salesRefund\":0,\"rechargeIn\":190000,\"rechargeGift\":27000,\"packageIn\":40000,\"prepaidRefund\":0,\"netCash\":580412,\"cashIn\":616412,\"cashOut\":0,\"expense\":36000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":7240 期望={\"received\":627708,\"giftPaid\":52844,\"cardConsume\":11000,\"prepaidNet\":230000,\"orderCount\":70,\"paidOrderCount\":67,\"avgTicket\":9369,\"customerCount\":62,\"newMembers\":1,\"salesRefund\":0,\"rechargeIn\":190000,\"rechargeGift\":27000,\"packageIn\":40000,\"prepaidRefund\":0,\"netCash\":580412,\"cashIn\":616412,\"cashOut\":0,\"expense\":36000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":7240"
+  },
+  {
+   "n": "备份恢复：统计[month]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":722736,\"giftPaid\":57344,\"cardConsume\":13500,\"prepaidNet\":260000,\"orderCount\":80,\"paidOrderCount\":77,\"avgTicket\":9386,\"customerCount\":67,\"newMembers\":1,\"salesRefund\":0,\"rechargeIn\":220000,\"rechargeGift\":30000,\"packageIn\":40000,\"prepaidRefund\":0,\"netCash\":150556,\"cashIn\":686556,\"cashOut\":0,\"expense\":536000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724 期望={\"received\":722736,\"giftPaid\":57344,\"cardConsume\":13500,\"prepaidNet\":260000,\"orderCount\":80,\"paidOrderCount\":77,\"avgTicket\":9386,\"customerCount\":67,\"newMembers\":1,\"salesRefund\":0,\"rechargeIn\":220000,\"rechargeGift\":30000,\"packageIn\":40000,\"prepaidRefund\":0,\"netCash\":150556,\"cashIn\":686556,\"cashOut\":0,\"expense\":536000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRemainValue\":724"
+  },
+  {
+   "n": "备份恢复：统计[prevMonth]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":2219572,\"giftPaid\":92872,\"cardConsume\":70500,\"prepaidNet\":510000,\"orderCount\":288,\"paidOrderCount\":277,\"avgTicket\":8013,\"customerCount\":200,\"newMembers\":0,\"salesRefund\":5800,\"rechargeIn\":410000,\"rechargeGift\":71000,\"packageIn\":100000,\"prepaidRefund\":0,\"netCash\":390720,\"cashIn\":2129520,\"cashOut\":5800,\"expense\":1733000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRem 期望={\"received\":2219572,\"giftPaid\":92872,\"cardConsume\":70500,\"prepaidNet\":510000,\"orderCount\":288,\"paidOrderCount\":277,\"avgTicket\":8013,\"customerCount\":200,\"newMembers\":0,\"salesRefund\":5800,\"rechargeIn\":410000,\"rechargeGift\":71000,\"packageIn\":100000,\"prepaidRefund\":0,\"netCash\":390720,\"cashIn\":2129520,\"cashOut\":5800,\"expense\":1733000,\"balPrincipal\":980940,\"balGift\":599812,\"cardRemainCount\":228,\"cardRem"
+  },
+  {
+   "n": "备份恢复：统计[year]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":27761212,\"giftPaid\":1340804,\"cardConsume\":720000,\"prepaidNet\":10549400,\"orderCount\":3373,\"paidOrderCount\":3231,\"avgTicket\":8592,\"customerCount\":1528,\"newMembers\":45,\"salesRefund\":96300,\"rechargeIn\":9320000,\"rechargeGift\":1865000,\"packageIn\":1290000,\"prepaidRefund\":60600,\"netCash\":9992220,\"cashIn\":29859820,\"cashOut\":130600,\"expense\":19737000,\"balPrincipal\":980940,\"balGift\":599812,\"cardR 期望={\"received\":27761212,\"giftPaid\":1340804,\"cardConsume\":720000,\"prepaidNet\":10549400,\"orderCount\":3373,\"paidOrderCount\":3231,\"avgTicket\":8592,\"customerCount\":1528,\"newMembers\":45,\"salesRefund\":96300,\"rechargeIn\":9320000,\"rechargeGift\":1865000,\"packageIn\":1290000,\"prepaidRefund\":60600,\"netCash\":9992220,\"cashIn\":29859820,\"cashOut\":130600,\"expense\":19737000,\"balPrincipal\":980940,\"balGift\":599812,\"cardR"
+  },
+  {
+   "n": "备份恢复：统计[all]到分一致",
+   "pass": true,
+   "d": "实际={\"received\":30064464,\"giftPaid\":1343188,\"cardConsume\":746000,\"prepaidNet\":11259400,\"orderCount\":3618,\"paidOrderCount\":3472,\"avgTicket\":8659,\"customerCount\":1629,\"newMembers\":54,\"salesRefund\":135300,\"rechargeIn\":9850000,\"rechargeGift\":1983000,\"packageIn\":1470000,\"prepaidRefund\":60600,\"netCash\":11582404,\"cashIn\":32684004,\"cashOut\":168600,\"expense\":20933000,\"balPrincipal\":980940,\"balGift\":599812,\"car 期望={\"received\":30064464,\"giftPaid\":1343188,\"cardConsume\":746000,\"prepaidNet\":11259400,\"orderCount\":3618,\"paidOrderCount\":3472,\"avgTicket\":8659,\"customerCount\":1629,\"newMembers\":54,\"salesRefund\":135300,\"rechargeIn\":9850000,\"rechargeGift\":1983000,\"packageIn\":1470000,\"prepaidRefund\":60600,\"netCash\":11582404,\"cashIn\":32684004,\"cashOut\":168600,\"expense\":20933000,\"balPrincipal\":980940,\"balGift\":599812,\"car"
+  },
+  {
+   "n": "备份恢复：账本页[week received]显示一致",
+   "pass": true,
+   "d": "实际=\"¥498.44\" 期望=\"¥498.44\""
+  },
+  {
+   "n": "备份恢复：账本页[week giftPaid]显示一致",
+   "pass": true,
+   "d": "实际=\"¥182\" 期望=\"¥182\""
+  },
+  {
+   "n": "备份恢复：账本页[week cardConsume]显示一致",
+   "pass": true,
+   "d": "实际=\"¥60\" 期望=\"¥60\""
+  },
+  {
+   "n": "备份恢复：账本页[week prepaidNet]显示一致",
+   "pass": true,
+   "d": "实际=\"¥500\" 期望=\"¥500\""
+  },
+  {
+   "n": "备份恢复：账本页[week orderCount]显示一致",
+   "pass": true,
+   "d": "实际=\"8\" 期望=\"8\""
+  },
+  {
+   "n": "备份恢复：账本页[week avgTicket]显示一致",
+   "pass": true,
+   "d": "实际=\"¥71.21\" 期望=\"¥71.21\""
+  },
+  {
+   "n": "备份恢复：账本页[week netCash]显示一致",
+   "pass": true,
+   "d": "实际=\"¥460.28\" 期望=\"¥460.28\""
+  },
+  {
+   "n": "备份恢复：账本页[month received]显示一致",
+   "pass": true,
+   "d": "实际=\"¥7227.36\" 期望=\"¥7227.36\""
+  },
+  {
+   "n": "备份恢复：账本页[month giftPaid]显示一致",
+   "pass": true,
+   "d": "实际=\"¥573.44\" 期望=\"¥573.44\""
+  },
+  {
+   "n": "备份恢复：账本页[month cardConsume]显示一致",
+   "pass": true,
+   "d": "实际=\"¥135\" 期望=\"¥135\""
+  },
+  {
+   "n": "备份恢复：账本页[month prepaidNet]显示一致",
+   "pass": true,
+   "d": "实际=\"¥2600\" 期望=\"¥2600\""
+  },
+  {
+   "n": "备份恢复：账本页[month orderCount]显示一致",
+   "pass": true,
+   "d": "实际=\"80\" 期望=\"80\""
+  },
+  {
+   "n": "备份恢复：账本页[month avgTicket]显示一致",
+   "pass": true,
+   "d": "实际=\"¥93.86\" 期望=\"¥93.86\""
+  },
+  {
+   "n": "备份恢复：账本页[month netCash]显示一致",
+   "pass": true,
+   "d": "实际=\"¥1505.56\" 期望=\"¥1505.56\""
+  },
+  {
+   "n": "备份恢复：账本页[year received]显示一致",
+   "pass": true,
+   "d": "实际=\"¥277612.12\" 期望=\"¥277612.12\""
+  },
+  {
+   "n": "备份恢复：账本页[year giftPaid]显示一致",
+   "pass": true,
+   "d": "实际=\"¥13408.04\" 期望=\"¥13408.04\""
+  },
+  {
+   "n": "备份恢复：账本页[year cardConsume]显示一致",
+   "pass": true,
+   "d": "实际=\"¥7200\" 期望=\"¥7200\""
+  },
+  {
+   "n": "备份恢复：账本页[year prepaidNet]显示一致",
+   "pass": true,
+   "d": "实际=\"¥105494\" 期望=\"¥105494\""
+  },
+  {
+   "n": "备份恢复：账本页[year orderCount]显示一致",
+   "pass": true,
+   "d": "实际=\"3373\" 期望=\"3373\""
+  },
+  {
+   "n": "备份恢复：账本页[year avgTicket]显示一致",
+   "pass": true,
+   "d": "实际=\"¥85.92\" 期望=\"¥85.92\""
+  },
+  {
+   "n": "备份恢复：账本页[year netCash]显示一致",
+   "pass": true,
+   "d": "实际=\"¥99922.20\" 期望=\"¥99922.20\""
+  },
+  {
+   "n": "恢复后刷新数据还在",
+   "pass": true,
+   "d": "实际=\"mxdrl3al02mwzd:石先生（演示）:12000:3000:12000:3000,mxdrl3al0bf93o:韦女士（演示）:52300:30000:52300:30000,mxdrl3al44xngj:龚女士（演示）:0:0:0:0,mxdrl3al5gc943:张女士（演示）:25016:30000:25016:30000,mxdrl3al5r3pkx:郝先生（演示）:0:0:0:0,mxdrl3al6jhbtu:王女士（演示）:0:29012:0:29012,mxdrl3al8g09e5:卢先生（演示）:36616:30000:36616:30000,mxdrl3ala5mlkv:邱女士（演示）:59900:34400:59900:34400,mxdrl3alavfpr0:黄女士（演示）:16416:6000:16416:6000,mxdrl3albznpqm:熊女士（演 期望=\"mxdrl3al02mwzd:石先生（演示）:12000:3000:12000:3000,mxdrl3al0bf93o:韦女士（演示）:52300:30000:52300:30000,mxdrl3al44xngj:龚女士（演示）:0:0:0:0,mxdrl3al5gc943:张女士（演示）:25016:30000:25016:30000,mxdrl3al5r3pkx:郝先生（演示）:0:0:0:0,mxdrl3al6jhbtu:王女士（演示）:0:29012:0:29012,mxdrl3al8g09e5:卢先生（演示）:36616:30000:36616:30000,mxdrl3ala5mlkv:邱女士（演示）:59900:34400:59900:34400,mxdrl3alavfpr0:黄女士（演示）:16416:6000:16416:6000,mxdrl3albznpqm:熊女士（演"
+  },
+  {
+   "n": "恢复流程不报错",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "旧个人模式（无密码）升级后自动进门店工作台",
+   "pass": true,
+   "d": "store home"
+  },
+  {
+   "n": "C 不报错",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "有密码的旧个人模式：显示输入密码页",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "密码错误不放行",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "密码正确进门店工作台",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "之后不再要密码",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "D 不报错",
+   "pass": true,
+   "d": ""
+  }
+ ]
+}

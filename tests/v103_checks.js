@@ -1,7 +1,7 @@
 // V1.0.3：年报横轴 1～12 不重叠；所有页面滚到底时末行在收银圆按钮上方
 const {chromium}=require('playwright-core');const fs=require('fs');const path=require('path');const os=require('os');
 const HTML=process.env.MEIYE_HTML||'/workspace/meiye-app/meiye.html';
-const SHOT='/workspace/meiye-app/screenshots-v1.0.3';fs.mkdirSync(SHOT,{recursive:true});
+const SHOT='/workspace/meiye-app/screenshots-v1.1.0';fs.mkdirSync(SHOT,{recursive:true});
 const SIZES=[[360,640],[375,667],[390,844],[1440,900]];
 const res=[];const ok=(n,c,d)=>{res.push({n,pass:!!c,d:d||''});if(!c)console.log('  ✗ '+n+' '+(d||''))};
 async function launch(W,H,iso){
@@ -52,7 +52,7 @@ function measureScript(){
       const raised=br.width>=40&&br.height>=40&&Math.abs(br.width-br.height)<8;
       if(raisedOnly&&!raised)return {skipped:true,reason:'desktop no round button',bubTop:br.top};
       let maxBottom=-Infinity,last='';
-      const walk=e=>{
+      const walk=e=>{if(e.closest&&e.closest('details:not([open])')&&!e.closest('summary'))return;
         const st=getComputedStyle(e);
         if(st.display==='none'||st.visibility==='hidden')return;
         if(e===main){for(const c of e.children)walk(c);return}
@@ -77,7 +77,7 @@ function measureScript(){
   const ver=await (async()=>{
     const t=fs.readFileSync(HTML,'utf8');const m=t.match(/APP_VERSION='([^']+)'/);return m&&m[1];
   })();
-  ok('版本号为 1.0.3',ver==='1.0.3','实际='+ver);
+  ok('版本号为 1.1.1',ver==='1.1.1','实际='+ver);
 
   for(const [W,H] of SIZES){
     const tag=W+'x'+H;
@@ -132,7 +132,7 @@ function measureScript(){
       const raised=br.width>=40&&br.height>=40&&Math.abs(br.width-br.height)<8;
       if(!mobile||!raised)return {skipped:true,raised,bubTop:br.top};
       let maxBottom=-Infinity,last='';
-      const walk=e=>{
+      const walk=e=>{if(e.closest&&e.closest('details:not([open])')&&!e.closest('summary'))return;
         const st=getComputedStyle(e);
         if(st.display==='none'||st.visibility==='hidden')return;
         if(e===main){for(const c of e.children)walk(c);return}
@@ -158,7 +158,7 @@ function measureScript(){
           const main=document.querySelector('.main');const bub=document.querySelector('.nav button.center span.bub');
           const br=bub.getBoundingClientRect();
           let maxBottom=-Infinity,last='';
-          const walk=e=>{
+          const walk=e=>{if(e.closest&&e.closest('details:not([open])')&&!e.closest('summary'))return;
             const st=getComputedStyle(e);
             if(st.display==='none'||st.visibility==='hidden')return;
             if(e===main){for(const c of e.children)walk(c);return}
@@ -188,7 +188,7 @@ function measureScript(){
       const raised=br.width>=40&&br.height>=40&&Math.abs(br.width-br.height)<8;
       if(!mobile||!raised)return {skipped:true,raised,bubTop:br.top};
       let maxBottom=-Infinity,last='';
-      const walk=e=>{
+      const walk=e=>{if(e.closest&&e.closest('details:not([open])')&&!e.closest('summary'))return;
         const st=getComputedStyle(e);
         if(st.display==='none'||st.visibility==='hidden')return;
         if(e===main){for(const c of e.children)walk(c);return}

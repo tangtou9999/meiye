@@ -1,0 +1,76 @@
+{
+  "total": 14,
+  "failed": [],
+  "res": [
+    {
+      "n": "客户列表无横向溢出",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "会员标签完整可见且不压缩",
+      "pass": true,
+      "d": "{\"name\":\"吴昊\",\"tags\":[{\"text\":\"会员\",\"w\":42,\"h\":24,\"right\":232,\"clipped\":false,\"shrink\":\"0\"},{\"text\":\"演示\",\"w\":42,\"h\":24,\"right\":278,\"clipped\":false,\"shrink\":\"0\"}],\"nameEllipsis\":true}"
+    },
+    {
+      "n": "有「会员」标签未被挤成省略号",
+      "pass": true,
+      "d": "[{\"name\":\"吴昊\",\"tags\":[{\"text\":\"会员\",\"w\":42,\"h\":24,\"right\":232,\"clipped\":false,\"shrink\":\"0\"},{\"text\":\"演示\",\"w\":42,\"h\":24,\"right\":278,\"clipped\":false,\"shrink\":\"0\"}],\"nameEllipsis\":true},{\"name\":\"朱伟\",\"tags\":[{\"text\":\"会员\",\"w\":42,\"h\":24,\"right\":232,\"clipped\":false,\"shrink\":\"0\"},{\"text\":\"演示\",\"w\":42,\"h\":24,\"right\":278,\"clipped\":false,\"shrink\":\"0\"}],\"nameEllipsis\":true},{\"name\":\"徐敏\",\"tags\":[{\"text\":\"会员\",\"w\":42,\"h\":24,\"right\":232,\"clipped\":false,\"shrink\":\"0\"},{\"text\":\"演示\",\"w\":42,\"h\":24,\"right\":278,\"clipped\":false,\"shrink\":\"0\"}],\"nameEllipsis\":true}]"
+    },
+    {
+      "n": "自定义日期不撑宽页面",
+      "pass": true,
+      "d": "{\"sw\":360,\"cw\":360,\"iw\":360,\"nominalW\":360,\"endRight\":328,\"overflow\":false}"
+    },
+    {
+      "n": "自定义图坐标实际字号 ≥11px",
+      "pass": true,
+      "d": "{\"minFs\":11.51,\"small\":[],\"scale\":0.822}"
+    },
+    {
+      "n": "自定义图纵轴刻度不被柱子盖住",
+      "pass": true,
+      "d": "{\"scale\":0.822,\"minFs\":11.51,\"small\":[],\"overlap\":false,\"yticks\":[{\"text\":\"0\",\"fs\":11.51,\"right\":70},{\"text\":\"1万\",\"fs\":11.51,\"right\":70},{\"text\":\"2万\",\"fs\":11.51,\"right\":70},{\"text\":\"3万\",\"fs\":11.51,\"right\":70}],\"firstBarLeft\":80,\"lastYRight\":70}"
+    },
+    {
+      "n": "周报图坐标实际字号 ≥11px",
+      "pass": true,
+      "d": "{\"minFs\":11.511111111111111,\"overlap\":false}"
+    },
+    {
+      "n": "周报图纵轴刻度不被柱子盖住",
+      "pass": true,
+      "d": "{\"minFs\":11.511111111111111,\"overlap\":false}"
+    },
+    {
+      "n": "清除确认框输入框在 360×640 首屏可见，不被底栏挡住",
+      "pass": true,
+      "d": "{\"visible\":true,\"focused\":true,\"ir\":{\"top\":493,\"bottom\":541},\"frTop\":569,\"srBottom\":569,\"H\":640,\"banners\":1,\"text\":\"会删除这台设备上的全部经营数据，删了找不回来。\\n包括客户、订单、流水、照片、预约等；门店信息和项目价格恢复成默认，店铺类型保留。\\n建议先备份。先去备份\\n请输入「清空」两个字确认\"}"
+    },
+    {
+      "n": "弹出后输入框自动聚焦",
+      "pass": true,
+      "d": "{\"visible\":true,\"focused\":true,\"ir\":{\"top\":493,\"bottom\":541},\"frTop\":569,\"srBottom\":569,\"H\":640,\"banners\":1,\"text\":\"会删除这台设备上的全部经营数据，删了找不回来。\\n包括客户、订单、流水、照片、预约等；门店信息和项目价格恢复成默认，店铺类型保留。\\n建议先备份。先去备份\\n请输入「清空」两个字确认\"}"
+    },
+    {
+      "n": "375 周报坐标字号 ≥11px 且刻度不被盖住",
+      "pass": true,
+      "d": "{\"minFs\":12.094444444444445,\"overlap\":false}"
+    },
+    {
+      "n": "390 自定义日期不撑宽",
+      "pass": true,
+      "d": "{\"sw\":390,\"iw\":390,\"endRight\":358,\"overflow\":false}"
+    },
+    {
+      "n": "开门前首页只有一条提示（演示+还没开门合并）",
+      "pass": true,
+      "d": "{\"bannerN\":1,\"bannerText\":\"演示数据 · 还没开门，下面是昨天的数据供参考\\n清除\",\"recTop\":239,\"recBottom\":275,\"visible\":true,\"text\":\"¥824\",\"merged\":true}"
+    },
+    {
+      "n": "360×640 首屏能看到昨日实收",
+      "pass": true,
+      "d": "{\"bannerN\":1,\"bannerText\":\"演示数据 · 还没开门，下面是昨天的数据供参考\\n清除\",\"recTop\":239,\"recBottom\":275,\"visible\":true,\"text\":\"¥824\",\"merged\":true}"
+    }
+  ]
+}
